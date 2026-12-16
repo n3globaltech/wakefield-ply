@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="#111311">
+  <g transform="translate(15 20) skewY(-18)">
+    <path d="M0 14h72v10H0zm0 18h72v10H0zm0 18h72v10H0z"/>
+  </g>
+  <text x="95" y="91" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Hettich</text>
+</svg>

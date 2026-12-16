@@ -1,0 +1,156 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
+import type { MotionValue } from "motion/react";
+import { categories } from "@/data/categories";
+import type { Category } from "@/types/catalogue";
+
+function CategoryCard({
+  category,
+  index,
+  total,
+  scrollProgress,
+  reduceMotion,
+}: {
+  category: Category;
+  index: number;
+  total: number;
+  scrollProgress?: MotionValue<number>;
+  reduceMotion: boolean;
+}) {
+  const finish = 0.9;
+  const start = Math.min(index * 0.07, finish - 0.08);
+  const entryDistance = 82 * ((finish - start) / finish);
+  const y = useTransform(scrollProgress ?? 0, [start, finish], [entryDistance, 0]);
+
+  return (
+    <motion.div
+      style={reduceMotion || !scrollProgress ? undefined : { y }}
+      className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%]"
+    >
+      <Link
+        href={`/products/${category.slug}`}
+        className="group relative flex h-full w-full flex-col bg-[#d9d9d6]/65 px-3 pb-3 pt-9 backdrop-blur-[3px] transition-colors duration-500 ease-out hover:bg-wakefield-green focus-visible:bg-wakefield-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green sm:px-4 sm:pb-4 sm:pt-10 xl:px-5 xl:pb-5"
+      >
+        <span className="relative z-10 block max-w-[95%] text-[clamp(18px,1.8vw,36px)] font-medium leading-[1.12] tracking-[-0.05em] text-ink">
+          <span className="transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
+            {category.name}
+          </span>
+        </span>
+
+        <span className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 font-mono text-[12px] tracking-[0.08em] text-ink/80 transition-colors duration-300 group-hover:text-white/80 group-focus-visible:text-white/80 sm:text-[14px]">
+          ({index + 1} — {total})
+        </span>
+
+        <div className="relative z-10 mt-auto grid grid-cols-[minmax(0,1fr)_minmax(82px,1.05fr)] items-end gap-2 sm:gap-3">
+          <div className="flex h-full flex-col items-start justify-end">
+            <p className="mb-3 line-clamp-4 text-[12px] leading-[1.3] text-ink transition-colors duration-300 group-hover:text-white group-focus-visible:text-white sm:text-[14px] xl:text-[15px]">
+              {category.description}
+            </p>
+            <span className="inline-flex items-center gap-1 border-b border-wakefield-green pb-0.5 text-[12px] font-medium text-wakefield-green transition-colors group-hover:border-white group-hover:text-white group-focus-visible:border-white group-focus-visible:text-white sm:text-[14px]">
+              <span>Explore</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </span>
+          </div>
+
+          <span className="relative block aspect-[1.08/0.72] overflow-hidden bg-[#c7c7c3]">
+            <Image
+              src={category.image}
+              alt={category.imageAlt}
+              fill
+              unoptimized={category.image.endsWith(".svg")}
+              sizes="(max-width: 1024px) 44vw, 24vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+            />
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
+export function OrbitalCategories({
+  scrollProgress,
+}: {
+  scrollProgress?: MotionValue<number>;
+}) {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
+
+  const moveCarousel = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    carousel.scrollBy({
+      left: direction * carousel.clientWidth * 0.82,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section
+      aria-labelledby="product-categories-heading"
+      className="relative flex h-svh min-h-[680px] items-center overflow-hidden border-b border-border-stone bg-[#f4f4f1]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #e5e6e2 1px, transparent 1px), linear-gradient(to bottom, #e5e6e2 1px, transparent 1px)",
+          backgroundSize: "52px 52px",
+        }}
+      />
+      <div className="relative mx-auto flex h-full w-full flex-col px-4 pb-[5svh] pt-[9svh] sm:px-6 lg:px-8">
+        <div className="relative z-10 mb-5 flex items-end justify-between gap-4 sm:mb-7">
+          <h2
+            id="product-categories-heading"
+            className="whitespace-nowrap text-[clamp(54px,9vw,148px)] font-black uppercase leading-[0.78] tracking-[-0.08em] text-ink"
+          >
+            Materials
+          </h2>
+          <div className="mb-1 flex shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              aria-label="Previous product categories"
+              onClick={() => moveCarousel(-1)}
+              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-[#d93632] hover:bg-[#d93632] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
+            >
+              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next product categories"
+              onClick={() => moveCarousel(1)}
+              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-[#d93632] hover:bg-[#d93632] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
+            >
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={carouselRef}
+          className="relative z-10 flex h-[clamp(440px,58svh,660px)] min-h-0 shrink-0 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
+        >
+          {categories.map((category, index) => (
+            <CategoryCard
+              key={category.slug}
+              category={category}
+              index={index}
+              total={categories.length}
+              scrollProgress={scrollProgress}
+              reduceMotion={Boolean(reduceMotion)}
+            />
+          ))}
+        </div>
+        <p className="relative z-10 mt-4 text-[12px] font-medium tracking-[0.01em] text-muted sm:mt-5 sm:text-[13px]">
+          Explore our product categories
+        </p>
+      </div>
+    </section>
+  );
+}
