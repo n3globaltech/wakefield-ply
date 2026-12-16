@@ -19,17 +19,17 @@ function CategoryCard({
   category: Category;
   index: number;
   total: number;
-  scrollProgress?: MotionValue<number>;
+  scrollProgress: MotionValue<number>;
   reduceMotion: boolean;
 }) {
   const finish = 0.9;
   const start = Math.min(index * 0.07, finish - 0.08);
   const entryDistance = 82 * ((finish - start) / finish);
-  const y = useTransform(scrollProgress ?? 0, [start, finish], [entryDistance, 0]);
+  const y = useTransform(scrollProgress, [start, finish], [entryDistance, 0]);
 
   return (
     <motion.div
-      style={reduceMotion || !scrollProgress ? undefined : { y }}
+      style={reduceMotion ? undefined : { y }}
       className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%]"
     >
       <Link
@@ -76,7 +76,7 @@ function CategoryCard({
 export function OrbitalCategories({
   scrollProgress,
 }: {
-  scrollProgress?: MotionValue<number>;
+  scrollProgress: MotionValue<number>;
 }) {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const reduceMotion = useReducedMotion();
