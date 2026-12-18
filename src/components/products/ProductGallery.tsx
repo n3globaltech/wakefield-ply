@@ -24,7 +24,7 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-border-stone bg-soft-stone">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e9] sm:aspect-[5/4]">
         <Image
           src={currentImage}
           alt={imageAlt || productName}

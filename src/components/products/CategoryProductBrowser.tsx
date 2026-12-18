@@ -110,6 +110,7 @@ export function CategoryProductBrowser({
       <ProductGrid
         products={filtered}
         columns={3}
+        fullWidth
         emptyMessage="No product lines match the selected filter."
       />
     </div>

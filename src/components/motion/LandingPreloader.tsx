@@ -7,18 +7,23 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 export function LandingPreloader() {
   const shouldReduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
     const startFrame = requestAnimationFrame(() => {
       setVisible(true);
     });
+    const progressTimer = setInterval(() => {
+      setProgress((current) => Math.min(current + 1, 100));
+    }, 14);
     const hideTimer = setTimeout(() => {
       setVisible(false);
     }, 1550);
 
     return () => {
       cancelAnimationFrame(startFrame);
+      clearInterval(progressTimer);
       clearTimeout(hideTimer);
     };
   }, [shouldReduceMotion]);
@@ -51,8 +56,8 @@ export function LandingPreloader() {
           </div>
 
           <div className="absolute inset-x-6 bottom-8 sm:inset-x-12 sm:bottom-12">
-            <p className="mb-7 text-center text-[12px] font-medium tracking-[-0.02em] text-ink/70">
-              Loading
+            <p className="mb-7 text-center text-[12px] font-medium tabular-nums tracking-[-0.02em] text-ink/70">
+              {progress}%
             </p>
             <div className="h-[2px] w-full overflow-hidden bg-ink/15">
               <motion.div

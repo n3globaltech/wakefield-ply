@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 import { siteConfig } from "@/config/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/navigation/Header";

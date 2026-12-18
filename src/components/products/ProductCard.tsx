@@ -1,9 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Product } from "@/types/catalogue";
 import { getCategoryBySlug } from "@/data/categories";
 import { getBrandBySlug } from "@/data/brands";
+import { getDemoProductPrice } from "@/data/demo-product-presentation";
+import { SaveProductButton } from "./SaveProductButton";
+
+const demoHoverImages: Record<Product["categorySlug"], string> = {
+  plywood: "/images/hero/interior-hero.jpg",
+  hardware: "/images/categories/kitchen-accessories/kitchen-accessories-cover.jpg",
+  "wall-panels": "/images/hero/interior-hero.jpg",
+  "wpc-pvc": "/images/categories/door-fittings/door-fittings-cover.svg",
+  floorings: "/images/hero/interior-hero.jpg",
+  laminates: "/images/hero/interior-hero.jpg",
+  "kitchen-accessories": "/images/categories/hardware/hardware-cover.jpg",
+  "door-fittings": "/images/categories/hardware/hardware-cover.jpg",
+};
+
+const demoSwatches = ["#c7b398", "#8b6e55", "#d9d0bf", "#343633"];
 
 type ProductCardProps = {
   product: Product;
@@ -16,86 +30,71 @@ export function ProductCard({ product }: ProductCardProps) {
     product.images[0] ||
     category?.image ||
     "/images/categories/plywood/plywood-cover.jpg";
-  const isSvg = primaryImage.endsWith(".svg");
-
-  const quoteHref = `/request-a-quote?category=${encodeURIComponent(
-    category?.name || ""
-  )}&product=${encodeURIComponent(product.name)}&slug=${encodeURIComponent(
-    product.slug
-  )}${brand ? `&brand=${encodeURIComponent(brand.name)}` : ""}`;
+  const hoverImage = product.images[1] || demoHoverImages[product.categorySlug];
+  const isPrimarySvg = primaryImage.endsWith(".svg");
+  const isHoverSvg = hoverImage.endsWith(".svg");
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[3px] border border-border-stone bg-pure-white transition-colors duration-300 hover:border-wakefield-green">
-      <Link
-        href={`/product/${product.slug}`}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-soft-stone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green"
-      >
-        <Image
-          src={primaryImage}
-          alt={product.imageAlt || product.name}
-          fill
-          unoptimized={isSvg}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left scale-x-0 bg-wakefield-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-        />
-      </Link>
+    <article className="group flex h-full flex-col bg-[#f3f0e9]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e9]">
+        <Link
+          href={`/product/${product.slug}`}
+          aria-label={`View ${product.name}`}
+          className="absolute inset-0 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-wakefield-green"
+        >
+          <Image
+            src={primaryImage}
+            alt={product.imageAlt || product.name}
+            fill
+            unoptimized={isPrimarySvg}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.025] group-focus-within:scale-[1.025]"
+          />
+          <Image
+            src={hoverImage}
+            alt=""
+            fill
+            aria-hidden="true"
+            unoptimized={isHoverSvg}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+          />
+        </Link>
+        <SaveProductButton productName={product.name} />
+      </div>
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.11em] text-muted">
-            {category && (
-              <span className="text-wakefield-green">{category.name}</span>
-            )}
-            {brand && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{brand.name} (Pending Confirm)</span>
-              </>
-            )}
-          </div>
-
-          <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.015em] leading-[1.25] text-ink">
-            <Link
-              href={`/product/${product.slug}`}
-              className="hover:text-wakefield-green transition-colors"
-            >
-              {product.name}
-            </Link>
-          </h3>
-
-          {product.subcategory && (
-            <p className="text-[12px] font-medium text-muted">
-              {product.subcategory}
-            </p>
-          )}
-
-          <p className="text-[14px] leading-[1.55] text-muted line-clamp-2">
-            {product.shortDescription}
-          </p>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-stone/70 pt-4">
+      <div className="flex flex-1 flex-col px-3 pb-4 pt-3 sm:px-4 sm:pb-5">
+        <h3 className="text-[16px] font-medium leading-[1.3] tracking-[-0.02em] text-ink sm:text-[17px]">
           <Link
             href={`/product/${product.slug}`}
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-semibold text-ink transition-colors hover:text-wakefield-green"
+            className="transition-colors hover:text-wakefield-green focus-visible:text-wakefield-green"
           >
-            <span>View Details</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
-              aria-hidden="true"
-            />
+            {product.name}
           </Link>
+        </h3>
 
-          <Link
-            href={quoteHref}
-            className="inline-flex min-h-[44px] items-center rounded-[3px] border border-wakefield-green/35 bg-pale-sage/35 px-3.5 text-[13px] font-semibold text-wakefield-green transition-colors duration-200 hover:bg-wakefield-green hover:text-pure-white"
-          >
-            Enquire Now
-          </Link>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
+          <span>{(product.subcategory || category?.name || "Product range").toUpperCase()}</span>
+        </div>
+        <div className="mt-1 flex items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
+          <span>{brand?.name || "Wakefield"}</span>
+          <span className="normal-case tracking-normal" aria-label="Sample price">
+            {getDemoProductPrice(product.id)}
+          </span>
+        </div>
+        <div
+          className="mt-2 flex translate-y-1 items-center gap-1.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+          aria-label="Sample finish swatches"
+        >
+          {demoSwatches.map((color) => (
+            <span
+              key={color}
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-[1px] border border-ink/15"
+              style={{ backgroundColor: color }}
+            />
+          ))}
+          <span className="ml-1 text-[10px] font-medium text-muted">+6</span>
         </div>
       </div>
     </article>

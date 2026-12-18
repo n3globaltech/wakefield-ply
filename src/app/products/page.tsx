@@ -9,6 +9,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { CategoryCard } from "@/components/products/CategoryCard";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductsCatalogueExplorer } from "@/components/products/ProductsCatalogueExplorer";
+import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
 
 export const metadata: Metadata = {
   title: "Products | Plywood, Hardware, Laminates & Interior Materials",
@@ -75,14 +76,10 @@ export default function ProductsPage() {
 
       {/* Featured Products */}
       <section className="bg-pure-white">
-        <Container className="py-14 sm:py-20 lg:py-24 space-y-10">
-          <SectionHeading
-            eyebrow="FEATURED SELECTION"
-            title="Featured Products"
-            description="Selected product lines from the supplied catalogue. Contact our team for verified specifications and showroom availability."
-          />
+        <Container className="py-14 sm:py-20 lg:py-24 space-y-6">
+          <ProductCollectionHeading />
 
-          <ProductGrid products={featuredProducts} columns={3} />
+          <ProductGrid products={featuredProducts} columns={3} fullWidth />
         </Container>
       </section>
 

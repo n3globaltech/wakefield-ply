@@ -3,7 +3,6 @@ import { getFeaturedProducts } from "@/data/products";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import { SectionReveal } from "@/components/motion/SectionReveal";
 import { HairlineDivider } from "@/components/motion/HairlineDivider";
 import { HomeHero } from "@/components/sections/HomeHero";
@@ -11,6 +10,7 @@ import { LandingPreloader } from "@/components/motion/LandingPreloader";
 import { CategoryAboutTransition } from "@/components/sections/CategoryAboutTransition";
 import { CTASection } from "@/components/sections/CTASection";
 import { ProductGrid } from "@/components/products/ProductGrid";
+import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} | Plywood, Hardware & Interior Materials — Kannur`,
@@ -60,25 +60,12 @@ export default function HomePage() {
       {/* Section 5 — Featured Products */}
       <section className="bg-pure-white border-b border-border-stone">
         <Container className="py-20 sm:py-28 lg:py-32">
-          <div className="space-y-8">
-            <SectionReveal>
-              <SectionHeading
-                eyebrow="CURATED SELECTION"
-                title="Featured Products"
-                description="Explore selected products from our range. Contact our team for product details, specifications and availability."
-                action={
-                  <Button href="/products" variant="link" withArrow>
-                    Browse Full Catalogue
-                  </Button>
-                }
-              />
-            </SectionReveal>
+          <SectionReveal>
+            <ProductCollectionHeading />
+          </SectionReveal>
 
-            <HairlineDivider />
-          </div>
-
-          <SectionReveal delay={0.1} className="mt-12">
-            <ProductGrid products={featuredProducts} columns={3} />
+          <SectionReveal delay={0.1} className="mt-6">
+            <ProductGrid products={featuredProducts} columns={3} fullWidth />
           </SectionReveal>
         </Container>
       </section>

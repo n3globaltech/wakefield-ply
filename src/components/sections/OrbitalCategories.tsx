@@ -4,8 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, useTransform } from "motion/react";
-import type { MotionValue } from "motion/react";
 import { categories } from "@/data/categories";
 import type { Category } from "@/types/catalogue";
 
@@ -13,23 +11,14 @@ function CategoryCard({
   category,
   index,
   total,
-  scrollProgress,
-  reduceMotion,
 }: {
   category: Category;
   index: number;
   total: number;
-  scrollProgress: MotionValue<number>;
-  reduceMotion: boolean;
 }) {
-  const finish = 0.9;
-  const start = Math.min(index * 0.07, finish - 0.08);
-  const entryDistance = 82 * ((finish - start) / finish);
-  const y = useTransform(scrollProgress, [start, finish], [entryDistance, 0]);
-
   return (
-    <motion.div
-      style={reduceMotion ? undefined : { y }}
+    <div
+      data-category-card
       className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%]"
     >
       <Link
@@ -69,17 +58,12 @@ function CategoryCard({
           </span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
-export function OrbitalCategories({
-  scrollProgress,
-}: {
-  scrollProgress: MotionValue<number>;
-}) {
+export function OrbitalCategories() {
   const carouselRef = useRef<HTMLDivElement | null>(null);
-  const reduceMotion = useReducedMotion();
 
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -134,6 +118,7 @@ export function OrbitalCategories({
 
         <div
           ref={carouselRef}
+          data-lenis-prevent-horizontal
           className="relative z-10 flex h-[clamp(440px,58svh,660px)] min-h-0 shrink-0 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
           {categories.map((category, index) => (
@@ -142,8 +127,6 @@ export function OrbitalCategories({
               category={category}
               index={index}
               total={categories.length}
-              scrollProgress={scrollProgress}
-              reduceMotion={Boolean(reduceMotion)}
             />
           ))}
         </div>

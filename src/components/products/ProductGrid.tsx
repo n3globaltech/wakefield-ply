@@ -5,12 +5,14 @@ type ProductGridProps = {
   products: Product[];
   columns?: 3 | 4;
   emptyMessage?: string;
+  fullWidth?: boolean;
 };
 
 export function ProductGrid({
   products,
   columns = 3,
   emptyMessage = "No matching products were found.",
+  fullWidth = false,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -26,7 +28,9 @@ export function ProductGrid({
       : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <div className={`grid gap-6 lg:gap-7 ${gridCols}`}>
+    <div
+      className={`${fullWidth ? "relative left-1/2 w-screen -translate-x-1/2 px-5 sm:px-8 lg:px-14" : "w-full"} grid gap-2 ${gridCols}`}
+    >
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

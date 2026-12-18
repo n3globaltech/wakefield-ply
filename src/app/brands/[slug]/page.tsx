@@ -151,7 +151,7 @@ export default async function BrandDetailPage({
               .join(", ")}.`}
           />
 
-          <ProductGrid products={brandProducts} columns={3} />
+          <ProductGrid products={brandProducts} columns={3} fullWidth />
         </Container>
       </section>
 

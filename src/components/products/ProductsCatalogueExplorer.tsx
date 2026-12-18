@@ -198,6 +198,7 @@ export function ProductsCatalogueExplorer({
         <ProductGrid
           products={filteredProducts}
           columns={3}
+          fullWidth
           emptyMessage="No product lines matched your search or selected category. Try another keyword or request a quote directly for specific showroom requirements."
         />
       )}

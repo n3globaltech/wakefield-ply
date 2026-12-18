@@ -9,15 +9,16 @@ import {
   getPublishedProducts,
   getRelatedProducts,
 } from "@/data/products";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductGallery } from "@/components/products/ProductGallery";
+import { ProductDetailOptions } from "@/components/products/ProductDetailOptions";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { getDemoProductPrice } from "@/data/demo-product-presentation";
 
 export function generateStaticParams() {
   return getPublishedProducts().map((product) => ({
@@ -66,31 +67,21 @@ export default async function ProductDetailPage({
   const brand = product.brandSlug ? getBrandBySlug(product.brandSlug) : undefined;
   const relatedProducts = getRelatedProducts(product);
 
-  const quoteHref = `/request-a-quote?category=${encodeURIComponent(
-    category?.name || ""
-  )}&product=${encodeURIComponent(product.name)}&slug=${encodeURIComponent(
-    product.slug
-  )}${brand ? `&brand=${encodeURIComponent(brand.name)}` : ""}`;
-
   return (
     <>
-      {/* Top Section */}
-      <section className="border-b border-border-stone bg-warm-white">
-        <Container className="py-10 sm:py-14 lg:py-20">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Products", href: "/products" },
-              ...(category
-                ? [{ label: category.name, href: `/products/${category.slug}` }]
-                : []),
-              { label: product.name },
-            ]}
-          />
-
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left: Gallery */}
-            <div className="lg:col-span-6">
+      <section id="product-main-section" className="border-b border-border-stone bg-[#f3f0e9]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(380px,0.7fr)]">
+          <div className="px-3 py-3 sm:px-5 sm:py-5 lg:px-8 lg:py-8">
+            <div className="mb-4 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.1em] text-muted sm:text-[11px]">
+              <Link href="/products" className="transition-colors hover:text-ink">Products</Link>
+              <span aria-hidden="true">/</span>
+              {category && (
+                <Link href={`/products/${category.slug}`} className="transition-colors hover:text-ink">
+                  {category.name}
+                </Link>
+              )}
+            </div>
+            <div className="lg:pr-4">
               <ProductGallery
                 images={product.images}
                 productName={product.name}
@@ -98,87 +89,78 @@ export default async function ProductDetailPage({
                 isPlaceholder={product.imageIsPlaceholder}
               />
             </div>
+          </div>
 
-            {/* Right: Product Overview & Actions */}
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+          <div className="bg-[#f8f6f1] px-6 py-8 sm:px-10 sm:py-12 lg:min-h-[calc(100svh-72px)] lg:px-[clamp(32px,5vw,88px)] lg:py-14">
+            <div className="mx-auto flex max-w-[560px] flex-col gap-8 lg:sticky lg:top-28">
               <div className="space-y-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  {category && (
-                    <Link
-                      href={`/products/${category.slug}`}
-                      className="rounded-[2px] bg-pale-sage/65 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.11em] text-deep-forest hover:bg-pale-sage"
-                    >
-                      {category.name}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
+                  {product.subcategory && <span>{product.subcategory}</span>}
+                  {brand && (
+                    <Link href={`/brands/${brand.slug}`} className="hover:text-wakefield-green">
+                      {brand.name}
                     </Link>
                   )}
-                  {product.subcategory && (
-                    <span className="rounded-[2px] border border-border-stone bg-pure-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-                      {product.subcategory}
-                    </span>
-                  )}
                 </div>
-
-                <h1 className="text-[32px] sm:text-[40px] lg:text-[48px] font-semibold tracking-[-0.025em] leading-[1.08] text-ink">
+                <h1 className="text-[34px] font-medium leading-[1.04] tracking-[-0.05em] text-ink sm:text-[42px] lg:text-[clamp(42px,4vw,64px)]">
                   {product.name}
                 </h1>
-
-                {brand && (
-                  <p className="text-[14px] text-muted">
-                    Brand:{" "}
-                    <Link
-                      href={`/brands/${brand.slug}`}
-                      className="font-semibold text-wakefield-green hover:underline"
-                    >
-                      {brand.name}
-                    </Link>{" "}
-                    <span className="text-[12px]">
-                      (Relationship &amp; availability pending confirmation)
-                    </span>
-                  </p>
-                )}
-
-                <p className="text-[16px] sm:text-[18px] leading-[1.6] text-muted">
+                <p className="max-w-xl text-[14px] leading-[1.65] text-muted sm:text-[15px]">
                   {product.shortDescription}
                 </p>
-
-                {product.description && (
-                  <p className="text-[15px] leading-[1.65] text-ink/85">
-                    {product.description}
+                <div className="border-y border-ink/15 py-4">
+                  <p className="text-[23px] font-medium tracking-[-0.03em] text-ink">
+                    {getDemoProductPrice(product.id)}
                   </p>
-                )}
-
-                {/* CTAs */}
-                <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
-                  <Button
-                    href="#product-enquiry"
-                    variant="primary"
-                    size="lg"
-                    withArrow
-                  >
-                    Enquire Now
-                  </Button>
-                  <Button href={quoteHref} variant="outline" size="lg">
-                    Open Full Quote Form
-                  </Button>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.09em] text-muted">
+                    Indicative sample price · confirm current price with showroom
+                  </p>
                 </div>
               </div>
 
-              {/* Specifications summary if available */}
-              <div className="space-y-3 pt-4 border-t border-border-stone">
-                <EyebrowLabel>SUPPLIED DETAILS</EyebrowLabel>
-                <ProductSpecifications
-                  specifications={product.specifications}
-                  verificationNote={
-                    product.verificationNote ||
-                    (product.verificationStatus === "supplied-pending-confirmation"
-                      ? "[CONFIRM] Detailed dimensions, finishes, SKU codes and technical datasheets are subject to verification with Wakefield prior to order confirmation."
-                      : undefined)
-                  }
-                />
+              <ProductDetailOptions />
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Button href="#product-enquiry" variant="primary" size="lg" withArrow>
+                  Request product details
+                </Button>
+                <Button href="#product-specifications" variant="outline" size="lg">
+                  View specifications
+                </Button>
               </div>
+
+              <p className="text-[11px] leading-relaxed text-muted">
+                Finish availability, specifications and final pricing are confirmed by the Wakefield team.
+              </p>
+
             </div>
           </div>
-        </Container>
+        </div>
+      </section>
+
+      <section id="product-specifications" className="scroll-mt-24 border-b border-border-stone bg-pure-white">
+        <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-14">
+          <div>
+            <EyebrowLabel>PRODUCT DETAILS</EyebrowLabel>
+            <h2 className="mt-3 text-[30px] font-medium tracking-[-0.04em] text-ink sm:text-[38px]">
+              Details &amp; specifications.
+            </h2>
+          </div>
+          <div className="space-y-8">
+            <p className="max-w-3xl text-[15px] leading-[1.75] text-muted">
+              {product.description || product.shortDescription}
+            </p>
+            <ProductSpecifications
+              specifications={product.specifications}
+              verificationNote={
+                product.verificationNote ||
+                (product.verificationStatus === "supplied-pending-confirmation"
+                  ? "Detailed dimensions, finishes, SKU codes and technical datasheets are subject to verification with Wakefield."
+                  : undefined)
+              }
+            />
+          </div>
+        </div>
       </section>
 
       {/* Optional Features / Finishes / Downloads (only rendered when supplied) */}
@@ -287,7 +269,7 @@ export default async function ProductDetailPage({
                 ) : undefined
               }
             />
-            <ProductGrid products={relatedProducts} columns={3} />
+            <ProductGrid products={relatedProducts} columns={3} fullWidth />
           </Container>
         </section>
       )}
