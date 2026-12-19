@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { CartProvider } from "@/components/cart/CartProvider";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -59,18 +60,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-warm-white text-ink">
         <MotionProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-wakefield-green focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-pure-white"
-          >
-            Skip to main content
-          </a>
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppButton variant="floating" />
+          <CartProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-wakefield-green focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-pure-white"
+            >
+              Skip to main content
+            </a>
+            <Header />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppButton variant="floating" />
+          </CartProvider>
         </MotionProvider>
       </body>
     </html>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { contactConfig, getWhatsAppUrl } from "@/config/contact";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { contactConfig } from "@/config/contact";
 import { Container } from "@/components/ui/Container";
-import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
-import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { BlurText } from "@/components/motion/BlurText";
 
 export const metadata: Metadata = {
   title: "Contact Us | Wakefield Plywoods Impex Pvt. Ltd.",
@@ -17,161 +17,64 @@ export const metadata: Metadata = {
 
 export default function ContactUsPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="CONTACT WAKEFIELD"
-        title="Let’s Talk About Your Requirements"
-        description="Looking for a product, exploring options for an upcoming project or interested in working with Wakefield? Contact our team. We will be happy to assist you."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Contact Us" },
-        ]}
-      />
+    <section className="min-h-[calc(100svh-72px)] border-b border-border-stone bg-[#f4f2ed] text-ink">
+      <Container className="py-10 sm:py-14 lg:py-16">
+        <h1
+          aria-label="Let’s talk materials"
+          className="mb-10 whitespace-nowrap text-[clamp(30px,8vw,136px)] font-extrabold uppercase leading-[0.84] tracking-[-0.085em] text-ink sm:mb-12"
+        >
+          <BlurText
+            text="Let’s talk materials"
+            trigger="load"
+            delay={130}
+            stepDuration={1.1}
+            distance={24}
+            blur={12}
+            startDelay={120}
+            className="block whitespace-nowrap"
+          />
+        </h1>
 
-      <section className="border-b border-border-stone bg-pure-white">
-        <Container className="py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Column: Contact Details & Map */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="space-y-4">
-                <EyebrowLabel>SHOWROOM &amp; OFFICE DETAILS</EyebrowLabel>
-                <h2 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] text-ink">
-                  {contactConfig.companyName}
-                </h2>
-                <p className="text-[15px] leading-[1.6] text-muted">
-                  Reach out directly via phone, WhatsApp, email, or visit our
-                  showroom location in Valapattanam, Kannur.
-                </p>
-              </div>
-
-              <div className="divide-y divide-border-stone rounded-[4px] border border-border-stone bg-warm-white">
-                <div className="flex items-start gap-3.5 p-5">
-                  <Phone
-                    className="mt-0.5 h-5 w-5 shrink-0 text-wakefield-green"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
-                      Phone {!contactConfig.phoneConfirmed && "[CONFIRM]"}
-                    </p>
-                    <a
-                      href={contactConfig.phoneHref}
-                      className="block text-[16px] font-semibold text-ink hover:text-wakefield-green"
-                    >
-                      {contactConfig.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-5">
-                  <MessageCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-wakefield-green"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
-                      WhatsApp {!contactConfig.whatsappConfirmed && "[CONFIRM]"}
-                    </p>
-                    <a
-                      href={getWhatsAppUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-[16px] font-semibold text-wakefield-green hover:underline"
-                    >
-                      Chat on WhatsApp →
-                    </a>
-                    {!contactConfig.whatsappConfirmed && (
-                      <p className="text-[12px] text-muted">
-                        {contactConfig.whatsappNote}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-5">
-                  <Mail
-                    className="mt-0.5 h-5 w-5 shrink-0 text-wakefield-green"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
-                      Email {!contactConfig.emailConfirmed && "[CONFIRM]"}
-                    </p>
-                    <a
-                      href={contactConfig.emailHref}
-                      className="block text-[16px] font-semibold text-ink break-all hover:text-wakefield-green"
-                    >
-                      {contactConfig.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-5">
-                  <MapPin
-                    className="mt-0.5 h-5 w-5 shrink-0 text-wakefield-green"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
-                      Address {!contactConfig.addressConfirmed && "[CONFIRM]"}
-                    </p>
-                    <address className="not-italic text-[15px] leading-[1.6] text-ink">
-                      {contactConfig.addressLines.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </address>
-                    {!contactConfig.addressConfirmed && (
-                      <p className="text-[12px] text-muted">
-                        {contactConfig.addressConfirmationNote}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-5">
-                  <Clock
-                    className="mt-0.5 h-5 w-5 shrink-0 text-wakefield-green"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
-                      Business Hours [CONFIRM]
-                    </p>
-                    <p className="text-[14px] text-muted">
-                      {contactConfig.businessHours}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Google Maps Embed */}
-              <div className="space-y-2">
-                <div className="overflow-hidden rounded-[4px] border border-border-stone bg-soft-stone">
-                  <iframe
-                    title="Wakefield Plywoods Impex Pvt. Ltd. Location Map"
-                    src={contactConfig.mapEmbedUrl}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-[280px] w-full border-0"
-                  />
-                </div>
-                <p className="text-[12px] text-muted">
-                  Location pin based on supplied address (Mill Road,
-                  Valapattanam, Kannur). Confirm exact Google Maps showroom pin
-                  prior to publication.
-                </p>
-              </div>
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <aside className="lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e8e4dc] lg:aspect-[4/5]">
+              <Image
+                src="/images/hero/interior-hero.jpg"
+                alt="Warm wood finishes in a contemporary Wakefield interior"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover"
+                priority
+              />
             </div>
+          </aside>
 
-            {/* Right Column: Contact Form */}
-            <div className="lg:col-span-7">
-              <ContactForm />
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
+          <main className="lg:col-span-7">
+            <ContactForm />
+          </main>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-ink/20 pt-6 text-[13px] sm:grid-cols-3 sm:gap-8">
+          <a
+            href={contactConfig.emailHref}
+            className="flex items-start gap-3 text-ink transition-colors hover:text-wakefield-green"
+          >
+            <Mail className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="break-all">{contactConfig.email}</span>
+          </a>
+          <a
+            href={contactConfig.phoneHref}
+            className="flex items-start gap-3 text-ink transition-colors hover:text-wakefield-green"
+          >
+            <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{contactConfig.phoneDisplay}</span>
+          </a>
+          <address className="flex items-start gap-3 not-italic leading-[1.6] text-ink">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{contactConfig.addressLines.join(", ")}</span>
+          </address>
+        </div>
+      </Container>
+    </section>
   );
 }

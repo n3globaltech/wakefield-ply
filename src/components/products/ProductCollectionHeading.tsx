@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BlurText } from "@/components/motion/BlurText";
 
 export function ProductCollectionHeading() {
   return (
     <div className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-5 border-b border-border-stone px-5 pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:px-8 lg:px-14">
-      <h2 className="shrink-0 text-[34px] font-medium leading-none tracking-[-0.055em] text-ink sm:text-[42px] lg:text-[48px]">
-        Products
+      <h2 aria-label="Products" className="shrink-0 whitespace-nowrap text-[clamp(54px,9vw,148px)] font-black uppercase leading-[0.78] tracking-[-0.08em] text-ink">
+        <span className="sr-only">Products</span>
+        <BlurText text="Products" trigger="view" delay={80} stepDuration={0.7} distance={24} blur={11} className="block" />
       </h2>
       <Link
         href="/products"

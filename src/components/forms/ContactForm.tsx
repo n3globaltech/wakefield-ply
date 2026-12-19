@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2, Info, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -12,8 +12,11 @@ import { submitEnquiry } from "@/lib/api/enquiries";
 import type { EnquirySubmissionResponse } from "@/types/catalogue";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { FoldSend } from "@/components/motion/FoldSend";
 
 export function ContactForm() {
+  const submitButtonRef = useRef<HTMLButtonElement | null>(null);
+  const responseRef = useRef<EnquirySubmissionResponse | null>(null);
   const [submitState, setSubmitState] = useState<{
     status: "idle" | "submitting" | "success" | "error";
     response?: EnquirySubmissionResponse;
@@ -31,7 +34,6 @@ export function ContactForm() {
       fullName: "",
       mobileNumber: "",
       email: "",
-      companyName: "",
       subject: "",
       message: "",
     },
@@ -45,10 +47,9 @@ export function ContactForm() {
       const response = await submitEnquiry({
         enquiryType: "general-contact",
         fullName: values.fullName,
-        mobileNumber: values.mobileNumber,
+        mobileNumber: values.mobileNumber || "",
         email: values.email || undefined,
-        companyName: values.companyName || undefined,
-        subject: values.subject,
+        subject: values.subject || undefined,
         message: values.message,
         sourcePage:
           typeof window !== "undefined"
@@ -57,7 +58,7 @@ export function ContactForm() {
         submittedAt: new Date().toISOString(),
       });
 
-      setSubmitState({ status: "success", response });
+      responseRef.current = response;
       reset();
     } catch (error) {
       setSubmitState({
@@ -67,24 +68,20 @@ export function ContactForm() {
             ? error.message
             : "Unable to submit your enquiry at this moment. Please call or WhatsApp our team directly.",
       });
+      throw error;
     }
   };
 
-  return (
-    <div className="rounded-[4px] border border-border-stone bg-pure-white p-6 sm:p-8 lg:p-10">
-      <div className="mb-6 space-y-2 border-b border-border-stone pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-wakefield-green">
-          Send a Message
-        </p>
-        <h2 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.015em] text-ink">
-          Contact Wakefield
-        </h2>
-        <p className="text-[15px] text-muted">
-          Share your enquiry and our team will respond with the information you
-          need.
-        </p>
-      </div>
+  const validateAndSubmit = async () => {
+    let invalid = false;
+    await handleSubmit(onSubmit, () => {
+      invalid = true;
+    })();
+    if (invalid) throw new Error("Please complete the required fields.");
+  };
 
+  return (
+    <div>
       {submitState.status === "success" && submitState.response ? (
         <div
           role="status"
@@ -125,20 +122,27 @@ export function ContactForm() {
               size="sm"
               onClick={() => setSubmitState({ status: "idle" })}
             >
-              Send Another Message
+              Send Another Enquiry
             </Button>
             <WhatsAppButton label="Chat on WhatsApp" />
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            submitButtonRef.current?.click();
+          }}
+          noValidate
+          className="space-y-8"
+        >
+          <div className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
+            <div className="sm:col-span-2">
               <label
                 htmlFor="contact-fullName"
-                className="mb-1.5 block text-[14px] font-semibold text-ink"
+                className="mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
               >
-                Full Name <span className="text-red-700">*</span>
+                Name <span className="text-red-700">*</span>
               </label>
               <input
                 id="contact-fullName"
@@ -146,8 +150,8 @@ export function ContactForm() {
                 autoComplete="name"
                 {...register("fullName")}
                 aria-invalid={Boolean(errors.fullName)}
-                className="h-12 w-full rounded-[4px] border border-border-stone bg-pure-white px-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
-                placeholder="Your full name"
+                className="h-12 w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 text-[16px] text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none focus:ring-0"
+                placeholder="Your name"
               />
               {errors.fullName && (
                 <p className="mt-1.5 text-[13px] text-red-700" role="alert">
@@ -158,33 +162,10 @@ export function ContactForm() {
 
             <div>
               <label
-                htmlFor="contact-mobileNumber"
-                className="mb-1.5 block text-[14px] font-semibold text-ink"
-              >
-                Mobile Number <span className="text-red-700">*</span>
-              </label>
-              <input
-                id="contact-mobileNumber"
-                type="tel"
-                autoComplete="tel"
-                {...register("mobileNumber")}
-                aria-invalid={Boolean(errors.mobileNumber)}
-                className="h-12 w-full rounded-[4px] border border-border-stone bg-pure-white px-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
-                placeholder="+91 98765 43210"
-              />
-              {errors.mobileNumber && (
-                <p className="mt-1.5 text-[13px] text-red-700" role="alert">
-                  {errors.mobileNumber.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
                 htmlFor="contact-email"
-                className="mb-1.5 block text-[14px] font-semibold text-ink"
+                className="mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
               >
-                Email Address
+                Email <span className="text-muted">(optional)</span>
               </label>
               <input
                 id="contact-email"
@@ -192,8 +173,8 @@ export function ContactForm() {
                 autoComplete="email"
                 {...register("email")}
                 aria-invalid={Boolean(errors.email)}
-                className="h-12 w-full rounded-[4px] border border-border-stone bg-pure-white px-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
-                placeholder="you@example.com"
+                className="h-12 w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 text-[16px] text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none focus:ring-0"
+                placeholder="Email address"
               />
               {errors.email && (
                 <p className="mt-1.5 text-[13px] text-red-700" role="alert">
@@ -204,37 +185,49 @@ export function ContactForm() {
 
             <div>
               <label
-                htmlFor="contact-companyName"
-                className="mb-1.5 block text-[14px] font-semibold text-ink"
+                htmlFor="contact-mobileNumber"
+                className="mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
               >
-                Company / Business Name
+                Phone Number <span className="text-red-700">*</span>
               </label>
               <input
-                id="contact-companyName"
-                type="text"
-                autoComplete="organization"
-                {...register("companyName")}
-                className="h-12 w-full rounded-[4px] border border-border-stone bg-pure-white px-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
-                placeholder="Optional"
+                id="contact-mobileNumber"
+                type="tel"
+                autoComplete="tel"
+                {...register("mobileNumber")}
+                aria-invalid={Boolean(errors.mobileNumber)}
+                className="h-12 w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 text-[16px] text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none focus:ring-0"
+                placeholder="Phone number"
               />
+              {errors.mobileNumber && (
+                <p className="mt-1.5 text-[13px] text-red-700" role="alert">
+                  {errors.mobileNumber.message}
+                </p>
+              )}
             </div>
           </div>
 
           <div>
             <label
               htmlFor="contact-subject"
-              className="mb-1.5 block text-[14px] font-semibold text-ink"
+              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
             >
-              Subject <span className="text-red-700">*</span>
+              Subject <span className="text-muted">(optional)</span>
             </label>
-            <input
+            <select
               id="contact-subject"
-              type="text"
               {...register("subject")}
               aria-invalid={Boolean(errors.subject)}
-              className="h-12 w-full rounded-[4px] border border-border-stone bg-pure-white px-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
-              placeholder="e.g., Showroom visit, product enquiry, dealer enquiry"
-            />
+              className="h-12 w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 text-[16px] text-ink focus:border-ink focus:outline-none focus:ring-0"
+            >
+              <option value="">Choose a subject</option>
+              <option value="New product enquiry">Product enquiry</option>
+              <option value="Project enquiry">Project enquiry</option>
+              <option value="Showroom visit">Showroom visit</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Jobs">Jobs</option>
+              <option value="Something else">Something else</option>
+            </select>
             {errors.subject && (
               <p className="mt-1.5 text-[13px] text-red-700" role="alert">
                 {errors.subject.message}
@@ -245,7 +238,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-message"
-              className="mb-1.5 block text-[14px] font-semibold text-ink"
+              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-muted"
             >
               Message <span className="text-red-700">*</span>
             </label>
@@ -254,7 +247,7 @@ export function ContactForm() {
               rows={5}
               {...register("message")}
               aria-invalid={Boolean(errors.message)}
-              className="w-full rounded-[4px] border border-border-stone bg-pure-white p-3.5 text-[15px] text-ink focus:border-wakefield-green focus:outline-none"
+              className="w-full resize-y rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[16px] text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none focus:ring-0"
               placeholder="Tell us about the products or project requirements you would like to discuss..."
             />
             {errors.message && (
@@ -275,22 +268,21 @@ export function ContactForm() {
           )}
 
           <div className="pt-2">
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
+            <FoldSend
+              ref={submitButtonRef}
+              onSend={validateAndSubmit}
+              onSuccess={() => {
+                if (responseRef.current) {
+                  setSubmitState({ status: "success", response: responseRef.current });
+                  responseRef.current = null;
+                }
+              }}
               disabled={submitState.status === "submitting"}
-              className="w-full sm:w-auto"
-            >
-              {submitState.status === "submitting" ? (
-                <span className="inline-flex items-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Submitting...
-                </span>
-              ) : (
-                "Submit Enquiry"
-              )}
-            </Button>
+              label="Submit enquiry"
+              pendingLabel="Sending"
+              successLabel="Sent"
+              retryLabel="Try again"
+            />
           </div>
         </form>
       )}

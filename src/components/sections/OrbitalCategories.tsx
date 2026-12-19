@@ -4,6 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { BlurText } from "@/components/motion/BlurText";
 import { categories } from "@/data/categories";
 import type { Category } from "@/types/catalogue";
 
@@ -11,15 +13,29 @@ function CategoryCard({
   category,
   index,
   total,
+  isInView,
+  reduceMotion,
 }: {
   category: Category;
   index: number;
   total: number;
+  isInView: boolean;
+  reduceMotion: boolean;
 }) {
+  const hiddenState = { y: 96, opacity: 0 };
+  const visibleState = { y: 0, opacity: 1 };
+
   return (
-    <div
+    <motion.div
       data-category-card
-      className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%]"
+      className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%] will-change-transform"
+      initial={reduceMotion ? false : hiddenState}
+      animate={reduceMotion || isInView ? visibleState : hiddenState}
+      transition={{
+        duration: reduceMotion ? 0 : 0.72,
+        delay: reduceMotion ? 0 : Math.min(index, 4) * 0.16,
+        ease: [0.22, 1, 0.36, 1] as const,
+      }}
     >
       <Link
         href={`/products/${category.slug}`}
@@ -58,12 +74,14 @@ function CategoryCard({
           </span>
         </div>
       </Link>
-    </div>
+    </motion.div>
   );
 }
 
 export function OrbitalCategories() {
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
+  const isInView = useInView(carouselRef, { once: true, amount: 0.45 });
 
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -77,7 +95,7 @@ export function OrbitalCategories() {
   return (
     <section
       aria-labelledby="product-categories-heading"
-      className="relative flex h-svh min-h-[680px] items-center overflow-hidden border-b border-border-stone bg-[#f4f4f1]"
+      className="relative flex h-svh min-h-[680px] items-center overflow-hidden border-b border-border-stone bg-pure-white"
     >
       <div
         aria-hidden="true"
@@ -92,9 +110,11 @@ export function OrbitalCategories() {
         <div className="relative z-10 mb-5 flex items-end justify-between gap-4 sm:mb-7">
           <h2
             id="product-categories-heading"
+            aria-label="Materials"
             className="whitespace-nowrap text-[clamp(54px,9vw,148px)] font-black uppercase leading-[0.78] tracking-[-0.08em] text-ink"
           >
-            Materials
+            <span className="sr-only">Materials</span>
+            <BlurText text="Materials" trigger="view" delay={70} stepDuration={0.7} distance={24} blur={11} className="block" />
           </h2>
           <div className="mb-1 flex shrink-0 items-center gap-2 sm:gap-3">
             <button
@@ -127,6 +147,8 @@ export function OrbitalCategories() {
               category={category}
               index={index}
               total={categories.length}
+              isInView={isInView}
+              reduceMotion={Boolean(reduceMotion)}
             />
           ))}
         </div>

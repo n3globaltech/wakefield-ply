@@ -20,11 +20,15 @@ export function LandingPreloader() {
     const hideTimer = setTimeout(() => {
       setVisible(false);
     }, 1550);
+    const readyTimer = setTimeout(() => {
+      window.dispatchEvent(new Event("wakefield:landing-ready"));
+    }, 2100);
 
     return () => {
       cancelAnimationFrame(startFrame);
       clearInterval(progressTimer);
       clearTimeout(hideTimer);
+      clearTimeout(readyTimer);
     };
   }, [shouldReduceMotion]);
 

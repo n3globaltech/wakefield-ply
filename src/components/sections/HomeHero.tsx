@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BlurText } from "@/components/motion/BlurText";
 import {
   motion,
   useReducedMotion,
@@ -14,6 +15,20 @@ import {
 export function HomeHero() {
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+  const [preloaderFinished, setPreloaderFinished] = useState(false);
+  const [heroImageRevealed, setHeroImageRevealed] = useState(false);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setPreloaderFinished(true);
+      return;
+    }
+
+    const handleReady = () => setPreloaderFinished(true);
+    window.addEventListener("wakefield:landing-ready", handleReady);
+    return () => window.removeEventListener("wakefield:landing-ready", handleReady);
+  }, [shouldReduceMotion]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -51,18 +66,38 @@ export function HomeHero() {
             transition={{
               type: "spring",
               bounce: 0,
-              duration: 3.4,
+              duration: 1.8,
             }}
             className="relative h-full w-full will-change-transform"
           >
-            <Image
-              src="/images/hero/interior-hero.jpg"
-              alt="Contemporary architectural interior with wood veneer cabinetry, fluted wall panels and modern hardware"
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+            <motion.div
+              initial={shouldReduceMotion ? false : { clipPath: "inset(100% 0 0 0)" }}
+              animate={
+                shouldReduceMotion || (heroImageLoaded && preloaderFinished)
+                  ? { clipPath: "inset(0 0 0 0)" }
+                  : { clipPath: "inset(100% 0 0 0)" }
+              }
+              transition={{
+                duration: 0.78,
+                ease: [0.76, 0, 0.24, 1],
+              }}
+              onAnimationComplete={() => {
+                if (heroImageLoaded && preloaderFinished) {
+                  setHeroImageRevealed(true);
+                }
+              }}
+              className="absolute inset-0 overflow-hidden"
+            >
+              <Image
+                src="/images/hero/interior-hero.jpg"
+                alt="Contemporary architectural interior with wood veneer cabinetry, fluted wall panels and modern hardware"
+                fill
+                preload
+                sizes="100vw"
+                onLoad={() => setHeroImageLoaded(true)}
+                className="object-cover object-center"
+              />
+            </motion.div>
           </motion.div>
 
           {/* Subtle scrim keeping bright architectural daylight while ensuring crisp white right-half legibility */}
@@ -84,24 +119,21 @@ export function HomeHero() {
           }
           className="relative z-10 flex h-full flex-1 flex-col justify-around px-6 pt-20 pb-12 sm:px-10 lg:px-14 lg:pt-24 lg:pb-16"
         >
-          <div className="max-w-xl space-y-5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]">
+          {(heroImageRevealed || shouldReduceMotion) && (
+            <>
+              <div className="max-w-xl space-y-5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]">
             <h1 className="text-[32px] sm:text-[40px] lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.03em] leading-[1.1] text-pure-white">
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={
-                    shouldReduceMotion ? false : { y: "105%", opacity: 0.001 }
-                  }
-                  animate={{ y: "0%", opacity: 1 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.18,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  Materials That Shape Better Spaces.
-                </motion.span>
-              </span>
+              <span className="sr-only">Materials That Shape Better Spaces.</span>
+              <BlurText
+                text="Materials That Shape Better Spaces."
+                trigger="load"
+                startDelay={100}
+                delay={90}
+                stepDuration={0.55}
+                distance={20}
+                blur={9}
+                className="block"
+              />
             </h1>
 
             <motion.p
@@ -117,10 +149,10 @@ export function HomeHero() {
               Explore plywood, hardware and interior solutions for the spaces you
               imagine — crafted for furniture, kitchens and modern interiors.
             </motion.p>
-          </div>
+              </div>
 
-          {/* Bottom Action Link (framer-gt5bj7-container) */}
-          <motion.div
+              {/* Bottom Action Link (framer-gt5bj7-container) */}
+              <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -146,7 +178,9 @@ export function HomeHero() {
               />
             </Link>
 
-          </motion.div>
+              </motion.div>
+            </>
+          )}
         </motion.div>
       </div>
     </section>

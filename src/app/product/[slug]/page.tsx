@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileDown } from "lucide-react";
@@ -15,10 +16,11 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductDetailOptions } from "@/components/products/ProductDetailOptions";
+import { ProductStickyBar } from "@/components/products/ProductStickyBar";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { getDemoProductPrice } from "@/data/demo-product-presentation";
+import { getDemoProductPrice, getDemoProductPriceAmount } from "@/data/demo-product-presentation";
 
 export function generateStaticParams() {
   return getPublishedProducts().map((product) => ({
@@ -69,72 +71,114 @@ export default async function ProductDetailPage({
 
   return (
     <>
-      <section id="product-main-section" className="border-b border-border-stone bg-[#f3f0e9]">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(380px,0.7fr)]">
-          <div className="px-3 py-3 sm:px-5 sm:py-5 lg:px-8 lg:py-8">
-            <div className="mb-4 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.1em] text-muted sm:text-[11px]">
-              <Link href="/products" className="transition-colors hover:text-ink">Products</Link>
-              <span aria-hidden="true">/</span>
-              {category && (
-                <Link href={`/products/${category.slug}`} className="transition-colors hover:text-ink">
-                  {category.name}
+      <ProductStickyBar
+        productId={product.id}
+        productName={product.name}
+        brandName={brand?.name}
+        product={{
+          id: product.id,
+          slug: product.slug,
+          name: product.name,
+          category: category?.name || product.categorySlug,
+          brand: brand?.name,
+          image: product.images[0] || category?.image || "/images/categories/plywood/plywood-cover.jpg",
+          price: getDemoProductPriceAmount(product.id),
+        }}
+        suggestions={relatedProducts.slice(0, 2).map((suggestion) => {
+          const suggestionBrand = suggestion.brandSlug ? getBrandBySlug(suggestion.brandSlug) : undefined;
+          const suggestionCategory = getCategoryBySlug(suggestion.categorySlug);
+          return {
+            id: suggestion.id,
+            slug: suggestion.slug,
+            name: suggestion.name,
+            category: suggestionCategory?.name || suggestion.categorySlug,
+            brand: suggestionBrand?.name,
+            image: suggestion.images[0] || suggestionCategory?.image || "/images/categories/plywood/plywood-cover.jpg",
+            price: getDemoProductPriceAmount(suggestion.id),
+          };
+        })}
+      />
+
+      <section
+        id="product-main-section"
+        className="border-b border-border-stone bg-[#faf7f0]"
+      >
+        <div className="mx-auto grid min-h-[calc(100svh-194px)] max-w-[1920px] grid-cols-1 gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(250px,0.78fr)_minmax(380px,1.42fr)_minmax(270px,0.78fr)] lg:items-center lg:gap-8 lg:px-8 lg:py-10">
+          <div className="flex h-full flex-col justify-center py-3 lg:py-10">
+            <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
+              {category?.name || product.categorySlug} {product.subcategory ? `· ${product.subcategory}` : ""}
+            </p>
+            <p className="mt-5 max-w-[360px] text-[14px] leading-[1.55] text-ink sm:text-[15px]">
+              {product.shortDescription}
+            </p>
+            <p className="mt-5 text-[20px] font-medium tracking-[-0.03em] text-ink">
+              {getDemoProductPrice(product.id)}
+            </p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.08em] text-muted">
+              Indicative sample price · confirm with showroom
+            </p>
+            {product.sourceUrl && (
+              <a
+                href={product.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 w-fit text-[11px] text-muted underline underline-offset-4 hover:text-ink"
+              >
+                View Ozone product details
+              </a>
+            )}
+
+            {product.features && product.features.length > 0 && (
+              <ul className="mt-6 max-w-[360px] space-y-2 text-[12px] leading-[1.45] text-ink sm:text-[13px]">
+                {product.features.slice(0, 5).map((feature) => (
+                  <li key={feature} className="flex gap-2">
+                    <span aria-hidden="true">·</span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {relatedProducts[0] && (
+              <div className="mt-8 max-w-[360px]">
+                <p className="mb-3 text-[13px] font-medium">Pairs well with</p>
+                <Link
+                  href={`/product/${relatedProducts[0].slug}`}
+                  className="flex items-center gap-4 bg-[#f1eee8] p-3 transition-colors hover:bg-soft-stone"
+                >
+                  <span className="relative block h-16 w-20 shrink-0 overflow-hidden bg-warm-white">
+                    <Image
+                      src={relatedProducts[0].images[0] || "/images/hero/interior-hero.jpg"}
+                      alt=""
+                      fill
+                      unoptimized={relatedProducts[0].images[0]?.endsWith(".svg")}
+                      className="object-contain p-2"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[12px] font-medium">{relatedProducts[0].name}</span>
+                    <span className="mt-1 block text-[11px] text-muted">Explore related range</span>
+                  </span>
                 </Link>
-              )}
-            </div>
-            <div className="lg:pr-4">
-              <ProductGallery
-                images={product.images}
-                productName={product.name}
-                imageAlt={product.imageAlt}
-                isPlaceholder={product.imageIsPlaceholder}
-              />
-            </div>
+              </div>
+            )}
           </div>
 
-          <div className="bg-[#f8f6f1] px-6 py-8 sm:px-10 sm:py-12 lg:min-h-[calc(100svh-72px)] lg:px-[clamp(32px,5vw,88px)] lg:py-14">
-            <div className="mx-auto flex max-w-[560px] flex-col gap-8 lg:sticky lg:top-28">
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
-                  {product.subcategory && <span>{product.subcategory}</span>}
-                  {brand && (
-                    <Link href={`/brands/${brand.slug}`} className="hover:text-wakefield-green">
-                      {brand.name}
-                    </Link>
-                  )}
-                </div>
-                <h1 className="text-[34px] font-medium leading-[1.04] tracking-[-0.05em] text-ink sm:text-[42px] lg:text-[clamp(42px,4vw,64px)]">
-                  {product.name}
-                </h1>
-                <p className="max-w-xl text-[14px] leading-[1.65] text-muted sm:text-[15px]">
-                  {product.shortDescription}
-                </p>
-                <div className="border-y border-ink/15 py-4">
-                  <p className="text-[23px] font-medium tracking-[-0.03em] text-ink">
-                    {getDemoProductPrice(product.id)}
-                  </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.09em] text-muted">
-                    Indicative sample price · confirm current price with showroom
-                  </p>
-                </div>
-              </div>
-
-              <ProductDetailOptions />
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <Button href="#product-enquiry" variant="primary" size="lg" withArrow>
-                  Request product details
-                </Button>
-                <Button href="#product-specifications" variant="outline" size="lg">
-                  View specifications
-                </Button>
-              </div>
-
-              <p className="text-[11px] leading-relaxed text-muted">
-                Finish availability, specifications and final pricing are confirmed by the Wakefield team.
-              </p>
-
-            </div>
+          <div className="min-w-0">
+            <ProductGallery
+              images={product.images}
+              productName={product.name}
+              imageAlt={product.imageAlt}
+            />
           </div>
+
+          <aside id="product-options" className="self-center bg-[#f1eee8]">
+            <div className="flex gap-1 px-5 pt-4 text-[10px] font-medium uppercase tracking-[0.06em] text-muted">
+              <Link href="#product-specifications" className="bg-[#d8d4cd] px-2 py-1 text-ink">Product</Link>
+              <Link href="#product-options" className="px-2 py-1 hover:text-ink">Materials</Link>
+            </div>
+            <ProductDetailOptions />
+          </aside>
         </div>
       </section>
 

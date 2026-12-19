@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
+import { BlurText } from "@/components/motion/BlurText";
 
 type PageHeroProps = {
   eyebrow?: string;
@@ -41,7 +42,8 @@ export function PageHero({
             </EyebrowLabel>
           )}
           <h1 className="text-[32px] sm:text-[44px] lg:text-[56px] font-semibold tracking-[-0.025em] leading-[1.06]">
-            {title}
+            <span className="sr-only">{title}</span>
+            <BlurText text={title} trigger="view" delay={65} stepDuration={0.55} distance={16} blur={8} className="block" />
           </h1>
           {description && (
             <p

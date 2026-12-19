@@ -1,4 +1,5 @@
 import type { Product } from "@/types/catalogue";
+import { ozoneFingerprintProducts } from "@/data/ozone-fingerprint-products";
 
 export const products: Product[] = [
   // ============================================================================
@@ -1215,6 +1216,7 @@ export const products: Product[] = [
     verificationStatus: "supplied-pending-confirmation",
     published: true,
   },
+  ...ozoneFingerprintProducts,
 ];
 
 export function getPublishedProducts(): Product[] {

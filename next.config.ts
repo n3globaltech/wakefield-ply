@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "files.ozone.in",
+        pathname: "/assets/ProductImages/**",
+      },
+    ],
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",

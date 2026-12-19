@@ -277,6 +277,7 @@ export const categories: Category[] = [
     subcategories: [
       "Smart Door Locks",
       "Digital Door Locks",
+      "Fingerprint Safes",
       "Video Door Phones",
       "Furniture Locks",
       "Mechanical Locks",

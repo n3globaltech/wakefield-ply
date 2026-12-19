@@ -17,8 +17,8 @@ export const contactFormSchema = z.object({
   fullName: z
     .string()
     .trim()
-    .min(2, "Please enter your full name (at least 2 characters).")
-    .max(100, "Full name is too long."),
+    .min(2, "Please enter your name (at least 2 characters).")
+    .max(100, "Name is too long."),
   mobileNumber: z
     .string()
     .trim()
@@ -28,12 +28,7 @@ export const contactFormSchema = z.object({
     .trim()
     .email("Please enter a valid email address.")
     .or(z.literal("")),
-  companyName: z.string().trim().max(120).optional(),
-  subject: z
-    .string()
-    .trim()
-    .min(3, "Please enter a brief subject.")
-    .max(140, "Subject must be under 140 characters."),
+  subject: z.string().trim().max(140, "Subject must be under 140 characters.").optional(),
   message: z
     .string()
     .trim()

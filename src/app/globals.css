@@ -48,3 +48,58 @@ body {
   outline: 2px solid var(--wakefield-green);
   outline-offset: 2px;
 }
+
+.fold-send-button {
+  position: relative;
+  display: inline-flex;
+  min-width: 190px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 20px;
+  color: var(--ink-black);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  isolation: isolate;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.fold-send-button:hover:not(:disabled) {
+  background: var(--ink-black);
+  color: var(--warm-white);
+}
+
+.fold-send-button:focus-visible {
+  outline: 2px solid var(--wakefield-green);
+  outline-offset: 3px;
+}
+
+.fold-send-button:disabled {
+  cursor: progress;
+}
+
+.fold-send-button__plane {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.fold-send-button__label {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-send-button {
+    transition: none;
+  }
+}

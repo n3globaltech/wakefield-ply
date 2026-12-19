@@ -44,6 +44,7 @@ export type Product = {
   description?: string;
   sku?: string;
   images: string[];
+  sourceUrl?: string;
   imageAlt?: string;
   imageIsPlaceholder?: boolean;
   specifications?: ProductSpecification[];

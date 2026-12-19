@@ -83,7 +83,7 @@ export function AboutFeatureSection() {
   return (
     <motion.div
       id="about-wakefield"
-      className="relative z-20 bg-warm-white"
+      className="relative z-20 bg-pure-white"
     >
       {/* Section 3 — Editorial Intro + three images settling into a staggered row */}
       <section aria-label="About Wakefield Intro" className="pb-20 sm:pb-28 lg:pb-36">

@@ -23,44 +23,30 @@ export function CategoryAboutTransition() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const cards = gsap.utils.toArray<HTMLElement>("[data-category-card]", root);
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: about,
           start: "top bottom",
-          end: "top 30%",
+          end: "top 25%",
           // Lenis already eases the scroll position; direct scrubbing avoids stacking lag.
           scrub: true,
           invalidateOnRefresh: true,
         },
       });
 
-      const cardFinish = 0.72;
-      cards.forEach((card, index) => {
-        const start = Math.min(index * 0.065, cardFinish - 0.1);
-        const duration = cardFinish - start;
-        const entryDistance = 90 * (duration / cardFinish);
-        timeline.fromTo(
-          card,
-          { y: entryDistance },
-          { y: 0, duration, ease: "none" },
-          start,
-        );
-      });
-
       timeline
         .fromTo(
           aboutContent,
-          { y: "49vh" },
-          { y: "0vh", duration: 0.28, ease: "none" },
-          cardFinish,
+          { y: "28vh" },
+          { y: "0vh", duration: 1, ease: "none" },
+          0,
         )
         .fromTo(
           wash,
           { opacity: 0 },
-          { opacity: 0.48, duration: 0.28, ease: "none" },
-          cardFinish,
+          { opacity: 0.48, duration: 1, ease: "none" },
+          0,
         );
     }, root);
 
