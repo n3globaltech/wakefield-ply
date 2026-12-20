@@ -17,6 +17,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductDetailOptions } from "@/components/products/ProductDetailOptions";
 import { ProductStickyBar } from "@/components/products/ProductStickyBar";
+import { SaveProductButton } from "@/components/products/SaveProductButton";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -117,6 +118,20 @@ export default async function ProductDetailPage({
             <p className="mt-1 text-[10px] uppercase tracking-[0.08em] text-muted">
               Indicative sample price · confirm with showroom
             </p>
+            <div className="mt-3">
+              <SaveProductButton
+                inline
+                product={{
+                  id: product.id,
+                  slug: product.slug,
+                  name: product.name,
+                  category: category?.name || product.categorySlug,
+                  brand: brand?.name,
+                  image: product.images[0] || category?.image || "/images/categories/plywood/plywood-cover.jpg",
+                  price: getDemoProductPriceAmount(product.id),
+                }}
+              />
+            </div>
             {product.sourceUrl && (
               <a
                 href={product.sourceUrl}

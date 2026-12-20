@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Product } from "@/types/catalogue";
 import { getCategoryBySlug } from "@/data/categories";
 import { getBrandBySlug } from "@/data/brands";
-import { getDemoProductPrice } from "@/data/demo-product-presentation";
+import { getDemoProductPrice, getDemoProductPriceAmount } from "@/data/demo-product-presentation";
 import { SaveProductButton } from "./SaveProductButton";
 
 const demoHoverImages: Record<Product["categorySlug"], string> = {
@@ -61,7 +61,18 @@ export function ProductCard({ product, collection = false }: ProductCardProps) {
             className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
           />}
         </Link>
-        <SaveProductButton productName={product.name} dark={collection} />
+        <SaveProductButton
+          product={{
+            id: product.id,
+            slug: product.slug,
+            name: product.name,
+            category: category?.name || product.categorySlug,
+            brand: brand?.name,
+            image: primaryImage,
+            price: getDemoProductPriceAmount(product.id),
+          }}
+          dark={collection}
+        />
       </div>
 
       <div className="flex flex-1 flex-col px-3 pb-4 pt-3 sm:px-4 sm:pb-5">

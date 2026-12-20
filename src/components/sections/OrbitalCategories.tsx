@@ -40,7 +40,7 @@ function CategoryCard({
     once: isMobile,
     amount: 0.35,
   });
-  const visible = isInView && cardInCarousel;
+  const visible = isInView && (isMobile || cardInCarousel);
   const hiddenState = { y: 96, opacity: 0 };
   const visibleState = { y: 0, opacity: 1 };
 
@@ -48,12 +48,12 @@ function CategoryCard({
     <motion.div
       ref={cardRef}
       data-category-card
-      className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%] will-change-transform"
+      className="h-[clamp(360px,48svh,560px)] min-h-0 w-[90%] flex-[0_0_90%] snap-start px-3 sm:w-[46vw] sm:flex-[0_0_46vw] sm:px-0 lg:w-auto lg:flex-[0_0_24%] will-change-transform"
       initial={reduceMotion ? false : hiddenState}
       animate={reduceMotion || visible ? visibleState : hiddenState}
       transition={{
         duration: reduceMotion ? 0 : visible ? 0.65 : 0.35,
-        delay: reduceMotion ? 0 : visible ? (index % 4) * 0.12 : 0,
+        delay: reduceMotion || isMobile ? 0 : visible ? (index % 4) * 0.12 : 0,
         ease: [0.22, 1, 0.36, 1] as const,
       }}
     >
@@ -130,8 +130,8 @@ export function OrbitalCategories() {
           backgroundSize: "52px 52px",
         }}
       />
-      <div className="relative mx-auto flex h-full w-full flex-col px-4 pb-[5svh] pt-[9svh] sm:px-6 lg:px-8">
-        <div className="relative z-10 mb-5 flex items-end justify-between gap-4 sm:mb-7">
+      <div className="relative mx-auto flex h-full w-full flex-col pb-[5svh] pt-[9svh] sm:px-6 lg:px-8">
+        <div className="relative z-10 mb-5 flex items-end justify-between gap-4 px-4 sm:mb-7 sm:px-0">
           <motion.h2
             id="product-categories-heading"
             initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
@@ -166,7 +166,7 @@ export function OrbitalCategories() {
         <div
           ref={carouselRef}
           data-lenis-prevent-horizontal
-          className="relative z-10 flex h-[clamp(440px,58svh,660px)] min-h-0 shrink-0 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
+          className="relative z-10 flex h-[clamp(440px,58svh,660px)] min-h-0 shrink-0 snap-x snap-mandatory overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
           {categories.map((category, index) => (
             <CategoryCard
@@ -185,7 +185,7 @@ export function OrbitalCategories() {
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={reduceMotion || sectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
-          className="relative z-10 mt-4 text-[12px] font-medium tracking-[0.01em] text-muted sm:mt-5 sm:text-[13px]"
+          className="relative z-10 mt-4 px-4 text-[12px] font-medium tracking-[0.01em] text-muted sm:mt-5 sm:px-0 sm:text-[13px]"
         >
           Explore our product categories
         </motion.p>

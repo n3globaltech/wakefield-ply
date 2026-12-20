@@ -9,6 +9,7 @@ import { ShoppingBagIcon } from "./ShoppingBagIcon";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { categories } from "@/data/categories";
 import { useCart } from "@/components/cart/CartProvider";
+import { useFavourites } from "@/components/favourites/FavouritesProvider";
 import { MobileNavigation } from "./MobileNavigation";
 
 type MegaMenuItem = {
@@ -38,6 +39,7 @@ function HeaderContent() {
   const isContactPage = pathname === "/contact-us";
   const shouldReduceMotion = useReducedMotion();
   const { items: cartItems } = useCart();
+  const { favourites } = useFavourites();
   const [scrolled, setScrolled] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [whyShowcaseVisible, setWhyShowcaseVisible] = useState(false);
@@ -262,16 +264,21 @@ function HeaderContent() {
           {/* Right-side utility links */}
           <div className="hidden items-center gap-3 justify-self-end lg:flex">
             <Link
-              href="/products"
-              aria-label="Browse products"
-              title="Browse products"
-              className={`inline-flex h-10 w-9 items-center justify-center transition-colors ${
+              href="/favourites"
+              aria-label={favourites.length ? `Favourites, ${favourites.length} items` : "Favourites"}
+              title="Favourites"
+              className={`relative inline-flex h-10 w-9 items-center justify-center transition-colors ${
                 isTransparentHeroBar
                   ? "text-pure-white/90 hover:text-pure-white"
                   : "text-ink hover:text-wakefield-green"
               }`}
             >
               <Heart className="h-[17px] w-[17px]" aria-hidden="true" />
+              {favourites.length > 0 && (
+                <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-wakefield-green px-1 text-[9px] font-semibold text-white">
+                  {favourites.length}
+                </span>
+              )}
             </Link>
             <Link
               href="/cart"
@@ -295,13 +302,18 @@ function HeaderContent() {
           {/* Mobile Controls */}
           <div className="flex items-center gap-2.5 lg:hidden">
             <Link
-              href="/products"
-              aria-label="Browse products"
-              className={`inline-flex h-10 w-9 items-center justify-center ${
+              href="/favourites"
+              aria-label={favourites.length ? `Favourites, ${favourites.length} items` : "Favourites"}
+              className={`relative inline-flex h-10 w-9 items-center justify-center ${
                 isTransparentHeroBar ? "text-pure-white" : "text-ink"
               }`}
             >
               <Heart className="h-[17px] w-[17px]" aria-hidden="true" />
+              {favourites.length > 0 && (
+                <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-wakefield-green px-1 text-[9px] font-semibold text-white">
+                  {favourites.length}
+                </span>
+              )}
             </Link>
             <Link
               href="/cart"
