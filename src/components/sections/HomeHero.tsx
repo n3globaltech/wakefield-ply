@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -10,6 +10,13 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+
+const { props: mobileHero } = getImageProps({
+  src: "/images/hero/living-room-mobile.webp",
+  alt: "Warm contemporary living room with wood paneling and sculptural coffee tables",
+  fill: true,
+  sizes: "100vw",
+});
 
 export function HomeHero() {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -93,15 +100,23 @@ export function HomeHero() {
               }}
               className="absolute inset-0 overflow-hidden"
             >
-              <Image
-                src="/images/hero/interior-hero.jpg"
-                alt="Contemporary architectural interior with wood veneer cabinetry, fluted wall panels and modern hardware"
-                fill
-                preload
-                sizes="100vw"
-                onLoad={() => setHeroImageLoaded(true)}
-                className="object-cover object-center"
-              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={mobileHero.srcSet}
+                  sizes="100vw"
+                />
+                <Image
+                  src="/images/hero/living-room-desktop.webp"
+                  alt={mobileHero.alt}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="100vw"
+                  onLoad={() => setHeroImageLoaded(true)}
+                  className="object-cover object-center"
+                />
+              </picture>
               {/* The scrim reveals with the image. */}
               <div
                 aria-hidden="true"
