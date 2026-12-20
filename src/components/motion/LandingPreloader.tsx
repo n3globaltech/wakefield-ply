@@ -4,6 +4,26 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+const INTRO_SEEN_KEY = "wakefield-landing-intro-seen";
+let introCompletedInMemory = false;
+
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1" || introCompletedInMemory;
+  } catch {
+    return introCompletedInMemory;
+  }
+}
+
+function markIntroSeen() {
+  introCompletedInMemory = true;
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+  } catch {
+    // The in-memory flag covers navigation when storage is unavailable.
+  }
+}
+
 export function LandingPreloader() {
   const shouldReduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
@@ -11,6 +31,13 @@ export function LandingPreloader() {
 
   useEffect(() => {
     if (shouldReduceMotion) return;
+    if (hasSeenIntro()) {
+      const readyFrame = requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("wakefield:landing-ready"));
+      });
+      return () => cancelAnimationFrame(readyFrame);
+    }
+
     const startFrame = requestAnimationFrame(() => {
       setVisible(true);
     });
@@ -21,6 +48,7 @@ export function LandingPreloader() {
       setVisible(false);
     }, 1550);
     const readyTimer = setTimeout(() => {
+      markIntroSeen();
       window.dispatchEvent(new Event("wakefield:landing-ready"));
     }, 2100);
 

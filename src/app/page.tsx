@@ -7,6 +7,7 @@ import { HomeHero } from "@/components/sections/HomeHero";
 import { LandingPreloader } from "@/components/motion/LandingPreloader";
 import { CategoryAboutTransition } from "@/components/sections/CategoryAboutTransition";
 import { WhyWakefieldShowcase } from "@/components/sections/WhyWakefieldShowcase";
+import { FounderMessage } from "@/components/sections/FounderMessage";
 import { CTASection } from "@/components/sections/CTASection";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
@@ -23,7 +24,7 @@ export default function HomePage() {
   const featuredProducts = getFeaturedProducts();
 
   return (
-    <>
+    <div className="bg-pure-white">
       <LandingPreloader />
       {/* Section 1 — Full-Viewport Hero (Screenshot 1) */}
       <HomeHero />
@@ -47,8 +48,10 @@ export default function HomePage() {
       {/* Section 6 — Why Wakefield Full-Screen Scroll Showcase */}
       <WhyWakefieldShowcase />
 
+      <FounderMessage />
+
       {/* Section 7 — Enquiry CTA */}
       <CTASection />
-    </>
+    </div>
   );
 }

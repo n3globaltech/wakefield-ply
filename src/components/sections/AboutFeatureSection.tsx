@@ -86,14 +86,14 @@ export function AboutFeatureSection() {
       className="relative z-20 bg-pure-white"
     >
       {/* Section 3 — Editorial Intro + three images settling into a staggered row */}
-      <section aria-label="About Wakefield Intro" className="pb-20 sm:pb-28 lg:pb-36">
+      <section aria-label="Our Craftsmanship" className="pb-20 sm:pb-28 lg:pb-36">
         <div className="w-full px-5 pt-20 pb-14 sm:px-8 sm:pt-28 sm:pb-20 lg:px-10 lg:pt-32 lg:pb-24">
           <div className="relative mx-auto w-full md:w-[88%] lg:w-[88%]">
             <div className="mb-4 md:mb-0 md:absolute md:left-0 md:top-3">
-              <DotLabel>About</DotLabel>
+              <DotLabel>Our Craftsmanship</DotLabel>
             </div>
             <ScrollWordReveal
-              text="Wakefield brings trusted plywood, hardware and architectural finishes together—from structural core to final detail, helping projects take shape."
+              text="We select quality raw materials and combine skilled craftsmanship with modern machinery to create durable plywood and interior solutions. Every finish is designed to bring precision, elegance and lasting performance to residential and commercial spaces."
               className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[40px] lg:text-[50px] md:indent-[26%]"
             />
             <div className="mt-7 sm:mt-9">
@@ -203,7 +203,7 @@ export function AboutFeatureSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:sticky lg:top-24">
+            <div className="lg:col-span-5">
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-soft-stone">
                 <Image
                   src="/images/categories/laminates/laminates-cover.jpg"

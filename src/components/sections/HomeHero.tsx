@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BlurText } from "@/components/motion/BlurText";
 import {
   motion,
   useReducedMotion,
@@ -30,6 +29,12 @@ export function HomeHero() {
     return () => window.removeEventListener("wakefield:landing-ready", handleReady);
   }, [shouldReduceMotion]);
 
+  useEffect(() => {
+    if (heroImageLoaded && (heroImageRevealed || shouldReduceMotion)) {
+      window.dispatchEvent(new Event("wakefield:hero-ready"));
+    }
+  }, [heroImageLoaded, heroImageRevealed, shouldReduceMotion]);
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -43,7 +48,7 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full overflow-hidden bg-deep-forest text-pure-white"
+      className="relative w-full overflow-hidden bg-pure-white text-pure-white"
     >
       {/* Exact framer-1hh8ruw 100dvh flex-row 50/50 split */}
       <div className="relative flex h-[100dvh] min-h-[640px] w-full flex-row items-center justify-center">
@@ -97,14 +102,15 @@ export function HomeHero() {
                 onLoad={() => setHeroImageLoaded(true)}
                 className="object-cover object-center"
               />
+              {/* The scrim reveals with the image. */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-ink/25 lg:bg-gradient-to-l lg:from-ink/55 lg:via-ink/35 lg:to-ink/10"
+              />
             </motion.div>
           </motion.div>
 
-          {/* Subtle scrim keeping bright architectural daylight while ensuring crisp white right-half legibility */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-ink/25 lg:bg-gradient-to-l lg:from-ink/55 lg:via-ink/35 lg:to-ink/10"
-          />
+
         </motion.div>
 
         {/* Left 50% empty architectural spacer (framer-1gfzyh7 hidden-hs3fwc) */}
@@ -119,30 +125,25 @@ export function HomeHero() {
           }
           className="relative z-10 flex h-full flex-1 flex-col justify-around px-6 pt-20 pb-12 sm:px-10 lg:px-14 lg:pt-24 lg:pb-16"
         >
-          {(heroImageRevealed || shouldReduceMotion) && (
+          {heroImageLoaded && (heroImageRevealed || shouldReduceMotion) && (
             <>
               <div className="max-w-xl space-y-5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]">
-            <h1 className="text-[32px] sm:text-[40px] lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.03em] leading-[1.1] text-pure-white">
-              <span className="sr-only">Materials That Shape Better Spaces.</span>
-              <BlurText
-                text="Materials That Shape Better Spaces."
-                trigger="load"
-                startDelay={100}
-                delay={90}
-                stepDuration={0.55}
-                distance={20}
-                blur={9}
-                className="block"
-              />
-            </h1>
+            <motion.h1
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
+              className="text-[32px] sm:text-[40px] lg:text-[44px] xl:text-[48px] font-medium tracking-[-0.03em] leading-[1.1] text-pure-white"
+            >
+              Materials That Shape Better Spaces.
+            </motion.h1>
 
             <motion.p
               initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.85,
-                delay: 0.34,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.55,
+                delay: 0.12,
+                ease: "easeOut",
               }}
               className="text-[18px] sm:text-[21px] lg:text-[23px] font-normal tracking-[-0.015em] leading-[1.35] text-pure-white/95"
             >
@@ -156,10 +157,9 @@ export function HomeHero() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              type: "spring",
-              bounce: 0.2,
-              duration: 1.3,
-              delay: 0.5,
+              duration: 0.55,
+              delay: 0.24,
+              ease: "easeOut",
             }}
             className="flex flex-wrap items-center gap-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]"
           >

@@ -119,7 +119,12 @@ function CartDrawer() {
   }, [isOpen, closeCart]);
 
   return (
-    <div className={`fixed inset-0 z-[100] ${isOpen ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!isOpen}>
+    <div
+      hidden={!isOpen}
+      inert={!isOpen}
+      className={`fixed inset-0 z-[100] ${isOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+      aria-hidden={!isOpen}
+    >
       <button
         type="button"
         tabIndex={isOpen ? 0 : -1}

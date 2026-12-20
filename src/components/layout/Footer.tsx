@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { legalLinks, mainNavLinks } from "@/data/navigation";
 import { contactConfig } from "@/config/contact";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-warm-white text-ink">
+    <footer className="relative z-30 overflow-hidden bg-warm-white text-ink">
       <div className="px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10 lg:pt-24">
         <div className="mx-auto w-full md:w-[76%]">
           <h2 className="max-w-[24rem] text-[20px] font-semibold leading-[1.2] tracking-[-0.035em] sm:text-[22px]">
@@ -31,7 +32,11 @@ export function Footer() {
             </button>
           </form>
 
-          <nav aria-label="Footer navigation" className="mt-16 grid grid-cols-2 gap-x-5 gap-y-4 text-[13px] font-medium sm:grid-cols-4 sm:items-center">
+          <div className="mt-6">
+            <SocialLinks />
+          </div>
+
+          <nav aria-label="Footer navigation" className="relative z-10 mt-16 grid grid-cols-2 gap-x-5 gap-y-4 text-[13px] font-medium sm:grid-cols-4 sm:items-center">
             <p>© 2026 Wakefield Ply</p>
             <div className="flex flex-wrap gap-x-1">
               {legalLinks.map((item, index) => (
@@ -53,17 +58,17 @@ export function Footer() {
               <Link href="/about-us" className="transition-opacity hover:opacity-60">About</Link>
               {", "}
               <Link href="/contact-us" className="transition-opacity hover:opacity-60">Contact</Link>
+              {", "}
+              <Link href="/video-gallery" className="transition-opacity hover:opacity-60">Video Gallery</Link>
             </div>
           </nav>
         </div>
 
-        <Link
-          href="/"
-          aria-label="Wakefield Ply — Home"
-          className="mt-14 block whitespace-nowrap text-center text-[22vw] font-semibold leading-[0.78] tracking-[-0.085em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wakefield-green sm:mt-20"
+        <div
+          className="pointer-events-none mt-14 block whitespace-nowrap text-center text-[22vw] font-semibold leading-[0.78] tracking-[-0.085em] sm:mt-20"
         >
           Wakefield<span className="ml-[0.02em] align-top text-[0.15em] tracking-normal">®</span>
-        </Link>
+        </div>
       </div>
     </footer>
   );

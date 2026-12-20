@@ -2,10 +2,9 @@ import type { NavLink } from "@/types/catalogue";
 
 export const mainNavLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
+  { label: "About", href: "/about-us" },
   { label: "Products", href: "/products", hasDropdown: true },
-  { label: "Our Brands", href: "/brands" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export const primaryNavCta = {

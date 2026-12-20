@@ -1,15 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
   motion,
+  useAnimationControls,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
+import type { Variants } from "motion/react";
 
 type WhyWakefieldPillar = {
   number: string;
@@ -59,10 +61,92 @@ const pillars: WhyWakefieldPillar[] = [
   },
 ];
 
+const wipeVariants: Variants = {
+  hidden: { clipPath: "inset(0 0 100% 0)" },
+  visible: {
+    clipPath: "inset(0 0 0% 0)",
+    transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] },
+  },
+};
+
+const photoVariants: Variants = {
+  hidden: { clipPath: "inset(0 0 100% 0)", scale: 1.055 },
+  visible: {
+    clipPath: "inset(0 0 0% 0)",
+    scale: 1,
+    transition: { duration: 1.05, delay: 0.16, ease: [0.76, 0, 0.24, 1] },
+  },
+};
+
+function ShowcaseImageLayer({
+  pillar,
+  current,
+  previous,
+  onReady,
+}: {
+  pillar: WhyWakefieldPillar;
+  current: boolean;
+  previous: boolean;
+  onReady: () => void;
+}) {
+  const controls = useAnimationControls();
+
+  useEffect(() => {
+    if (current) {
+      controls.set("hidden");
+      void controls.start("visible");
+    } else {
+      controls.set(previous ? "visible" : "hidden");
+    }
+    return () => controls.stop();
+  }, [controls, current, previous]);
+
+  return (
+    <motion.div
+      initial="hidden"
+      animate={controls}
+      aria-hidden={!current}
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${current ? "z-[2]" : previous ? "z-[1]" : "z-0"}`}
+    >
+      <motion.div variants={wipeVariants} className="absolute inset-0 bg-wakefield-green" />
+      <motion.div variants={photoVariants} className="absolute inset-0">
+        <Image
+          src={pillar.image}
+          alt={pillar.imageAlt}
+          fill
+          sizes="100vw"
+          loading="eager"
+          onLoad={async (event) => {
+            const image = event.currentTarget;
+            try {
+              await image.decode();
+            } catch {
+              if (!image.naturalWidth) return;
+            }
+            onReady();
+          }}
+          className="object-cover"
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function WhyWakefieldShowcase() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [readyImages, setReadyImages] = useState<number[]>([]);
+  const [displayed, setDisplayed] = useState<{ current: number; previous: number | null } | null>(null);
+
+  useEffect(() => {
+    if (!readyImages.includes(activeIndex)) return;
+    setDisplayed((last) =>
+      last?.current === activeIndex
+        ? last
+        : { current: activeIndex, previous: last?.current ?? null }
+    );
+  }, [activeIndex, readyImages]);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -138,31 +222,21 @@ export function WhyWakefieldShowcase() {
         style={{ height: `${pillars.length * 100}svh` }}
       >
         <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-10 py-12 xl:px-14 xl:py-14">
-          {/* Full-screen transitioning background images */}
-          <AnimatePresence mode="sync">
-            <motion.div
-              key={active.number}
-              initial={{ clipPath: "inset(0 0 100% 0)", scale: 1.055 }}
-              animate={{ clipPath: "inset(0 0 0% 0)", scale: 1 }}
-              exit={{ clipPath: "inset(100% 0 0 0)", scale: 1.025 }}
-              transition={{ duration: 1.05, ease: [0.76, 0, 0.24, 1] }}
-              className="pointer-events-none absolute inset-0 will-change-[clip-path,transform]"
-            >
-              <Image
-                src={active.image}
-                alt={active.imageAlt}
-                fill
-                sizes="100vw"
-                priority={activeIndex === 0}
-                className="object-cover"
-              />
-            </motion.div>
-          </AnimatePresence>
+          {/* Keep the last photo visible until the next one is decoded. */}
+          {pillars.map((pillar, index) => (
+            <ShowcaseImageLayer
+              key={pillar.number}
+              pillar={pillar}
+              current={displayed?.current === index}
+              previous={displayed?.previous === index}
+              onReady={() => setReadyImages((ready) => ready.includes(index) ? ready : [...ready, index])}
+            />
+          ))}
 
           {/* Keep the full-bleed photo while protecting text contrast. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/25 to-ink/35"
+            className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-ink/70 via-ink/25 to-ink/35"
           />
 
           {/* Bottom Content: Animated Title + Description + Progress */}

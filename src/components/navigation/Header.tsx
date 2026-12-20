@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Heart, Menu, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, Heart, Menu } from "lucide-react";
+import { ShoppingBagIcon } from "./ShoppingBagIcon";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { categories } from "@/data/categories";
-import { brands } from "@/data/brands";
 import { useCart } from "@/components/cart/CartProvider";
 import { MobileNavigation } from "./MobileNavigation";
 
-type MegaMenuType = "products" | "brands";
 type MegaMenuItem = {
   slug: string;
   name: string;
@@ -28,41 +27,31 @@ const productMenuItems: MegaMenuItem[] = categories.map((category) => ({
   imageAlt: category.imageAlt,
 }));
 
-const brandImageCategory: Record<string, string> = {
-  ozone: "hardware",
-  "black-and-white": "door-fittings",
-  dorset: "door-fittings",
-  hettich: "kitchen-accessories",
-};
-
-const brandMenuItems: MegaMenuItem[] = brands.map((brand) => {
-  const category = categories.find(
-    (item) => item.slug === (brandImageCategory[brand.slug] ?? brand.categories[0]),
-  ) ?? categories[0];
-
-  return {
-    slug: brand.slug,
-    name: brand.name,
-    href: `/brands/${brand.slug}`,
-    image: category.image,
-    imageAlt: `${brand.name} products in ${category.name.toLowerCase()}`,
-  };
-});
-
 export function Header() {
+  const pathname = usePathname();
+  return <HeaderContent key={pathname} />;
+}
+
+function HeaderContent() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isContactPage = pathname === "/contact-us";
   const shouldReduceMotion = useReducedMotion();
   const { items: cartItems } = useCart();
   const [scrolled, setScrolled] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
   const [whyShowcaseVisible, setWhyShowcaseVisible] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [dropdownType, setDropdownType] = useState<MegaMenuType>("products");
   const [activeMenuSlug, setActiveMenuSlug] = useState(productMenuItems[0]?.slug ?? "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const handleHeroReady = () => setHeroReady(true);
+    window.addEventListener("wakefield:hero-ready", handleHeroReady);
+    return () => window.removeEventListener("wakefield:hero-ready", handleHeroReady);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,20 +63,32 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (!isHome) {
-      setWhyShowcaseVisible(false);
-      return;
-    }
+    if (!isHome) return;
 
     const showcase = document.querySelector<HTMLElement>("[data-why-showcase]");
     if (!showcase) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setWhyShowcaseVisible(entry.isIntersecting),
-      { threshold: 0 },
-    );
-    observer.observe(showcase);
-    return () => observer.disconnect();
+    let frame = 0;
+    const updateNavbar = () => {
+      const rect = showcase.getBoundingClientRect();
+      setWhyShowcaseVisible(rect.top <= 30 && rect.bottom > 30);
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateNavbar();
+      });
+    };
+
+    updateNavbar();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, [isHome]);
 
   useEffect(() => {
@@ -112,13 +113,8 @@ export function Header() {
     };
   }, []);
 
-  const openDropdown = (type: MegaMenuType = dropdownType) => {
+  const openDropdown = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    if (type !== dropdownType) {
-      const items = type === "products" ? productMenuItems : brandMenuItems;
-      setActiveMenuSlug(items[0]?.slug ?? "");
-      setDropdownType(type);
-    }
     setDropdownOpen(true);
   };
 
@@ -131,7 +127,7 @@ export function Header() {
   const isTransparentHeroBar =
     isHome && !dropdownOpen && (!scrolled || whyShowcaseVisible);
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-  const menuItems = dropdownType === "products" ? productMenuItems : brandMenuItems;
+  const menuItems = productMenuItems;
   const activeMenuIndex = Math.max(
     0,
     menuItems.findIndex((item) => item.slug === activeMenuSlug),
@@ -150,38 +146,45 @@ export function Header() {
   return (
     <>
       <motion.header
-        initial={shouldReduceMotion || isContactPage ? false : { y: -10, opacity: 0.001 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{
-          type: "spring",
-          damping: 30,
-          stiffness: 120,
-          mass: 1,
-          delay: isHome ? 0.15 : 0,
-        }}
+        initial={
+          isHome
+            ? shouldReduceMotion ? false : { clipPath: "inset(100% 0 0 0)" }
+            : shouldReduceMotion || isContactPage ? false : { y: -10, opacity: 0.001 }
+        }
+        animate={
+          isHome
+            ? { clipPath: heroReady || shouldReduceMotion ? "inset(0 0 0 0)" : "inset(100% 0 0 0)" }
+            : { y: 0, opacity: 1 }
+        }
+        transition={
+          isHome
+            ? { duration: shouldReduceMotion ? 0 : 0.78, ease: [0.76, 0, 0.24, 1] }
+            : { type: "spring", damping: 30, stiffness: 120, mass: 1 }
+        }
         className={`${
           isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
-        } z-40 w-full border-b transition-all duration-300 ease-out ${
+        } z-40 w-full border-0 transition-all duration-300 ease-out ${isHome && !heroReady ? "invisible" : "visible"} ${
           isTransparentHeroBar
             ? whyShowcaseVisible
               ? "h-[60px] border-transparent bg-transparent text-pure-white"
-              : "h-[60px] border-pure-white/15 bg-gradient-to-b from-ink/50 via-ink/20 to-transparent text-pure-white"
+              : "h-[60px] border-transparent bg-transparent text-pure-white"
             : dropdownOpen
               ? scrolled
-                ? "h-[64px] border-border-stone bg-pure-white text-ink"
-                : "h-[72px] border-border-stone bg-pure-white text-ink"
+                ? "h-[64px] border-transparent bg-warm-white text-ink"
+                : "h-[72px] border-transparent bg-warm-white text-ink"
               : scrolled
               ? "h-[64px] border-border-stone bg-pure-white/95 text-ink backdrop-blur-md"
               : "h-[72px] border-border-stone/70 bg-warm-white text-ink"
         }`}
       >
-        <div className="flex h-full w-full items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+        <div className="flex h-full w-full items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
           {/* Left: Wakefield Logo */}
           <Link
             href="/"
             aria-label="Wakefield Ply — Home"
             className="inline-flex shrink-0 items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wakefield-green"
           >
+            {(!isHome || heroReady) && (
             <Image
               src={
                 isTransparentHeroBar
@@ -194,17 +197,32 @@ export function Header() {
               preload
               className="h-auto w-[116px] transition-all duration-200 sm:w-[132px]"
             />
+            )}
           </Link>
 
           {/* Center navigation, framed by the brand and utility links */}
           <nav
             aria-label="Main Navigation"
-            className="hidden items-center gap-2 lg:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
+            <Link
+              href="/about-us"
+              className={`${navLinkBase} ${
+                isTransparentHeroBar
+                  ? "text-pure-white/90 hover:text-pure-white"
+                  : pathname === "/about-us"
+                    ? "text-wakefield-green"
+                    : "text-ink hover:text-wakefield-green"
+              }`}
+            >
+              <span>About</span>
+              <span aria-hidden="true" className={underlineClass} />
+            </Link>
+            <span aria-hidden="true" className="select-none">,</span>
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => openDropdown("products")}
+              onMouseEnter={openDropdown}
               onMouseLeave={scheduleCloseDropdown}
             >
               <div className="inline-flex items-center">
@@ -219,48 +237,13 @@ export function Header() {
                         : "text-ink hover:text-wakefield-green"
                   }`}
                 >
-                  <span>Products,</span>
+                  <span>Products</span>
                   <span aria-hidden="true" className={underlineClass} />
                 </Link>
               </div>
             </div>
 
-            <div
-              onMouseEnter={() => openDropdown("brands")}
-              onMouseLeave={scheduleCloseDropdown}
-            >
-              <Link
-                href="/brands"
-                className={`${navLinkBase} ${
-                  isTransparentHeroBar
-                    ? "text-pure-white/90 hover:text-pure-white"
-                    : pathname.startsWith("/brands")
-                      ? "text-wakefield-green"
-                      : "text-ink hover:text-wakefield-green"
-                }`}
-              >
-                <span>Our Brands</span>
-                <span aria-hidden="true" className={underlineClass} />
-              </Link>
-            </div>
-
-          </nav>
-
-          {/* Right-side utility links */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              href="/about-us"
-              className={`${navLinkBase} ${
-                isTransparentHeroBar
-                  ? "text-pure-white/90 hover:text-pure-white"
-                  : pathname === "/about-us"
-                    ? "text-wakefield-green"
-                    : "text-ink hover:text-wakefield-green"
-              }`}
-            >
-              <span>About,</span>
-              <span aria-hidden="true" className={underlineClass} />
-            </Link>
+            <span aria-hidden="true" className="select-none">,</span>
             <Link
               href="/contact-us"
               className={`${navLinkBase} ${
@@ -274,7 +257,10 @@ export function Header() {
               <span>Contact</span>
               <span aria-hidden="true" className={underlineClass} />
             </Link>
-            <span aria-hidden="true" className="mx-1 h-5 w-px bg-current/15" />
+          </nav>
+
+          {/* Right-side utility links */}
+          <div className="hidden items-center gap-3 justify-self-end lg:flex">
             <Link
               href="/products"
               aria-label="Browse products"
@@ -297,7 +283,7 @@ export function Header() {
                   : "text-ink hover:text-wakefield-green"
               }`}
             >
-              <ShoppingCart className="h-[17px] w-[17px]" aria-hidden="true" />
+              <ShoppingBagIcon />
               {cartCount > 0 && (
                 <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-wakefield-green px-1 text-[9px] font-semibold text-white">
                   {cartCount}
@@ -324,7 +310,7 @@ export function Header() {
                 isTransparentHeroBar ? "text-pure-white" : "text-ink"
               }`}
             >
-              <ShoppingCart className="h-[17px] w-[17px]" aria-hidden="true" />
+              <ShoppingBagIcon />
               {cartCount > 0 && (
                 <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-wakefield-green px-1 text-[9px] font-semibold text-white">
                   {cartCount}
@@ -355,11 +341,11 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={() => openDropdown(dropdownType)}
+            onMouseEnter={openDropdown}
             onMouseLeave={scheduleCloseDropdown}
             role="dialog"
-            aria-label={dropdownType === "products" ? "Product categories" : "Our brands"}
-            className={`fixed inset-x-0 z-30 bottom-0 overflow-y-auto border-t border-border-stone bg-warm-white text-ink shadow-xl ${
+            aria-label="Product categories"
+            className={`fixed inset-x-0 z-30 bottom-0 overflow-y-auto border-t border-border-stone bg-warm-white text-ink shadow-none ${
               isHome ? (scrolled ? "top-[64px]" : "top-[72px]") : scrolled ? "top-[64px]" : "top-[72px]"
             }`}
           >
@@ -390,11 +376,11 @@ export function Header() {
                 })}
                 </ul>
                 <Link
-                  href={dropdownType === "products" ? "/products" : "/brands"}
+                  href="/products"
                   onClick={() => setDropdownOpen(false)}
                   className="group mt-7 inline-flex min-h-10 items-center gap-2 border-b border-ink/40 text-[14px] font-medium text-ink transition-colors hover:border-wakefield-green hover:text-wakefield-green"
                 >
-                  {dropdownType === "products" ? "Explore all products" : "Explore all brands"}
+                  Explore all products
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -409,7 +395,7 @@ export function Header() {
                     className="group block min-w-0"
                   >
                     <motion.div
-                      key={`image-${dropdownType}-${item.slug}`}
+                      key={`image-${item.slug}`}
                       initial={shouldReduceMotion ? false : { opacity: 0.6, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}

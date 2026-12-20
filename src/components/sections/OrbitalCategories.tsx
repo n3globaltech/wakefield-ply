@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { BlurText } from "@/components/motion/BlurText";
 import { categories } from "@/data/categories";
 import type { Category } from "@/types/catalogue";
 
@@ -15,25 +14,35 @@ function CategoryCard({
   total,
   isInView,
   reduceMotion,
+  carouselRef,
 }: {
   category: Category;
   index: number;
   total: number;
   isInView: boolean;
   reduceMotion: boolean;
+  carouselRef: React.RefObject<HTMLDivElement | null>;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const cardInCarousel = useInView(cardRef, {
+    root: carouselRef,
+    once: false,
+    amount: 0.35,
+  });
+  const visible = isInView && cardInCarousel;
   const hiddenState = { y: 96, opacity: 0 };
   const visibleState = { y: 0, opacity: 1 };
 
   return (
     <motion.div
+      ref={cardRef}
       data-category-card
       className="h-[clamp(360px,48svh,560px)] min-h-0 w-[82vw] flex-[0_0_82vw] snap-start sm:w-[46vw] sm:flex-[0_0_46vw] lg:w-auto lg:flex-[0_0_24%] will-change-transform"
       initial={reduceMotion ? false : hiddenState}
-      animate={reduceMotion || isInView ? visibleState : hiddenState}
+      animate={reduceMotion || visible ? visibleState : hiddenState}
       transition={{
-        duration: reduceMotion ? 0 : 0.72,
-        delay: reduceMotion ? 0 : Math.min(index, 4) * 0.16,
+        duration: reduceMotion ? 0 : visible ? 0.65 : 0.35,
+        delay: reduceMotion ? 0 : visible ? (index % 4) * 0.12 : 0,
         ease: [0.22, 1, 0.36, 1] as const,
       }}
     >
@@ -79,9 +88,11 @@ function CategoryCard({
 }
 
 export function OrbitalCategories() {
+  const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const reduceMotion = useReducedMotion();
-  const isInView = useInView(carouselRef, { once: true, amount: 0.45 });
+  const sectionInView = useInView(sectionRef, { once: false, amount: 0.25 });
+  const isInView = useInView(carouselRef, { once: false, amount: 0.35 });
 
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -94,6 +105,7 @@ export function OrbitalCategories() {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="product-categories-heading"
       className="relative flex h-svh min-h-[680px] items-center overflow-hidden border-b border-border-stone bg-pure-white"
     >
@@ -108,14 +120,17 @@ export function OrbitalCategories() {
       />
       <div className="relative mx-auto flex h-full w-full flex-col px-4 pb-[5svh] pt-[9svh] sm:px-6 lg:px-8">
         <div className="relative z-10 mb-5 flex items-end justify-between gap-4 sm:mb-7">
-          <h2
+          <motion.h2
             id="product-categories-heading"
-            aria-label="Materials"
+            initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
+            animate={reduceMotion || sectionInView
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : { opacity: 0, y: 24, filter: "blur(6px)" }}
+            transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="whitespace-nowrap text-[clamp(54px,9vw,148px)] font-black uppercase leading-[0.78] tracking-[-0.08em] text-ink"
           >
-            <span className="sr-only">Materials</span>
-            <BlurText text="Materials" trigger="view" delay={70} stepDuration={0.7} distance={24} blur={11} className="block" />
-          </h2>
+            Materials
+          </motion.h2>
           <div className="mb-1 flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -149,12 +164,18 @@ export function OrbitalCategories() {
               total={categories.length}
               isInView={isInView}
               reduceMotion={Boolean(reduceMotion)}
+              carouselRef={carouselRef}
             />
           ))}
         </div>
-        <p className="relative z-10 mt-4 text-[12px] font-medium tracking-[0.01em] text-muted sm:mt-5 sm:text-[13px]">
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={reduceMotion || sectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+          className="relative z-10 mt-4 text-[12px] font-medium tracking-[0.01em] text-muted sm:mt-5 sm:text-[13px]"
+        >
           Explore our product categories
-        </p>
+        </motion.p>
       </div>
     </section>
   );

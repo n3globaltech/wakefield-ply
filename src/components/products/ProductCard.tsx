@@ -21,9 +21,10 @@ const demoSwatches = ["#c7b398", "#8b6e55", "#d9d0bf", "#343633"];
 
 type ProductCardProps = {
   product: Product;
+  collection?: boolean;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, collection = false }: ProductCardProps) {
   const category = getCategoryBySlug(product.categorySlug);
   const brand = product.brandSlug ? getBrandBySlug(product.brandSlug) : undefined;
   const primaryImage =
@@ -35,8 +36,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const isHoverSvg = hoverImage.endsWith(".svg");
 
   return (
-    <article className="group flex h-full flex-col bg-[#f3f0e9]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3f0e9]">
+    <article className={`group flex h-full flex-col ${collection ? "bg-[#f5f1ea]" : "bg-[#f3f0e9]"}`}>
+      <div className={`relative aspect-[4/5] w-full overflow-hidden ${collection ? "bg-[#edeae4]" : "bg-[#f3f0e9]"}`}>
         <Link
           href={`/product/${product.slug}`}
           aria-label={`View ${product.name}`}
@@ -50,7 +51,7 @@ export function ProductCard({ product }: ProductCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.025] group-focus-within:scale-[1.025]"
           />
-          <Image
+          {!collection && <Image
             src={hoverImage}
             alt=""
             fill
@@ -58,9 +59,9 @@ export function ProductCard({ product }: ProductCardProps) {
             unoptimized={isHoverSvg}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
-          />
+          />}
         </Link>
-        <SaveProductButton productName={product.name} />
+        <SaveProductButton productName={product.name} dark={collection} />
       </div>
 
       <div className="flex flex-1 flex-col px-3 pb-4 pt-3 sm:px-4 sm:pb-5">
@@ -76,13 +77,13 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
           <span>{(product.subcategory || category?.name || "Product range").toUpperCase()}</span>
         </div>
-        <div className="mt-1 flex items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
+        {!collection && <><div className="mt-1 flex items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
           <span>{brand?.name || "Wakefield"}</span>
           <span className="normal-case tracking-normal" aria-label="Sample price">
             {getDemoProductPrice(product.id)}
           </span>
-        </div>
-        <div
+        </div></>}
+        {!collection && <div
           className="mt-2 flex translate-y-1 items-center gap-1.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
           aria-label="Sample finish swatches"
         >
@@ -95,7 +96,7 @@ export function ProductCard({ product }: ProductCardProps) {
             />
           ))}
           <span className="ml-1 text-[10px] font-medium text-muted">+6</span>
-        </div>
+        </div>}
       </div>
     </article>
   );
