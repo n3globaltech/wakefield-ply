@@ -86,7 +86,7 @@ export function AboutFeatureSection() {
       className="relative z-20 bg-pure-white"
     >
       {/* Section 3 — Editorial Intro + three images settling into a staggered row */}
-      <section aria-label="Our Craftsmanship" className="pb-20 sm:pb-28 lg:pb-36">
+      <section aria-label="Our Craftsmanship" className="pb-0 sm:pb-28 lg:pb-36">
         <div className="w-full px-5 pt-20 pb-14 sm:px-8 sm:pt-28 sm:pb-20 lg:px-10 lg:pt-32 lg:pb-24">
           <div className="relative mx-auto w-full md:w-[88%] lg:w-[88%]">
             <div className="mb-4 md:mb-0 md:absolute md:left-0 md:top-3">
@@ -119,12 +119,12 @@ export function AboutFeatureSection() {
           ref={galleryRef}
           className="mx-auto w-full px-4 sm:px-6 lg:px-0"
         >
-          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3 lg:gap-5">
+          <div className="relative isolate grid grid-cols-1 items-start gap-4 md:grid-cols-3 md:gap-4 lg:gap-5">
             {galleryPanels.map((panel, index) => (
               <motion.div
                 key={panel.src}
                 style={reduceMotion ? undefined : panelTransforms[index]}
-                className={`relative h-[400px] overflow-hidden bg-soft-stone sm:h-[520px] lg:h-[78vh] lg:max-h-[820px] ${reduceMotion ? "" : "will-change-transform"}`}
+                className={`sticky h-[min(65svh,520px)] overflow-hidden bg-soft-stone max-md:transform-none! max-md:opacity-100! md:relative md:top-auto md:h-[520px] md:z-auto lg:h-[78vh] lg:max-h-[820px] ${index === 0 ? "top-[72px] z-10" : index === 1 ? "top-[84px] z-20" : "top-[96px] z-30"} ${reduceMotion ? "" : "md:will-change-transform"}`}
               >
                 <Image
                   src={panel.src}
@@ -140,7 +140,7 @@ export function AboutFeatureSection() {
       </section>
 
       {/* Section 4 — Approved brand marks */}
-      <section aria-label="Wakefield brands" className="py-16 sm:py-20 lg:py-24">
+      <section aria-label="Wakefield brands" className="py-8 sm:py-20 lg:py-24">
         <Container>
           <div className="mb-8">
             <DotLabel>Our Brands</DotLabel>

@@ -215,13 +215,13 @@ export function WhyWakefieldShowcase() {
 
   return (
     <section data-why-showcase aria-label="Why Choose Wakefield" className="bg-deep-forest text-pure-white">
-      {/* Desktop: Full-screen sticky scroll showcase */}
+      {/* Full-screen scroll showcase */}
       <div
         ref={trackRef}
-        className="relative hidden lg:block"
+        className="relative"
         style={{ height: `${pillars.length * 100}svh` }}
       >
-        <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-10 py-12 xl:px-14 xl:py-14">
+        <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 lg:px-10 lg:py-12 xl:px-14 xl:py-14">
           {/* Keep the last photo visible until the next one is decoded. */}
           {pillars.map((pillar, index) => (
             <ShowcaseImageLayer
@@ -258,8 +258,8 @@ export function WhyWakefieldShowcase() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="relative z-10 mt-auto grid grid-cols-12 items-end gap-8 pb-4">
-            <div className="col-span-8 col-start-3 xl:col-span-7 xl:col-start-4">
+          <div className="relative z-10 mt-auto grid grid-cols-1 items-end gap-8 pb-4 lg:grid-cols-12">
+            <div className="lg:col-span-8 lg:col-start-3 xl:col-span-7 xl:col-start-4">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.number}
@@ -279,7 +279,7 @@ export function WhyWakefieldShowcase() {
               </AnimatePresence>
             </div>
 
-            <div className="col-span-2 col-start-11 flex flex-col items-end gap-3">
+            <div className="hidden flex-col items-end gap-3 lg:col-span-2 lg:col-start-11 lg:flex">
               <div className="w-full max-w-[210px]">
                 <button
                   type="button"
@@ -313,39 +313,6 @@ export function WhyWakefieldShowcase() {
         </div>
       </div>
 
-      {/* Mobile & Tablet: Full-bleed stacked cards */}
-      <div className="lg:hidden">
-        {pillars.map((pillar) => (
-          <div
-            key={pillar.number}
-            className="relative flex min-h-[72svh] flex-col justify-between overflow-hidden border-b border-pure-white/15 px-5 py-10 sm:px-8 sm:py-14"
-          >
-            <Image
-              src={pillar.image}
-              alt={pillar.imageAlt}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/50"
-            />
-            <div className="relative z-10 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-pure-white/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-pale-sage" aria-hidden="true" />
-              <span>Why Choose Wakefield — {pillar.number}</span>
-            </div>
-            <div className="relative z-10 space-y-3 pt-24">
-              <h2 className="text-[32px] font-medium leading-[1.06] tracking-[-0.03em] sm:text-[44px]">
-                {pillar.title}
-              </h2>
-              <p className="max-w-lg text-[15px] leading-[1.6] text-pure-white/85 sm:text-[17px]">
-                {pillar.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }

@@ -15,7 +15,7 @@ export function FounderMessage({
   portrait = "/images/founder-portrait-close.webp",
   quote,
 }: FounderMessageProps) {
-  const textRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLElement>(null);
   const isInView = useInView(textRef, { amount: 0.2 });
   const reduceMotion = useReducedMotion();
   const textAnimation = {
@@ -28,15 +28,16 @@ export function FounderMessage({
   };
 
   return (
-    <section className="grid bg-[#f8f9f7] text-[#14231c] lg:grid-cols-2">
-      <div className="flex items-center px-6 py-14 sm:px-12 sm:py-20 lg:justify-end lg:py-24 lg:pl-[max(3rem,12vw)] lg:pr-12 xl:pr-20">
-        <div ref={textRef} className="relative isolate w-full max-w-[490px] lg:translate-y-8">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-5 -top-12 -z-10 select-none font-serif text-[130px] leading-none text-[#126344]/10 blur-[4px] sm:-left-10 sm:-top-16 sm:text-[190px]"
-          >
-            “
-          </span>
+    <section ref={textRef} className="grid bg-[#e8ebe8] text-[#14231c] lg:grid-cols-2 lg:bg-[#f8f9f7]">
+      <div className="contents lg:flex lg:items-center lg:justify-end lg:py-24 lg:pl-[max(3rem,12vw)] lg:pr-12 xl:pr-20">
+        <div className="contents lg:block lg:w-full lg:max-w-[490px] lg:translate-y-8">
+          <div className="relative isolate order-1 px-6 pt-14 pb-2 sm:px-12 lg:order-none lg:px-0 lg:pt-0 lg:pb-0">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-1 top-0 -z-10 select-none font-serif text-[130px] leading-none text-[#126344]/10 blur-[4px] sm:text-[190px] lg:-left-10 lg:-top-16"
+            >
+              “
+            </span>
           <motion.h2
             initial={reduceMotion ? false : "hidden"}
             animate={reduceMotion || isInView ? "visible" : "hidden"}
@@ -47,7 +48,9 @@ export function FounderMessage({
             Our vision has always been simple,{" "}
             <span className="text-[#126344]">to bring lasting quality to every space.</span>
           </motion.h2>
-          <div className="mt-10 h-px w-14 bg-[#a9b9ae] sm:mt-14" />
+          </div>
+          <div className="order-3 px-6 pt-4 pb-14 sm:px-12 sm:pb-20 lg:order-none lg:px-0 lg:pt-0 lg:pb-0">
+          <div className="mt-4 h-px w-14 bg-[#a9b9ae] lg:mt-10 xl:mt-14" />
           <motion.div
             initial={reduceMotion ? false : "hidden"}
             animate={reduceMotion || isInView ? "visible" : "hidden"}
@@ -74,9 +77,10 @@ export function FounderMessage({
             <p className="font-semibold">{name || "Wakefield Plywoods"}</p>
             <p className="text-[#526459]">{quote ? "Founder’s message" : "Proposed founder’s message"}</p>
           </motion.div>
+          </div>
         </div>
       </div>
-      <div className="group relative min-h-[390px] overflow-hidden bg-[#e8ebe8] sm:min-h-[500px] lg:min-h-[620px]">
+      <div className="group relative order-2 min-h-[390px] overflow-hidden bg-[#e8ebe8] sm:min-h-[500px] lg:order-none lg:min-h-[620px]">
         <motion.div
           className="absolute inset-x-0 top-[14%] bottom-0"
           initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}

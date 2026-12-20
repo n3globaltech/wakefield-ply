@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Heart, Menu } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 import { ShoppingBagIcon } from "./ShoppingBagIcon";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { categories } from "@/data/categories";
@@ -322,13 +322,16 @@ function HeaderContent() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-[3px] border transition-colors ${
+              className={`inline-flex h-11 w-11 items-center justify-center bg-transparent transition-colors ${
                 isTransparentHeroBar
-                  ? "border-pure-white/35 bg-ink/30 text-pure-white backdrop-blur-xs"
-                  : "border-border-stone bg-pure-white text-ink hover:border-wakefield-green"
+                  ? "text-pure-white"
+                  : "text-ink"
               }`}
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <span aria-hidden="true" className="flex w-[22px] flex-col items-end gap-[6px]">
+                <span className="h-[2px] w-[22px] bg-current" />
+                <span className="h-[2px] w-[15px] bg-current" />
+              </span>
             </button>
           </div>
         </div>

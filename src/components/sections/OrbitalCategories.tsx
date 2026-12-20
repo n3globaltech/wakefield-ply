@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -8,12 +8,22 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { categories } from "@/data/categories";
 import type { Category } from "@/types/catalogue";
 
+const mobileQuery = "(max-width: 1023px)";
+const subscribeToMobile = (callback: () => void) => {
+  const query = window.matchMedia(mobileQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+};
+const getIsMobile = () => window.matchMedia(mobileQuery).matches;
+const getServerIsMobile = () => false;
+
 function CategoryCard({
   category,
   index,
   total,
   isInView,
   reduceMotion,
+  isMobile,
   carouselRef,
 }: {
   category: Category;
@@ -21,12 +31,13 @@ function CategoryCard({
   total: number;
   isInView: boolean;
   reduceMotion: boolean;
+  isMobile: boolean;
   carouselRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const cardInCarousel = useInView(cardRef, {
     root: carouselRef,
-    once: false,
+    once: isMobile,
     amount: 0.35,
   });
   const visible = isInView && cardInCarousel;
@@ -91,8 +102,9 @@ export function OrbitalCategories() {
   const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const reduceMotion = useReducedMotion();
-  const sectionInView = useInView(sectionRef, { once: false, amount: 0.25 });
-  const isInView = useInView(carouselRef, { once: false, amount: 0.35 });
+  const isMobile = useSyncExternalStore(subscribeToMobile, getIsMobile, getServerIsMobile);
+  const sectionInView = useInView(sectionRef, { once: isMobile, amount: 0.25 });
+  const isInView = useInView(carouselRef, { once: isMobile, amount: 0.35 });
 
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -131,7 +143,7 @@ export function OrbitalCategories() {
           >
             Materials
           </motion.h2>
-          <div className="mb-1 flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="mb-1 hidden shrink-0 items-center gap-2 lg:flex sm:gap-3">
             <button
               type="button"
               aria-label="Previous product categories"
@@ -164,6 +176,7 @@ export function OrbitalCategories() {
               total={categories.length}
               isInView={isInView}
               reduceMotion={Boolean(reduceMotion)}
+                isMobile={isMobile}
               carouselRef={carouselRef}
             />
           ))}
