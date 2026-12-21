@@ -36,11 +36,13 @@ export function Header() {
 function HeaderContent() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isAbout = pathname === "/about-us";
   const isContactPage = pathname === "/contact-us";
   const shouldReduceMotion = useReducedMotion();
   const { items: cartItems } = useCart();
   const { favourites } = useFavourites();
   const [scrolled, setScrolled] = useState(false);
+  const [aboutHeroVisible, setAboutHeroVisible] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
   const [whyShowcaseVisible, setWhyShowcaseVisible] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -58,11 +60,16 @@ function HeaderContent() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      if (isAbout) setAboutHeroVisible(window.scrollY < window.innerHeight - 60);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [isAbout]);
 
   useEffect(() => {
     if (!isHome) return;
@@ -127,7 +134,7 @@ function HeaderContent() {
   };
 
   const isTransparentHeroBar =
-    isHome && !dropdownOpen && (!scrolled || whyShowcaseVisible);
+    !dropdownOpen && ((isHome && (!scrolled || whyShowcaseVisible)) || (isAbout && aboutHeroVisible));
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const menuItems = productMenuItems;
   const activeMenuIndex = Math.max(
@@ -164,7 +171,7 @@ function HeaderContent() {
             : { type: "spring", damping: 30, stiffness: 120, mass: 1 }
         }
         className={`${
-          isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+          isHome || isAbout ? "fixed top-0 left-0 right-0" : "sticky top-0"
         } z-40 w-full border-0 transition-all duration-300 ease-out ${isHome && !heroReady ? "invisible" : "visible"} ${
           isTransparentHeroBar
             ? whyShowcaseVisible

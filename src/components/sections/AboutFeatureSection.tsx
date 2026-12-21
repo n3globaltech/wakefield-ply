@@ -31,16 +31,16 @@ const brandWall = [
 
 const galleryPanels = [
   {
-    src: "/images/categories/plywood/plywood-cover.jpg",
-    alt: "Stacked calibrated hardwood plywood sheets showing layered core edges",
+    src: "/images/craftsmanship/curved-veneer.webp",
+    alt: "Curved wood veneer sheets showing their natural grain",
   },
   {
-    src: "/images/hero/interior-hero.jpg",
-    alt: "Warm architectural interior featuring natural wood finishes",
+    src: "/images/craftsmanship/roof-installation.webp",
+    alt: "Workers fitting wood panels on a roof",
   },
   {
-    src: "/images/categories/wall-panels/wall-panels-cover.jpg",
-    alt: "Vertical fluted timber decorative wall panels in a modern interior",
+    src: "/images/craftsmanship/plywood-edges.webp",
+    alt: "Close view of the layered edges of plywood sheets",
   },
 ];
 
@@ -181,7 +181,7 @@ export function AboutFeatureSection() {
       </section>
 
       {/* Section 4B — Editorial Scroll Word Reveal + Sticky Portrait Image */}
-      <section aria-label="About Wakefield Story" className="py-20 sm:py-28 lg:py-36">
+      <section aria-label="About Wakefield Story" className="pt-20 pb-6 sm:py-28 lg:py-36">
         <Container>
           <div className="mb-8">
             <DotLabel>About us</DotLabel>

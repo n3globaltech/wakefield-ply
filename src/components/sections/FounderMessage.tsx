@@ -34,7 +34,7 @@ export function FounderMessage({
           <div className="relative isolate order-1 px-6 pt-14 pb-2 sm:px-12 lg:order-none lg:px-0 lg:pt-0 lg:pb-0">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-1 top-0 -z-10 select-none font-serif text-[130px] leading-none text-[#126344]/10 blur-[4px] sm:text-[190px] lg:-left-10 lg:-top-16"
+              className="pointer-events-none absolute -left-1 top-0 -z-10 select-none font-serif text-[130px] leading-none text-[#126344]/20 blur-[3px] sm:text-[190px] lg:-left-10 lg:-top-16"
             >
               “
             </span>
@@ -49,7 +49,7 @@ export function FounderMessage({
             <span className="text-[#126344]">to bring lasting quality to every space.</span>
           </motion.h2>
           </div>
-          <div className="order-3 px-6 pt-4 pb-14 sm:px-12 sm:pb-20 lg:order-none lg:px-0 lg:pt-0 lg:pb-0">
+          <div className="relative isolate hidden lg:block lg:order-none">
           <div className="mt-4 h-px w-14 bg-[#a9b9ae] lg:mt-10 xl:mt-14" />
           <motion.div
             initial={reduceMotion ? false : "hidden"}
@@ -74,15 +74,21 @@ export function FounderMessage({
             transition={{ ...textTransition, delay: reduceMotion ? 0 : 0.2 }}
             className="mt-10 text-[15px] leading-6 sm:mt-14"
           >
-            <p className="font-semibold">{name || "Wakefield Plywoods"}</p>
-            <p className="text-[#526459]">{quote ? "Founder’s message" : "Proposed founder’s message"}</p>
+            <p className="font-semibold">- {name || "Wakefield Plywoods"}</p>
+            <p className="text-[#526459]">Founder, Wakefield</p>
           </motion.div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-2 -bottom-12 -z-10 select-none font-serif text-[150px] leading-none text-[#126344]/20 blur-[3px]"
+          >
+            ”
+          </span>
           </div>
         </div>
       </div>
-      <div className="group relative order-2 min-h-[390px] overflow-hidden bg-[#e8ebe8] sm:min-h-[500px] lg:order-none lg:min-h-[620px]">
+      <div className="group relative order-2 min-h-[520px] overflow-hidden bg-[#e8ebe8] sm:min-h-[580px] lg:order-none lg:min-h-[620px]">
         <motion.div
-          className="absolute inset-x-0 top-[14%] bottom-0"
+          className="absolute inset-x-0 top-0 bottom-0 lg:top-[14%]"
           initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ amount: 0.2 }}
@@ -93,8 +99,29 @@ export function FounderMessage({
             alt={name ? `Portrait of ${name}` : "Supplied portrait"}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="origin-top scale-[1.24] object-contain object-bottom grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:transition-none"
+            className="origin-top object-contain object-bottom grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:transition-none lg:scale-[1.24]"
           />
+        </motion.div>
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ amount: 0.2 }}
+          transition={textTransition}
+          className="absolute isolate inset-x-4 bottom-4 rounded-[4px] bg-black/70 px-5 py-5 text-white sm:inset-x-8 sm:bottom-8 sm:px-8 sm:py-7 lg:hidden"
+        >
+          <div className="space-y-3 text-[15px] leading-[1.6]">
+            <p>{quote || "We believe quality begins with the materials we choose and the care we put into every finish."}</p>
+          </div>
+          <div className="mt-4 text-[14px] leading-5">
+            <p className="font-semibold">- {name}</p>
+            <p className="text-white/75">Founder, Wakefield</p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 bottom-0 -z-10 select-none font-serif text-[80px] leading-none text-white/25 blur-[2px]"
+          >
+            ”
+          </span>
         </motion.div>
       </div>
     </section>

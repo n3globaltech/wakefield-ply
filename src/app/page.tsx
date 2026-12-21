@@ -34,7 +34,7 @@ export default function HomePage() {
 
       {/* Section 5 — Featured Products */}
       <section className="bg-pure-white border-b border-border-stone">
-        <Container className="py-20 sm:py-28 lg:py-32">
+        <Container className="pt-8 pb-20 sm:py-28 lg:py-32">
           <SectionReveal>
             <ProductCollectionHeading />
           </SectionReveal>

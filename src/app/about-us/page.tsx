@@ -1,120 +1,120 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { categories } from "@/data/categories";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { brands } from "@/data/brands";
 import { CTASection } from "@/components/sections/CTASection";
-import { SectionReveal } from "@/components/motion/SectionReveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
-import { StickyScaleShowcase } from "@/components/motion/StickyScaleShowcase";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 export const metadata: Metadata = {
   title: "About Us | Wakefield Plywoods Impex Pvt. Ltd.",
   description:
-    "Learn about Wakefield Plywoods Impex Pvt. Ltd. in Kannur, Kerala — our heritage, craftsmanship and interior and building material categories.",
-  alternates: {
-    canonical: "/about-us",
-  },
+    "Learn about Wakefield Plywoods Impex Pvt. Ltd. in Kannur, Kerala, and our work supplying plywood and interior materials since 1991.",
+  alternates: { canonical: "/about-us" },
 };
 
 export default function AboutUsPage() {
   return (
     <>
-      {/* Editorial About introduction inspired by Future Label */}
-      <section className="overflow-hidden border-b border-border-stone bg-[#f3f0eb]">
-        <Container className="pb-16 pt-14 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-20">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-2">
-              <div className="flex items-center gap-2 text-[13px] text-wakefield-green lg:pt-3">
-                <span aria-hidden="true">•</span>
-                <span>About</span>
-              </div>
-              <p className="mt-3 text-[11px] uppercase tracking-[0.12em] text-muted">
-                Kannur, Kerala
-              </p>
-            </div>
-            <div className="lg:col-span-10">
-              <h1 className="text-[32px] font-medium leading-[1.1] tracking-[-0.045em] text-ink sm:text-[44px] lg:text-[clamp(48px,5.2vw,76px)]">
+      <section className="relative flex min-h-svh items-center overflow-hidden bg-deep-forest text-white">
+        <Image
+          src="/images/hero/interior-hero.jpg"
+          alt="Architectural interior with natural wood finishes"
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+        <div className="relative z-10 w-full px-6 pt-24 pb-28 sm:px-12 lg:ml-[50%] lg:w-[50%] lg:px-8 lg:pt-16">
+          <p className="text-[16px] font-medium tracking-[-0.02em]">Wakefield Plywoods</p>
+          <h1 className="mt-1 text-[clamp(48px,7vw,100px)] font-medium leading-[0.98] tracking-[-0.06em]">About Us</h1>
+          <p className="mt-10 max-w-[440px] font-serif text-[17px] leading-[1.55] sm:mt-16 sm:text-[19px]">
+            Since 1991, Wakefield has supplied plywood and interior materials for homes and commercial spaces, from our base in Valapattanam, Kannur.
+          </p>
+        </div>
+        <a
+          href="#our-story"
+          aria-label="Scroll to our story"
+          className="absolute bottom-7 left-1/2 z-10 flex h-9 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-white/70 text-white"
+        >
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </section>
+
+      <section id="our-story" className="scroll-mt-16 bg-[#f8f9f7] px-6 py-16 sm:px-12 sm:py-24 lg:py-32">
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-[10vw]">
+          <ImageReveal className="relative aspect-[0.92/1] w-full max-w-[560px] overflow-hidden bg-soft-stone">
+            <Image
+              src="/images/categories/laminates/laminates-cover.jpg"
+              alt="Decorative laminate and timber surfaces"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </ImageReveal>
+          <div className="flex h-full flex-col items-start">
+            <SectionReveal>
+              <p className="text-[13px] font-medium text-wakefield-green">• &nbsp;Our story</p>
+              <h2 className="mt-4 text-[32px] font-medium leading-[1.1] tracking-[-0.045em] sm:text-[44px]">
                 Three Decades of Trusted Plywood Solutions
-              </h1>
-              <div className="mt-8 max-w-3xl space-y-5 text-[16px] leading-[1.7] text-ink/85 sm:text-[18px]">
+              </h2>
+              <div className="mt-6 space-y-5 font-serif text-[17px] leading-[1.6] text-ink/85 sm:text-[19px]">
                 <p>
-                  Since 1991, Wakefield has delivered premium materials that enhance the interiors and exteriors of homes. From humble beginnings, we have grown into a supplier of plywood, veneer sheets, doors, ceramic roofing tiles and rain gutters across India.
+                  From humble beginnings in 1991, Wakefield has grown into a supplier of plywood, veneer sheets, doors, ceramic roofing tiles and rain gutters across India.
                 </p>
                 <p>
-                  Based in Valapattanam, Kannur, a renowned centre for plywood manufacturing, Wakefield supplies products worldwide. As an ISO-certified company, we use carefully selected raw materials, skilled craftsmanship and modern machinery to create elegant, durable products with a refined finish for homes and commercial buildings.
+                  Based in Valapattanam, Kannur, we select quality raw materials and combine skilled craftsmanship with modern machinery. Our products reach customers worldwide, bringing lasting finishes to residential and commercial spaces.
                 </p>
+              </div>
+              <Link href="/products" className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-wakefield-green hover:underline underline-offset-4">
+                Explore our products <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </SectionReveal>
+            <div className="mt-10 w-full lg:mt-auto lg:pt-12">
+              <p className="font-serif text-[15px] text-wakefield-green">• &nbsp;Our brands</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {brands.filter((brand) => brand.published).map((brand) => (
+                  <Link key={brand.slug} href={`/brands/${brand.slug}`} className="text-[18px] font-bold tracking-[-0.04em] text-ink hover:text-wakefield-green">
+                    {brand.name}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-14 grid grid-cols-1 items-start gap-4 sm:grid-cols-3 sm:gap-4 lg:mt-28 lg:gap-5">
-            {[
-              { src: "/images/categories/plywood/plywood-cover.jpg", alt: "Plywood materials for interior projects", position: "sm:mt-0" },
-              { src: "/images/categories/laminates/laminates-cover.jpg", alt: "Laminate finishes and surfaces", position: "sm:mt-10 lg:mt-16" },
-              { src: "/images/categories/wall-panels/wall-panels-cover.jpg", alt: "Decorative wall panel materials", position: "sm:mt-20 lg:mt-32" },
-            ].map((image, index) => (
-              <ImageReveal key={image.src} delay={index * 0.14} className={`${image.position} relative aspect-[4/5] overflow-hidden bg-soft-stone`}>
+      <section className="bg-[#f8f9f7] pb-16 sm:pb-24">
+        <div className="mb-6 flex items-end justify-between gap-4 px-6 sm:mb-8 sm:px-12">
+          <h2 className="text-[30px] font-medium tracking-[-0.045em] sm:text-[44px]">Materials we supply</h2>
+          <Link href="/products" className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-wakefield-green hover:underline underline-offset-4 sm:text-[15px]">
+            All products <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-6 px-3 sm:grid-cols-4 sm:gap-x-5 sm:px-12">
+          {categories.map((category, index) => (
+            <Link key={category.slug} href={`/products/${category.slug}`} className="group block min-w-0">
+              <ImageReveal delay={(index % 4) * 0.06} className="relative aspect-[4/5] overflow-hidden bg-soft-stone">
                 <Image
-                  src={image.src}
-                  alt={image.alt}
+                  src={category.image}
+                  alt={category.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.04]"
+                  unoptimized={category.image.endsWith(".svg")}
+                  sizes="(min-width: 640px) 25vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </ImageReveal>
-            ))}
-          </div>
-        </Container>
+              <span className="mt-2 flex items-center justify-between gap-2 text-[14px] font-medium">
+                {category.name} <ArrowUpRight className="h-4 w-4 shrink-0 text-wakefield-green" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* 3. Sticky Scale-Up Visual Showcase */}
-      <StickyScaleShowcase
-        imageSrc="/images/hero/interior-hero.jpg"
-        imageAlt="Architectural wood cabinetry and interior finishes representing Wakefield material categories"
-        eyebrow="WAKEFIELD PLYWOODS IMPEX PVT. LTD."
-        heading="Eight Categories. One Trusted Destination."
-        ctaLabel="Explore Product Collection"
-        ctaHref="/products"
-      />
-
-      {/* 7. Product Range Overview */}
-      <section className="bg-warm-white">
-        <Container className="py-16 sm:py-24 lg:py-28 space-y-10">
-          <SectionReveal>
-            <SectionHeading
-              eyebrow="PRODUCT RANGE OVERVIEW"
-              title="Eight Showroom Categories"
-              description="Explore the product categories brought together at Wakefield."
-            />
-          </SectionReveal>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/products/${category.slug}`}
-                className="group flex flex-col justify-between rounded-[4px] border border-border-stone bg-pure-white p-5 transition-colors hover:border-wakefield-green"
-              >
-                <div className="space-y-2">
-                  <h3 className="text-[18px] font-semibold text-ink group-hover:text-wakefield-green transition-colors">
-                    {category.name}
-                  </h3>
-                  <p className="text-[14px] leading-[1.55] text-muted">
-                    {category.description}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center text-[13px] font-semibold text-wakefield-green">
-                  {category.ctaLabel} →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 8. CTA */}
       <CTASection />
     </>
   );

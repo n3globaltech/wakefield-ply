@@ -13,7 +13,7 @@ import {
 
 const { props: mobileHero } = getImageProps({
   src: "/images/hero/living-room-mobile.webp",
-  alt: "Warm contemporary living room with wood paneling and sculptural coffee tables",
+  alt: "Warm contemporary interior with wood finishes",
   fill: true,
   sizes: "100vw",
 });
@@ -107,7 +107,7 @@ export function HomeHero() {
                   sizes="100vw"
                 />
                 <Image
-                  src="/images/hero/living-room-desktop.webp"
+                  src="/images/hero/kitchen-desktop.webp"
                   alt={mobileHero.alt}
                   fill
                   loading="eager"

@@ -4,7 +4,6 @@ import { Phone, MessageCircle, Mail } from "lucide-react";
 import { contactConfig, getWhatsAppUrl } from "@/config/contact";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
-import { PageHero } from "@/components/sections/PageHero";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 
 export const metadata: Metadata = {
@@ -19,16 +18,6 @@ export const metadata: Metadata = {
 export default function RequestAQuotePage() {
   return (
     <>
-      <PageHero
-        eyebrow="QUOTATION REQUEST"
-        title="Request a Quote"
-        description="Tell us about the products you are interested in. Share your requirements and our team will contact you with the relevant product information and quotation assistance."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Request a Quote" },
-        ]}
-      />
-
       <section className="bg-pure-white">
         <Container className="py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">

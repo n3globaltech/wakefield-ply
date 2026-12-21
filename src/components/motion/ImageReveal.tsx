@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 import type { ReactNode } from "react";
 
 type ImageRevealProps = {
@@ -20,6 +21,8 @@ export function ImageReveal({
   direction = "up",
 }: ImageRevealProps) {
   const shouldReduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.12 });
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
@@ -31,30 +34,21 @@ export function ImageReveal({
       : "inset(100% 0% 0% 0%)";
 
   return (
-    <motion.div
-      initial={{ clipPath: initialClip, opacity: 0.2 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.95,
-        delay,
-        ease: [0.77, 0, 0.175, 1],
-      }}
-      className={`overflow-hidden ${className}`}
-    >
+    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        initial={{ scale: 1.15 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.12 }}
+        initial={{ clipPath: initialClip, opacity: 0.2, scale: 1.15 }}
+        animate={isInView
+          ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }
+          : { clipPath: initialClip, opacity: 0.2, scale: 1.15 }}
         transition={{
-          duration: 1.25,
+          duration: 1.05,
           delay,
-          ease: [0.22, 1, 0.36, 1],
+          ease: [0.77, 0, 0.175, 1],
         }}
         className="h-full w-full will-change-transform"
       >
         {children}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

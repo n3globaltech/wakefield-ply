@@ -20,11 +20,11 @@ export default function ContactUsPage() {
     <section className="min-h-[calc(100svh-72px)] border-b border-border-stone bg-[#f4f2ed] text-ink">
       <Container className="py-10 sm:py-14 lg:py-16">
         <h1
-          aria-label="Let’s talk materials"
+          aria-label="Let’s Connect"
           className="mb-10 whitespace-nowrap text-[clamp(30px,8vw,136px)] font-extrabold uppercase leading-[0.84] tracking-[-0.085em] text-ink sm:mb-12"
         >
           <BlurText
-            text="Let’s talk materials"
+            text="Let’s Connect"
             trigger="load"
             delay={130}
             stepDuration={1.1}
