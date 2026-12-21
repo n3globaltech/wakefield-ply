@@ -94,7 +94,7 @@ export const dorsetProducts: Product[] = [
       "Lever-handle smart mortise lock from the Zest+ series combining full biometric and facial recognition with an integrated video display and camera.",
     sku: "DG 206 MGM",
     images: [
-      "/images/products/dorset/zest-dg206-cutout.png",
+      "/images/products/dorset/zest-dg206-cutout-v2.png",
       "/images/products/dorset/zest-dg206-door.jpg",
     ],
     imageAlt: "Dorset Zest+ DG 206 MGM digital mortise lock",
@@ -166,7 +166,7 @@ export const dorsetProducts: Product[] = [
       "Flush architectural door pull and privacy lock from Dorset's Minimalist Mute range, designed for clean, protrusion-free door surfaces.",
     sku: "TPLUS-GM",
     images: [
-      "/images/products/dorset/touch-plus-cutout.png",
+      "/images/products/dorset/touch-plus-cutout-v2.png",
       "/images/products/dorset/touch-plus-door.jpg",
     ],
     imageAlt: "Dorset Minimalist Mute Touch+ flush lock",
@@ -202,7 +202,7 @@ export const dorsetProducts: Product[] = [
       "Interpreted by Italian designer Paolo Zani for Dorset's Abitare collection, Deco combines geometric form with a distinctive dimpled top surface.",
     sku: "DEC OR PT",
     images: [
-      "/images/products/dorset/abitare-deco-cutout.png",
+      "/images/products/dorset/abitare-deco-cutout-v2.png",
       "/images/products/dorset/abitare-deco-detail.jpg",
     ],
     imageAlt: "Dorset Abitare Deco designer lever handle",
@@ -237,7 +237,7 @@ export const dorsetProducts: Product[] = [
     description:
       "Crafted in solid brass under Dorset's Farretto Collection, Madonna brings sculptural fluidity to residential and hospitality doors.",
     sku: "MA OR SN",
-    images: ["/images/products/dorset/farretto-madonna-cutout.png"],
+    images: ["/images/products/dorset/farretto-madonna-cutout-v2.png"],
     imageAlt: "Dorset Farretto Madonna brass lever handle",
     features: [
       "'A' Design Award winner",
@@ -271,7 +271,7 @@ export const dorsetProducts: Product[] = [
       "Available in Both-Side Key (Xena 201) and Key & Knob (Xena 202) variants, BoltX Xena delivers robust main-door security with refined modern styling.",
     sku: "Xena 201",
     images: [
-      "/images/products/dorset/boltx-xena-cutout.png",
+      "/images/products/dorset/boltx-xena-cutout-v2.png",
       "/images/products/dorset/boltx-xena-door.jpg",
     ],
     imageAlt: "Dorset BoltX Xena main-door rim lock",
