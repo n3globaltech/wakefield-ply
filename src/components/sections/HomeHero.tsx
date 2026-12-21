@@ -55,7 +55,7 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full overflow-hidden bg-pure-white text-pure-white"
+      className="relative w-full overflow-hidden bg-[#222820] text-pure-white"
     >
       {/* Exact framer-1hh8ruw 100dvh flex-row 50/50 split */}
       <div className="relative flex h-[100dvh] min-h-[640px] w-full flex-row items-center justify-center">

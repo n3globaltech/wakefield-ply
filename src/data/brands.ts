@@ -26,7 +26,7 @@ export const brands: Brand[] = [
     id: "brand-black-and-white",
     name: "Black & White",
     slug: "black-and-white",
-    logo: "/logos/brands/black-and-white.svg",
+    logo: "/logos/brands/black-and-white-logo-black-v2.png",
     description:
       "Premium quality furniture hardware for considered interiors and everyday use.",
     categories: ["hardware", "kitchen-accessories", "door-fittings"],
@@ -40,7 +40,7 @@ export const brands: Brand[] = [
     id: "brand-dorset",
     name: "Dorset",
     slug: "dorset",
-    logo: "/logos/brands/dorset.svg",
+    logo: "/logos/brands/dorset-supplied.png",
     description:
       "Door hardware and access solutions designed to bring reliable function and a refined finish to every door.",
     categories: ["door-fittings", "hardware"],
@@ -54,7 +54,7 @@ export const brands: Brand[] = [
     id: "brand-hettich",
     name: "Hettich",
     slug: "hettich",
-    logo: "/logos/brands/hettich.svg",
+    logo: "/logos/brands/hettich-official-1000x300.png",
     description:
       "Furniture fittings and architectural hardware for functional, thoughtfully detailed spaces.",
     categories: ["hardware", "kitchen-accessories"],

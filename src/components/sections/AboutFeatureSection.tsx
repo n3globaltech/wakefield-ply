@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, useState } from "react";
 import { brands } from "@/data/brands";
 import { Container } from "@/components/ui/Container";
 import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
@@ -57,8 +57,12 @@ function DotLabel({ children }: { children: string }) {
 }
 
 export function AboutFeatureSection() {
+  const storyImageRevealOrder = [0, 2, 3, 1];
   const galleryRef = useRef<HTMLDivElement | null>(null);
+  const storyImageRef = useRef<HTMLDivElement | null>(null);
+  const storyImageInView = useInView(storyImageRef, { once: true, amount: 0.25 });
   const reduceMotion = useReducedMotion();
+  const [storyImageLoaded, setStoryImageLoaded] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: galleryRef,
@@ -152,7 +156,7 @@ export function AboutFeatureSection() {
                 <Link
                   href={brand.href}
                   aria-label={`Explore ${brand.name}`}
-                  className="group relative flex aspect-square items-center justify-center overflow-hidden border border-ink/70 p-8 transition-colors hover:border-wakefield-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green sm:p-10"
+                  className={`group relative flex aspect-square items-center justify-center overflow-hidden border border-ink/70 transition-colors hover:border-wakefield-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green ${brand.id === "brand-hettich" ? "p-5 sm:p-6" : "p-8 sm:p-10"}`}
                 >
                   <Image
                     src={brand.image}
@@ -168,10 +172,10 @@ export function AboutFeatureSection() {
                   <Image
                     src={brand.logo}
                     alt={`${brand.name} logo`}
-                    width={220}
-                    height={90}
+                    width={brand.id === "brand-hettich" ? 1000 : 220}
+                    height={brand.id === "brand-hettich" ? 300 : 90}
                     unoptimized
-                    className="relative z-10 max-h-14 w-auto max-w-full object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert sm:max-h-16"
+                    className={`relative z-10 max-w-full object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert ${brand.id === "brand-hettich" ? "h-auto w-[170px] sm:w-[190px]" : "h-auto w-auto max-h-14 sm:max-h-16"}`}
                   />
                 </Link>
               </SectionReveal>
@@ -204,14 +208,45 @@ export function AboutFeatureSection() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-soft-stone">
-                <Image
-                  src="/images/categories/laminates/laminates-cover.jpg"
-                  alt="Architectural decorative laminate and timber surface finishes at Wakefield"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
+              <div ref={storyImageRef} className="relative aspect-[3/4] w-full overflow-hidden">
+                <motion.div
+                  initial={reduceMotion ? false : { scale: 1.08 }}
+                  animate={storyImageLoaded && storyImageInView ? { scale: 1 } : undefined}
+                  transition={{ duration: reduceMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  {storyImageInView && (
+                    <Image
+                      src="/images/categories/laminates/laminates-cover.jpg"
+                      alt="Architectural decorative laminate and timber surface finishes at Wakefield"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                      onLoad={() => setStoryImageLoaded(true)}
+                    />
+                  )}
+                </motion.div>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid grid-cols-4">
+                  {Array.from({ length: 4 }, (_, column) => {
+                    const revealed = storyImageLoaded && storyImageInView;
+                    const revealRank = storyImageRevealOrder.indexOf(column);
+
+                    return (
+                      <motion.span
+                        key={column}
+                        initial={reduceMotion ? { scaleY: 0 } : { scaleY: 1 }}
+                        animate={revealed ? { scaleY: 0 } : { scaleY: reduceMotion ? 0 : 1 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.82 + (revealRank % 2) * 0.2,
+                          delay: reduceMotion ? 0 : revealRank * 0.22,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformOrigin: "top" }}
+                        className="block h-full w-full bg-warm-white"
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

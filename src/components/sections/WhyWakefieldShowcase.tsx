@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -19,6 +19,7 @@ type WhyWakefieldPillar = {
   title: string;
   description: string;
   image: string;
+  mobileImage?: string;
   imageAlt: string;
 };
 
@@ -38,8 +39,9 @@ const pillars: WhyWakefieldPillar[] = [
     title: "Product Variety",
     description:
       "Multiple product categories — from calibrated plywood and hardware to wall panels, laminates and flooring — under one roof.",
-    image: "/images/categories/plywood/plywood-cover.jpg",
-    imageAlt: "Stacked calibrated hardwood plywood sheets",
+    image: "/images/why-choose-us/variety/desktop/wakefield-variety-img1.webp",
+    mobileImage: "/images/why-choose-us/variety/mobile/wakefield-variety-img1.webp",
+    imageAlt: "Wakefield materials and product range",
   },
   {
     number: "03",
@@ -56,10 +58,56 @@ const pillars: WhyWakefieldPillar[] = [
     title: "Customer Assistance",
     description:
       "Dedicated showroom guidance in exploring materials, comparing specifications and finding the right fit for every project.",
-    image: "/images/categories/wall-panels/wall-panels-cover.jpg",
-    imageAlt: "Fluted decorative timber wall panels in a contemporary space",
+    image: "/images/why-choose-us/desktop/wakefield-support-img1.webp",
+    mobileImage: "/images/why-choose-us/mobile/wakefield-support-img1.webp",
+    imageAlt: "Wakefield team members offering support and guidance",
   },
 ];
+
+function PillarPhoto({
+  pillar,
+  alt = pillar.imageAlt,
+  sizes,
+  className = "",
+  onImageLoad,
+}: {
+  pillar: WhyWakefieldPillar;
+  alt?: string;
+  sizes: string;
+  className?: string;
+  onImageLoad?: (image: HTMLImageElement) => void;
+}) {
+  const handleLoad = (event: SyntheticEvent<HTMLImageElement>) => onImageLoad?.(event.currentTarget);
+
+  if (pillar.mobileImage) {
+    return (
+      <picture className="absolute inset-0 block">
+        <source media="(max-width: 767px)" srcSet={pillar.mobileImage} />
+        <Image
+          src={pillar.image}
+          alt={alt}
+          fill
+          sizes={sizes}
+          loading="eager"
+          onLoad={handleLoad}
+          className={`object-cover ${className}`}
+        />
+      </picture>
+    );
+  }
+
+  return (
+    <Image
+      src={pillar.image}
+      alt={alt}
+      fill
+      sizes={sizes}
+      loading="eager"
+      onLoad={handleLoad}
+      className={`object-cover ${className}`}
+    />
+  );
+}
 
 const wipeVariants: Variants = {
   hidden: { clipPath: "inset(0 0 100% 0)" },
@@ -91,6 +139,15 @@ function ShowcaseImageLayer({
 }) {
   const controls = useAnimationControls();
 
+  const handleImageLoad = async (image: HTMLImageElement) => {
+    try {
+      await image.decode();
+    } catch {
+      if (!image.naturalWidth) return;
+    }
+    onReady();
+  };
+
   useEffect(() => {
     if (current) {
       controls.set("hidden");
@@ -110,23 +167,7 @@ function ShowcaseImageLayer({
     >
       <motion.div variants={wipeVariants} className="absolute inset-0 bg-wakefield-green" />
       <motion.div variants={photoVariants} className="absolute inset-0">
-        <Image
-          src={pillar.image}
-          alt={pillar.imageAlt}
-          fill
-          sizes="100vw"
-          loading="eager"
-          onLoad={async (event) => {
-            const image = event.currentTarget;
-            try {
-              await image.decode();
-            } catch {
-              if (!image.naturalWidth) return;
-            }
-            onReady();
-          }}
-          className="object-cover"
-        />
+        <PillarPhoto pillar={pillar} sizes="100vw" onImageLoad={handleImageLoad} />
       </motion.div>
     </motion.div>
   );
@@ -188,13 +229,7 @@ export function WhyWakefieldShowcase() {
             key={pillar.number}
             className="relative flex min-h-[75svh] items-end overflow-hidden border-b border-pure-white/15 px-6 py-16 sm:px-10 lg:px-14"
           >
-            <Image
-              src={pillar.image}
-              alt={pillar.imageAlt}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
+            <PillarPhoto pillar={pillar} sizes="100vw" />
             <div aria-hidden="true" className="absolute inset-0 bg-ink/55" />
             <div className="relative z-10 max-w-3xl space-y-4">
               <span className="font-mono text-[13px] tracking-[0.12em] text-pure-white/75">
@@ -287,12 +322,11 @@ export function WhyWakefieldShowcase() {
                   aria-label={`Explore next: ${pillars[(activeIndex + 1) % pillars.length].label}`}
                   className="group relative block aspect-[1.42/1] w-full overflow-hidden border border-pure-white/70 text-left"
                 >
-                  <Image
-                    src={pillars[(activeIndex + 1) % pillars.length].image}
+                  <PillarPhoto
+                    pillar={pillars[(activeIndex + 1) % pillars.length]}
                     alt=""
-                    fill
                     sizes="210px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="transition-transform duration-700 group-hover:scale-105"
                   />
                   <span className="absolute inset-0 bg-ink/25 transition-colors group-hover:bg-ink/10" />
                   <span className="absolute inset-x-3 bottom-3 flex items-center justify-between text-[13px] font-medium text-white">

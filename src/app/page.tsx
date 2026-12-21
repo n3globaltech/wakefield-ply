@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const featuredProducts = getFeaturedProducts();
+  const featuredProducts = getFeaturedProducts().slice(0, 6);
 
   return (
     <div className="bg-pure-white">

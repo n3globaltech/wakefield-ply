@@ -26,9 +26,10 @@ const finishSwatchColors: Record<string, string> = {
 type ProductCardProps = {
   product: Product;
   collection?: boolean;
+  compactThreeColumn?: boolean;
 };
 
-export function ProductCard({ product, collection = false }: ProductCardProps) {
+export function ProductCard({ product, collection = false, compactThreeColumn = false }: ProductCardProps) {
   const category = getCategoryBySlug(product.categorySlug);
   const brand = product.brandSlug ? getBrandBySlug(product.brandSlug) : undefined;
   const primaryImage =
@@ -55,7 +56,7 @@ export function ProductCard({ product, collection = false }: ProductCardProps) {
 
   return (
     <article className={`group flex h-full flex-col ${collection ? "bg-[#f5f1ea]" : "bg-[#f3f0e9]"}`}>
-      <div className={`relative aspect-[4/5] w-full overflow-hidden ${collection ? "bg-[#edeae4]" : "bg-[#f3f0e9]"}`}>
+      <div className={`relative aspect-[4/5] w-full overflow-hidden ${compactThreeColumn ? "lg:aspect-square" : ""} ${collection ? "bg-[#edeae4]" : "bg-[#f3f0e9]"}`}>
         <Link
           href={`/product/${product.slug}`}
           aria-label={`View ${product.name}`}
