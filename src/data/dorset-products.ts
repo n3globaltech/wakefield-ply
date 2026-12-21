@@ -93,7 +93,10 @@ export const dorsetProducts: Product[] = [
     description:
       "Lever-handle smart mortise lock from the Zest+ series combining full biometric and facial recognition with an integrated video display and camera.",
     sku: "DG 206 MGM",
-    images: ["/images/products/dorset/zest-dg206-cutout.png"],
+    images: [
+      "/images/products/dorset/zest-dg206-cutout.png",
+      "/images/products/dorset/zest-dg206-door.jpg",
+    ],
     imageAlt: "Dorset Zest+ DG 206 MGM digital mortise lock",
     features: [
       "Face + Palm + Biometric",
