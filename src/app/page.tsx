@@ -8,6 +8,7 @@ import { LandingPreloader } from "@/components/motion/LandingPreloader";
 import { CategoryAboutTransition } from "@/components/sections/CategoryAboutTransition";
 import { WhyWakefieldShowcase } from "@/components/sections/WhyWakefieldShowcase";
 import { FounderMessage } from "@/components/sections/FounderMessage";
+import { VideoHighlights } from "@/components/sections/VideoHighlights";
 import { CTASection } from "@/components/sections/CTASection";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
@@ -49,6 +50,8 @@ export default function HomePage() {
       <WhyWakefieldShowcase />
 
       <FounderMessage />
+
+      <VideoHighlights />
 
       {/* Section 7 — Enquiry CTA */}
       <CTASection />

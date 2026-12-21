@@ -18,6 +18,10 @@ const demoHoverImages: Record<Product["categorySlug"], string> = {
 };
 
 const demoSwatches = ["#c7b398", "#8b6e55", "#d9d0bf", "#343633"];
+const finishSwatchColors: Record<string, string> = {
+  Grey: "#3d3d3c",
+  "Rose Gold": "#c7967d",
+};
 
 type ProductCardProps = {
   product: Product;
@@ -31,9 +35,23 @@ export function ProductCard({ product, collection = false }: ProductCardProps) {
     product.images[0] ||
     category?.image ||
     "/images/categories/plywood/plywood-cover.jpg";
-  const hoverImage = product.images[1] || demoHoverImages[product.categorySlug];
+  const secondaryImage =
+    product.finishes && product.finishes.length > 1 && product.images[2]
+      ? product.images[2]
+      : product.images[1];
+  const hoverImage =
+    secondaryImage ||
+    (product.images.length === 0 ? demoHoverImages[product.categorySlug] : undefined);
   const isPrimarySvg = primaryImage.endsWith(".svg");
-  const isHoverSvg = hoverImage.endsWith(".svg");
+  const isHoverSvg = Boolean(hoverImage?.endsWith(".svg"));
+  const isTransparentLockCutout = primaryImage.includes("-cutout");
+  const isTransparentHoverCutout = Boolean(hoverImage?.includes("-cutout"));
+  const finishSwatches = product.finishes?.length
+    ? product.finishes.map((finish) => ({
+        label: finish,
+        color: finishSwatchColors[finish] || "#c7b398",
+      }))
+    : demoSwatches.map((color, index) => ({ label: `Finish ${index + 1}`, color }));
 
   return (
     <article className={`group flex h-full flex-col ${collection ? "bg-[#f5f1ea]" : "bg-[#f3f0e9]"}`}>
@@ -49,16 +67,16 @@ export function ProductCard({ product, collection = false }: ProductCardProps) {
             fill
             unoptimized={isPrimarySvg}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.025] group-focus-within:scale-[1.025]"
+            className={`${isTransparentLockCutout ? "object-contain p-4 sm:p-6" : "object-cover"} transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.025] group-focus-within:scale-[1.025]`}
           />
-          {!collection && <Image
+          {!collection && hoverImage && <Image
             src={hoverImage}
             alt=""
             fill
             aria-hidden="true"
             unoptimized={isHoverSvg}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+            className={`${isTransparentHoverCutout ? "object-contain p-4 sm:p-6" : "object-cover"} opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100`}
           />}
         </Link>
         <SaveProductButton
@@ -98,15 +116,16 @@ export function ProductCard({ product, collection = false }: ProductCardProps) {
           className="mt-2 flex translate-y-1 items-center gap-1.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
           aria-label="Sample finish swatches"
         >
-          {demoSwatches.map((color) => (
+          {finishSwatches.map(({ label, color }) => (
             <span
-              key={color}
-              aria-hidden="true"
+              key={label}
+              title={label}
+              aria-label={label}
               className="h-2.5 w-2.5 rounded-[1px] border border-ink/15"
               style={{ backgroundColor: color }}
             />
           ))}
-          <span className="ml-1 text-[10px] font-medium text-muted">+6</span>
+          {!product.finishes?.length && <span className="ml-1 text-[10px] font-medium text-muted">+6</span>}
         </div>}
       </div>
     </article>

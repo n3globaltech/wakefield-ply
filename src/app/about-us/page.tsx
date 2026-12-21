@@ -87,6 +87,29 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      <section className="bg-deep-forest px-6 py-14 text-pure-white sm:px-12 sm:py-20 lg:py-24" aria-labelledby="bni-membership-heading">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_auto]">
+          <SectionReveal>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/65">Our community</p>
+            <h2 id="bni-membership-heading" className="mt-3 text-[clamp(34px,5vw,64px)] font-medium leading-[0.98] tracking-[-0.055em]">
+              Proud BNI member
+            </h2>
+            <p className="mt-5 max-w-2xl font-serif text-[16px] leading-[1.65] text-white/85 sm:text-[18px]">
+              Wakefield is proud to be part of BNI, connecting with a community of business professionals through trusted relationships, referrals and collaboration.
+            </p>
+          </SectionReveal>
+          <SectionReveal delay={0.12} className="flex justify-start lg:justify-end">
+            <Image
+              src="/images/about/bni-proud-member.png"
+              alt="BNI Proud Member"
+              width={176}
+              height={119}
+              className="h-auto w-[176px] sm:w-[220px]"
+            />
+          </SectionReveal>
+        </div>
+      </section>
+
       <section className="bg-[#f8f9f7] pb-16 sm:pb-24">
         <div className="mb-6 flex items-end justify-between gap-4 px-6 sm:mb-8 sm:px-12">
           <h2 className="text-[30px] font-medium tracking-[-0.045em] sm:text-[44px]">Materials we supply</h2>

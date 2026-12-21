@@ -14,8 +14,7 @@ import { Container } from "@/components/ui/Container";
 import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ProductGallery } from "@/components/products/ProductGallery";
-import { ProductDetailOptions } from "@/components/products/ProductDetailOptions";
+import { ProductMediaAndOptions } from "@/components/products/ProductMediaAndOptions";
 import { ProductStickyBar } from "@/components/products/ProductStickyBar";
 import { SaveProductButton } from "@/components/products/SaveProductButton";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
@@ -104,8 +103,8 @@ export default async function ProductDetailPage({
         id="product-main-section"
         className="border-b border-border-stone bg-[#faf7f0]"
       >
-        <div className="mx-auto grid min-h-[calc(100svh-194px)] max-w-[1920px] grid-cols-1 gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(250px,0.78fr)_minmax(380px,1.42fr)_minmax(270px,0.78fr)] lg:items-center lg:gap-8 lg:px-8 lg:py-10">
-          <div className="flex h-full flex-col justify-center py-3 lg:py-10">
+        <div className="mx-auto flex min-h-[calc(100svh-194px)] max-w-[1920px] flex-col gap-5 px-4 py-6 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,0.78fr)_minmax(380px,1.42fr)_minmax(270px,0.78fr)] lg:items-center lg:gap-8 lg:px-8 lg:py-10">
+          <div className="order-2 flex h-full flex-col justify-center py-3 lg:order-none lg:py-10">
             <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
               {category?.name || product.categorySlug} {product.subcategory ? `· ${product.subcategory}` : ""}
             </p>
@@ -179,21 +178,12 @@ export default async function ProductDetailPage({
             )}
           </div>
 
-          <div className="min-w-0">
-            <ProductGallery
-              images={product.images}
-              productName={product.name}
-              imageAlt={product.imageAlt}
-            />
-          </div>
-
-          <aside id="product-options" className="self-center bg-[#f1eee8]">
-            <div className="flex gap-1 px-5 pt-4 text-[10px] font-medium uppercase tracking-[0.06em] text-muted">
-              <Link href="#product-specifications" className="bg-[#d8d4cd] px-2 py-1 text-ink">Product</Link>
-              <Link href="#product-options" className="px-2 py-1 hover:text-ink">Materials</Link>
-            </div>
-            <ProductDetailOptions />
-          </aside>
+          <ProductMediaAndOptions
+            images={product.images}
+            productName={product.name}
+            imageAlt={product.imageAlt}
+            finishes={product.finishes || []}
+          />
         </div>
       </section>
 
@@ -293,6 +283,25 @@ export default async function ProductDetailPage({
         </section>
       )}
 
+      {relatedProducts.length > 0 && (
+        <section className="bg-warm-white">
+          <Container className="space-y-10 py-14 sm:py-20 lg:py-24">
+            <SectionHeading
+              eyebrow="EXPLORE SIMILAR OPTIONS"
+              title="Related Products"
+              action={
+                category ? (
+                  <Button href={`/products/${category.slug}`} variant="link" withArrow>
+                    View All {category.name}
+                  </Button>
+                ) : undefined
+              }
+            />
+            <ProductGrid products={relatedProducts} columns={3} fullWidth />
+          </Container>
+        </section>
+      )}
+
       {/* Product-Specific Enquiry Section */}
       <section
         id="product-enquiry"
@@ -308,30 +317,6 @@ export default async function ProductDetailPage({
           />
         </Container>
       </section>
-
-      {/* Related Products */}
-      {relatedProducts.length > 0 && (
-        <section className="bg-warm-white">
-          <Container className="py-14 sm:py-20 lg:py-24 space-y-10">
-            <SectionHeading
-              eyebrow="EXPLORE SIMILAR OPTIONS"
-              title="Related Products"
-              action={
-                category ? (
-                  <Button
-                    href={`/products/${category.slug}`}
-                    variant="link"
-                    withArrow
-                  >
-                    View All {category.name}
-                  </Button>
-                ) : undefined
-              }
-            />
-            <ProductGrid products={relatedProducts} columns={3} fullWidth />
-          </Container>
-        </section>
-      )}
     </>
   );
 }

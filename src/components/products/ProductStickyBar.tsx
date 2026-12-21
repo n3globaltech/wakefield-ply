@@ -30,7 +30,6 @@ export function ProductStickyBar({ productId, productName, brandName, product, s
           {productName}
         </p>
         <p className="hidden items-center gap-3 text-[13px] text-ink lg:flex">
-          <span className="h-5 w-5 border border-ink/15 bg-[#a47d5d]" aria-hidden="true" />
           {brandName ? `${brandName} · sample finish` : "Sample finish · confirm availability"}
         </p>
         <button
