@@ -26,7 +26,7 @@ const brandWall = [
       logo: brand.logo ?? "/logos/brands/brand-placeholder.svg",
       image:
         brand.id === "brand-hettich"
-          ? "/images/hettich-drawer-organizer.webp"
+          ? "/images/brands/hettich-drawer-organizer.webp"
           : "/images/categories/hardware/hardware-cover.jpg",
       href: `/brands/${brand.slug}`,
     })),
