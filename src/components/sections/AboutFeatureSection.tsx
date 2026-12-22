@@ -35,8 +35,8 @@ const galleryPanels = [
     alt: "Curved wood veneer sheets showing their natural grain",
   },
   {
-    src: "/images/craftsmanship/roof-installation.webp",
-    alt: "Workers fitting wood panels on a roof",
+    src: "/images/craftsmanship/scandinavian-dining-nook.webp",
+    alt: "Scandinavian dining nook with sculpted wall panels, oak furniture and blossoms",
   },
   {
     src: "/images/craftsmanship/plywood-edges.webp",
