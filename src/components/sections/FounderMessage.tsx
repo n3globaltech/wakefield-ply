@@ -86,7 +86,7 @@ export function FounderMessage({
           </div>
         </div>
       </div>
-      <div className="group relative order-2 min-h-[520px] overflow-hidden bg-[#e8ebe8] sm:min-h-[580px] lg:order-none lg:min-h-[620px]">
+      <div className="founder-portrait-group group relative order-2 min-h-[520px] overflow-hidden bg-[#e8ebe8] sm:min-h-[580px] lg:order-none lg:min-h-[620px]">
         <motion.div
           className="absolute inset-x-0 top-0 bottom-0 lg:top-[14%]"
           initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
@@ -99,7 +99,7 @@ export function FounderMessage({
             alt={name ? `Portrait of ${name}` : "Supplied portrait"}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="origin-top object-contain object-bottom grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:transition-none lg:scale-[1.24]"
+            className="founder-portrait origin-top object-contain object-bottom grayscale transition-[filter] duration-500 motion-reduce:transition-none lg:scale-[1.24]"
           />
         </motion.div>
         <motion.div

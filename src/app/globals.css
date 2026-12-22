@@ -39,6 +39,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.founder-portrait {
+  filter: grayscale(1);
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .founder-portrait-group:hover .founder-portrait {
+    filter: grayscale(0);
+  }
+}
+
 ::selection {
   background-color: var(--pale-sage);
   color: var(--ink-black);

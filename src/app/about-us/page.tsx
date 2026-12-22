@@ -125,6 +125,8 @@ export default function AboutUsPage() {
                   src={
                     category.slug === "floorings"
                       ? "/images/about/materials/flooring.webp"
+                      : category.slug === "hardware"
+                        ? "/images/about/materials/hardware.webp"
                       : category.slug === "door-fittings"
                         ? "/images/about/materials/door-fittings.webp"
                         : category.slug === "wpc-pvc"
@@ -135,6 +137,7 @@ export default function AboutUsPage() {
                   fill
                   unoptimized={
                     category.slug !== "floorings" &&
+                    category.slug !== "hardware" &&
                     category.slug !== "door-fittings" &&
                     category.slug !== "wpc-pvc" &&
                     category.image.endsWith(".svg")

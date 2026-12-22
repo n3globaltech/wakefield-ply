@@ -43,6 +43,16 @@ function CategoryCard({
   const visible = isInView && (isMobile || cardInCarousel);
   const hiddenState = { y: 96, opacity: 0 };
   const visibleState = { y: 0, opacity: 1 };
+  const categoryImage =
+    category.slug === "floorings"
+      ? "/images/about/materials/flooring.webp"
+      : category.slug === "hardware"
+        ? "/images/about/materials/hardware.webp"
+      : category.slug === "door-fittings"
+        ? "/images/about/materials/door-fittings.webp"
+        : category.slug === "wpc-pvc"
+          ? "/images/about/materials/wpc-pvc.webp"
+          : category.image;
 
   return (
     <motion.div
@@ -84,10 +94,10 @@ function CategoryCard({
 
           <span className="relative block aspect-[1.08/0.72] overflow-hidden bg-[#c7c7c3]">
             <Image
-              src={category.image}
+              src={categoryImage}
               alt={category.imageAlt}
               fill
-              unoptimized={category.image.endsWith(".svg")}
+              unoptimized={categoryImage.endsWith(".svg")}
               sizes="(max-width: 1024px) 44vw, 24vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
             />

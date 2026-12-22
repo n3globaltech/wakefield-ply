@@ -6,7 +6,6 @@ import { siteConfig } from "@/config/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { FavouritesProvider } from "@/components/favourites/FavouritesProvider";
 
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <Footer />
-            <WhatsAppButton variant="floating" />
             </FavouritesProvider>
           </CartProvider>
         </MotionProvider>
