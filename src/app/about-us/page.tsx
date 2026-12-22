@@ -127,6 +127,8 @@ export default function AboutUsPage() {
                       ? "/images/about/materials/flooring.webp"
                       : category.slug === "door-fittings"
                         ? "/images/about/materials/door-fittings.webp"
+                        : category.slug === "wpc-pvc"
+                          ? "/images/about/materials/wpc-pvc.webp"
                         : category.image
                   }
                   alt={category.imageAlt}
@@ -134,6 +136,7 @@ export default function AboutUsPage() {
                   unoptimized={
                     category.slug !== "floorings" &&
                     category.slug !== "door-fittings" &&
+                    category.slug !== "wpc-pvc" &&
                     category.image.endsWith(".svg")
                   }
                   sizes="(min-width: 640px) 25vw, 50vw"

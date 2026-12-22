@@ -8,6 +8,7 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 
@@ -21,9 +22,18 @@ const { props: mobileHero } = getImageProps({
 export function HomeHero() {
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
   const [preloaderFinished, setPreloaderFinished] = useState(false);
   const [heroImageRevealed, setHeroImageRevealed] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (shouldReduceMotion) {
@@ -47,26 +57,33 @@ export function HomeHero() {
     offset: ["start start", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const imageScrollScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.12]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  const parallaxY = useTransform(smoothProgress, [0, 1], ["0%", "18%"]);
+  const imageScrollScale = useTransform(smoothProgress, [0, 1], [1, 1.08]);
+  const contentY = useTransform(smoothProgress, [0, 1], ["0%", "14%"]);
+  const contentOpacity = useTransform(smoothProgress, [0, 0.72], [1, 0.12]);
+  const disableScrollTransforms = Boolean(shouldReduceMotion || isMobile);
 
   return (
     <section
       ref={heroRef}
       className="relative w-full overflow-hidden bg-[#222820] text-pure-white"
     >
-      {/* Exact framer-1hh8ruw 100dvh flex-row 50/50 split */}
-      <div className="relative flex h-[100dvh] min-h-[640px] w-full flex-row items-center justify-center">
-        {/* Background Image (framer-9bctqw): slow spring settle + scroll parallax */}
+      {/* Use 100svh on mobile so collapsing browser bars don't resize and shiver */}
+      <div className="relative flex h-[100svh] min-h-[600px] w-full flex-row items-center justify-center lg:h-[100dvh] lg:min-h-[640px]">
+        {/* Background Image (framer-9bctqw): slow spring settle + desktop scroll parallax */}
         <motion.div
           style={
-            shouldReduceMotion
+            disableScrollTransforms
               ? undefined
               : { y: parallaxY, scale: imageScrollScale }
           }
-          className="absolute inset-0 will-change-transform"
+          className={disableScrollTransforms ? "absolute inset-0" : "absolute inset-0 will-change-transform"}
         >
           <motion.div
             initial={
@@ -134,7 +151,7 @@ export function HomeHero() {
         {/* Right 50% Editorial Statement + CTA (framer-8x31pg) */}
         <motion.div
           style={
-            shouldReduceMotion
+            disableScrollTransforms
               ? undefined
               : { y: contentY, opacity: contentOpacity }
           }
