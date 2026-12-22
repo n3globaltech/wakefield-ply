@@ -27,6 +27,10 @@ const brandWall = [
       image:
         brand.id === "brand-hettich"
           ? "/images/brands/hettich-drawer-organizer.webp"
+          : brand.name.toLowerCase().includes("ozone")
+            ? "/images/brands/ozone-smart-lock.webp"
+          : brand.name.toLowerCase().includes("dorset")
+            ? "/images/brands/dorset-door-hardware.webp"
           : "/images/categories/hardware/hardware-cover.jpg",
       href: `/brands/${brand.slug}`,
     })),
@@ -42,8 +46,8 @@ const galleryPanels = [
     alt: "Scandinavian dining nook with sculpted wall panels, oak furniture and blossoms",
   },
   {
-    src: "/images/craftsmanship/sunlit-scandinavian-living-room.webp",
-    alt: "Sunlit Scandinavian living room with warm timber flooring and crafted interior details",
+    src: "/images/craftsmanship/wakefield-craftsmanship.webp",
+    alt: "Wakefield craftsmanship and interior materials",
   },
 ];
 
