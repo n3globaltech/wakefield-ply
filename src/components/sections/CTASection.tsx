@@ -4,6 +4,7 @@ import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
 import { SectionReveal } from "@/components/motion/SectionReveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { HairlineDivider } from "@/components/motion/HairlineDivider";
+import { contactConfig } from "@/config/contact";
 
 type CTASectionProps = {
   eyebrow?: string;
@@ -17,7 +18,7 @@ type CTASectionProps = {
 
 export function CTASection({
   eyebrow = "PROJECT & PRODUCT ENQUIRIES",
-  heading = "Tell Us What You’re Looking For.",
+  heading = "Get in Touch",
   description = "Share your product requirements with our team. We’ll help you explore the available options and provide the information you need.",
   primaryLabel = "Request a Quote",
   primaryHref = "/request-a-quote",
@@ -44,6 +45,14 @@ export function CTASection({
                 <p className="text-[16px] sm:text-[18px] leading-[1.6] text-pale-sage/90">
                   {description}
                 </p>
+              </SectionReveal>
+              <SectionReveal delay={0.2} className="flex flex-col gap-2 text-[14px] sm:flex-row sm:gap-6">
+                <a className="w-fit transition-colors hover:text-pale-sage" href={contactConfig.phoneHref}>
+                  {contactConfig.phoneDisplay}
+                </a>
+                <a className="w-fit transition-colors hover:text-pale-sage" href={contactConfig.emailHref}>
+                  {contactConfig.email}
+                </a>
               </SectionReveal>
             </div>
 

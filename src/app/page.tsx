@@ -9,9 +9,9 @@ import { CategoryAboutTransition } from "@/components/sections/CategoryAboutTran
 import { WhyWakefieldShowcase } from "@/components/sections/WhyWakefieldShowcase";
 import { FounderMessage } from "@/components/sections/FounderMessage";
 import { VideoHighlights } from "@/components/sections/VideoHighlights";
-import { CTASection } from "@/components/sections/CTASection";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
+import { BrandWallSection } from "@/components/sections/AboutFeatureSection";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} | Plywood, Hardware & Interior Materials — Kannur`,
@@ -46,6 +46,8 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <BrandWallSection />
+
       {/* Section 6 — Why Wakefield Full-Screen Scroll Showcase */}
       <WhyWakefieldShowcase />
 
@@ -53,8 +55,6 @@ export default function HomePage() {
 
       <VideoHighlights />
 
-      {/* Section 7 — Enquiry CTA */}
-      <CTASection />
     </div>
   );
 }

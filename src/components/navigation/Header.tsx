@@ -49,6 +49,7 @@ function HeaderContent() {
   const [activeMenuSlug, setActiveMenuSlug] = useState(productMenuItems[0]?.slug ?? "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const dropdownPanelRef = useRef<HTMLDivElement | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -102,10 +103,10 @@ function HeaderContent() {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node;
+      const insideTrigger = dropdownRef.current?.contains(target);
+      const insidePanel = dropdownPanelRef.current?.contains(target);
+      if (!insideTrigger && !insidePanel) {
         setDropdownOpen(false);
       }
     };
@@ -235,8 +236,11 @@ function HeaderContent() {
               onMouseLeave={scheduleCloseDropdown}
             >
               <div className="inline-flex items-center">
-                <Link
-                  href="/products"
+                <button
+                  type="button"
+                  aria-expanded={dropdownOpen}
+                  aria-haspopup="dialog"
+                  onClick={() => setDropdownOpen(true)}
                   className={`${navLinkBase} ${
                     isTransparentHeroBar
                       ? "text-pure-white/90 hover:text-pure-white"
@@ -248,7 +252,7 @@ function HeaderContent() {
                 >
                   <span>Products</span>
                   <span aria-hidden="true" className={underlineClass} />
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -359,6 +363,7 @@ function HeaderContent() {
       <AnimatePresence>
         {dropdownOpen && (
           <motion.div
+            ref={dropdownPanelRef}
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
@@ -367,7 +372,7 @@ function HeaderContent() {
             onMouseLeave={scheduleCloseDropdown}
             role="dialog"
             aria-label="Product categories"
-            className={`fixed inset-x-0 z-30 bottom-0 overflow-y-auto border-t border-border-stone bg-warm-white text-ink shadow-none ${
+            className={`fixed inset-x-0 z-50 bottom-0 overflow-y-auto border-t border-border-stone bg-warm-white text-ink shadow-none ${
               isHome ? (scrolled ? "top-[64px]" : "top-[72px]") : scrolled ? "top-[64px]" : "top-[72px]"
             }`}
           >
@@ -380,7 +385,13 @@ function HeaderContent() {
                     <li key={item.slug}>
                       <Link
                         href={item.href}
-                        onClick={() => setDropdownOpen(false)}
+                        onClick={() => {
+                          if (closeTimeoutRef.current) {
+                            clearTimeout(closeTimeoutRef.current);
+                            closeTimeoutRef.current = null;
+                          }
+                          setDropdownOpen(false);
+                        }}
                         onMouseEnter={() => setActiveMenuSlug(item.slug)}
                         onFocus={() => setActiveMenuSlug(item.slug)}
                         aria-current={isItemActive ? "page" : undefined}

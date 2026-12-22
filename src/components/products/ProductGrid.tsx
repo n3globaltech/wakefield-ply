@@ -29,7 +29,7 @@ export function ProductGrid({
 
   return (
     <div
-      className={`${fullWidth ? "relative left-1/2 w-screen -translate-x-1/2 px-5 sm:px-8 lg:px-14" : "w-full"} grid gap-2 ${gridCols}`}
+      className={`${fullWidth ? "relative left-1/2 w-screen -translate-x-1/2 px-3 sm:px-8 lg:px-14" : "w-full"} grid gap-2 ${gridCols}`}
     >
       {products.map((product) => (
         <ProductCard key={product.id} product={product} compactThreeColumn={columns === 3} />

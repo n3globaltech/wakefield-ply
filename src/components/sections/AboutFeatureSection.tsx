@@ -38,8 +38,8 @@ const brandWall = [
 
 const galleryPanels = [
   {
-    src: "/images/craftsmanship/curved-veneer.webp",
-    alt: "Curved wood veneer sheets showing their natural grain",
+    src: "/images/craftsmanship/wakefield-plywood.webp",
+    alt: "Wakefield plywood craftsmanship and natural wood grain",
   },
   {
     src: "/images/craftsmanship/scandinavian-dining-nook.webp",
@@ -150,47 +150,6 @@ export function AboutFeatureSection() {
         </div>
       </section>
 
-      {/* Section 4 — Approved brand marks */}
-      <section aria-label="Wakefield brands" className="py-8 sm:py-20 lg:py-24">
-        <Container>
-          <div className="mb-8">
-            <DotLabel>Our Brands</DotLabel>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-            {brandWall.map((brand, index) => (
-              <SectionReveal key={brand.id} delay={index * 0.06} yOffset={16}>
-                <Link
-                  href={brand.href}
-                  aria-label={`Explore ${brand.name}`}
-                  className={`group relative flex aspect-square items-center justify-center overflow-hidden border border-ink/70 transition-colors hover:border-wakefield-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green ${brand.id === "brand-hettich" ? "p-5 sm:p-6" : "p-8 sm:p-10"}`}
-                >
-                  <Image
-                    src={brand.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="scale-105 object-cover opacity-0 transition duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-ink/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  />
-                  <Image
-                    src={brand.logo}
-                    alt={`${brand.name} logo`}
-                    width={brand.id === "brand-hettich" ? 1000 : 220}
-                    height={brand.id === "brand-hettich" ? 300 : 90}
-                    unoptimized
-                    className={`relative z-10 max-w-full object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert ${brand.id === "brand-hettich" ? "h-auto w-[170px] sm:w-[190px]" : "h-auto w-auto max-h-14 sm:max-h-16"}`}
-                  />
-                </Link>
-              </SectionReveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* Section 4B — Editorial Scroll Word Reveal + Sticky Portrait Image */}
       <section aria-label="About Wakefield Story" className="pt-20 pb-6 sm:py-28 lg:py-36">
         <Container>
@@ -260,5 +219,49 @@ export function AboutFeatureSection() {
         </Container>
       </section>
     </motion.div>
+  );
+}
+
+export function BrandWallSection() {
+  return (
+    <section aria-label="Wakefield brands" className="bg-pure-white py-8 sm:py-20 lg:py-24">
+      <Container>
+        <div className="mb-8">
+          <DotLabel>Our Brands</DotLabel>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+          {brandWall.map((brand, index) => (
+            <SectionReveal key={brand.id} delay={index * 0.06} yOffset={16}>
+              <Link
+                href={brand.href}
+                aria-label={`Explore ${brand.name}`}
+                className={`group relative flex aspect-square items-center justify-center overflow-hidden border border-ink/70 transition-colors hover:border-wakefield-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wakefield-green ${brand.id === "brand-hettich" ? "p-5 sm:p-6" : "p-8 sm:p-10"}`}
+              >
+                <Image
+                  src={brand.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="scale-105 object-cover opacity-0 transition duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-ink/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+                <Image
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  width={brand.id === "brand-hettich" ? 1000 : 220}
+                  height={brand.id === "brand-hettich" ? 300 : 90}
+                  unoptimized
+                  className={`relative z-10 max-w-full object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert group-focus-visible:brightness-0 group-focus-visible:invert ${brand.id === "brand-hettich" ? "h-auto w-[170px] sm:w-[190px]" : "h-auto w-auto max-h-14 sm:max-h-16"}`}
+                />
+              </Link>
+            </SectionReveal>
+          ))}
+        </div>
+      </Container>
+    </section>
   );
 }
