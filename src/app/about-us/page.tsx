@@ -31,7 +31,7 @@ export default function AboutUsPage() {
         <div className="relative z-10 w-full px-6 pt-24 pb-28 sm:px-12 lg:ml-[50%] lg:w-[50%] lg:px-8 lg:pt-16">
           <p className="text-[16px] font-medium tracking-[-0.02em]">Wakefield Plywoods</p>
           <h1 className="mt-1 text-[clamp(48px,7vw,100px)] font-medium leading-[0.98] tracking-[-0.06em]">About Us</h1>
-          <p className="mt-10 max-w-[440px] font-serif text-[17px] leading-[1.55] sm:mt-16 sm:text-[19px]">
+          <p className="mt-10 max-w-[440px] text-[17px] leading-[1.55] sm:mt-16 sm:text-[19px]">
             Since 1991, Wakefield has supplied plywood and interior materials for homes and commercial spaces, from our base in Valapattanam, Kannur.
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function AboutUsPage() {
               <h2 className="mt-4 text-[32px] font-medium leading-[1.1] tracking-[-0.045em] sm:text-[44px]">
                 Three Decades of Trusted Plywood Solutions
               </h2>
-              <div className="mt-6 space-y-5 font-serif text-[17px] leading-[1.6] text-ink/85 sm:text-[19px]">
+              <div className="mt-6 space-y-5 text-[17px] leading-[1.6] text-ink/85 sm:text-[19px]">
                 <p>
                   From humble beginnings in 1991, Wakefield has grown into a supplier of plywood, veneer sheets, doors, ceramic roofing tiles and rain gutters across India.
                 </p>
@@ -74,7 +74,7 @@ export default function AboutUsPage() {
               </Link>
             </SectionReveal>
             <div className="mt-10 w-full lg:mt-auto lg:pt-12">
-              <p className="font-serif text-[15px] text-wakefield-green">• &nbsp;Our brands</p>
+              <p className="text-[15px] text-wakefield-green">• &nbsp;Our brands</p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 {brands.filter((brand) => brand.published).map((brand) => (
                   <Link key={brand.slug} href={`/brands/${brand.slug}`} className="text-[18px] font-bold tracking-[-0.04em] text-ink hover:text-wakefield-green">
@@ -94,7 +94,7 @@ export default function AboutUsPage() {
             <h2 id="bni-membership-heading" className="mt-3 text-[clamp(34px,5vw,64px)] font-medium leading-[0.98] tracking-[-0.055em]">
               Proud BNI member
             </h2>
-            <p className="mt-5 max-w-2xl font-serif text-[16px] leading-[1.65] text-white/85 sm:text-[18px]">
+            <p className="mt-5 max-w-2xl text-[16px] leading-[1.65] text-white/85 sm:text-[18px]">
               Wakefield is proud to be part of BNI, connecting with a community of business professionals through trusted relationships, referrals and collaboration.
             </p>
           </SectionReveal>

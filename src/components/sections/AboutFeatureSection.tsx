@@ -24,7 +24,10 @@ const brandWall = [
       id: brand.id,
       name: brand.name,
       logo: brand.logo ?? "/logos/brands/brand-placeholder.svg",
-      image: "/images/categories/hardware/hardware-cover.jpg",
+      image:
+        brand.id === "brand-hettich"
+          ? "/images/hettich-drawer-organizer.webp"
+          : "/images/categories/hardware/hardware-cover.jpg",
       href: `/brands/${brand.slug}`,
     })),
 ];
@@ -39,8 +42,8 @@ const galleryPanels = [
     alt: "Scandinavian dining nook with sculpted wall panels, oak furniture and blossoms",
   },
   {
-    src: "/images/craftsmanship/plywood-edges.webp",
-    alt: "Close view of the layered edges of plywood sheets",
+    src: "/images/craftsmanship/sunlit-scandinavian-living-room.webp",
+    alt: "Sunlit Scandinavian living room with warm timber flooring and crafted interior details",
   },
 ];
 
