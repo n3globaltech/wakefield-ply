@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent, type WheelEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -175,6 +175,7 @@ function ShowcaseImageLayer({
 
 export function WhyWakefieldShowcase() {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const wheelLockRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [readyImages, setReadyImages] = useState<number[]>([]);
@@ -213,6 +214,25 @@ export function WhyWakefieldShowcase() {
     const targetY =
       trackTop + (scrollable * (index + 0.15)) / Math.max(1, pillars.length - 0.5);
     window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  const handleShowcaseWheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(event.deltaY) < 8) return;
+    if (wheelLockRef.current) {
+      event.preventDefault();
+      return;
+    }
+
+    const direction = event.deltaY > 0 ? 1 : -1;
+    const nextIndex = activeIndex + direction;
+    if (nextIndex < 0 || nextIndex >= pillars.length) return;
+
+    event.preventDefault();
+    wheelLockRef.current = true;
+    scrollToPillar(nextIndex);
+    window.setTimeout(() => {
+      wheelLockRef.current = false;
+    }, 1450);
   };
 
   const active = pillars[activeIndex];
@@ -256,7 +276,10 @@ export function WhyWakefieldShowcase() {
         className="relative"
         style={{ height: `${pillars.length * 100}svh` }}
       >
-        <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 lg:px-10 lg:py-12 xl:px-14 xl:py-14">
+        <div
+          onWheel={handleShowcaseWheel}
+          className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 lg:px-10 lg:py-12 xl:px-14 xl:py-14"
+        >
           {/* Keep the last photo visible until the next one is decoded. */}
           {pillars.map((pillar, index) => (
             <ShowcaseImageLayer

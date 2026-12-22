@@ -122,10 +122,20 @@ export default function AboutUsPage() {
             <Link key={category.slug} href={`/products/${category.slug}`} className="group block min-w-0">
               <ImageReveal delay={(index % 4) * 0.06} className="relative aspect-[4/5] overflow-hidden bg-soft-stone">
                 <Image
-                  src={category.image}
+                  src={
+                    category.slug === "floorings"
+                      ? "/images/about/materials/flooring.webp"
+                      : category.slug === "door-fittings"
+                        ? "/images/about/materials/door-fittings.webp"
+                        : category.image
+                  }
                   alt={category.imageAlt}
                   fill
-                  unoptimized={category.image.endsWith(".svg")}
+                  unoptimized={
+                    category.slug !== "floorings" &&
+                    category.slug !== "door-fittings" &&
+                    category.image.endsWith(".svg")
+                  }
                   sizes="(min-width: 640px) 25vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
