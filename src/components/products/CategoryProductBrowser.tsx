@@ -70,10 +70,10 @@ export function CategoryProductBrowser({
               type="button"
               onClick={() => setRanges([])}
               aria-pressed={ranges.length === 0}
-              className={`min-h-9 rounded-full border px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
+              className={`min-h-9 rounded-full px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
                 ranges.length === 0
-                  ? "border-ink bg-ink text-pure-white"
-                  : "border-ink/20 bg-transparent text-ink hover:border-ink/50"
+                  ? "bg-ink text-pure-white"
+                  : "bg-soft-stone/70 text-ink hover:bg-soft-stone"
               }`}
             >
               All
@@ -90,10 +90,10 @@ export function CategoryProductBrowser({
                     )
                   }
                   aria-pressed={isSelected}
-                  className={`min-h-9 rounded-full border px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
+                  className={`min-h-9 rounded-full px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
                     isSelected
-                      ? "border-ink bg-ink text-pure-white"
-                      : "border-ink/20 bg-transparent text-ink hover:border-ink/50"
+                      ? "bg-ink text-pure-white"
+                      : "bg-soft-stone/70 text-ink hover:bg-soft-stone"
                   }`}
                 >
                   {sub}
