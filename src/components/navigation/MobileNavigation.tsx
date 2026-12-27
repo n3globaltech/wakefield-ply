@@ -17,11 +17,14 @@ type MobileNavigationProps = {
 
 export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
   const pathname = usePathname();
-  const [productsExpanded, setProductsExpanded] = useState(true);
+  const [productsExpanded, setProductsExpanded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      setProductsExpanded(false);
+      return;
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -79,34 +82,39 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
 
                 if (link.hasDropdown) {
                   return (
-                    <li key={link.href} className="border-b border-border-stone/70 pb-2">
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href={link.href}
-                          onClick={onClose}
-                          className={`flex min-h-[48px] flex-1 items-center text-[18px] font-semibold ${
-                            isActive ? "text-wakefield-green" : "text-ink"
+                    <li key={link.href} className="border-b border-border-stone/70 pb-1">
+                      <button
+                        type="button"
+                        onClick={() => setProductsExpanded((prev) => !prev)}
+                        aria-expanded={productsExpanded}
+                        className={`flex min-h-[48px] w-full items-center justify-between text-left text-[18px] font-semibold ${
+                          isActive ? "text-wakefield-green" : "text-ink"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-200 ${
+                            productsExpanded ? "rotate-180" : ""
                           }`}
-                        >
-                          {link.label}
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setProductsExpanded((prev) => !prev)}
-                          aria-expanded={productsExpanded}
-                          aria-label="Toggle product categories"
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-ink hover:bg-soft-stone"
-                        >
-                          <ChevronDown
-                            className={`h-5 w-5 transition-transform duration-200 ${
-                              productsExpanded ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-                      </div>
+                          aria-hidden="true"
+                        />
+                      </button>
 
                       {productsExpanded && (
-                        <ul className="mt-1 mb-2 grid grid-cols-1 gap-1 pl-3 border-l-2 border-pale-sage">
+                        <ul className="mt-1 mb-2 grid grid-cols-1 gap-1 border-l-2 border-pale-sage pl-3">
+                          <li>
+                            <Link
+                              href={link.href}
+                              onClick={onClose}
+                              className={`flex min-h-[44px] items-center text-[15px] font-medium ${
+                                pathname === link.href
+                                  ? "font-semibold text-wakefield-green"
+                                  : "text-ink/85 hover:text-ink"
+                              }`}
+                            >
+                              All Products
+                            </Link>
+                          </li>
                           {categories.map((cat) => {
                             const catHref = `/products/${cat.slug}`;
                             const isCatActive = pathname === catHref;

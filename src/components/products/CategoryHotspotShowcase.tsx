@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Plus, X } from "lucide-react";
+import { MoveHorizontal, Plus, X } from "lucide-react";
 import type { Product } from "@/types/catalogue";
 import type { CategoryHotspot } from "@/data/category-showcases";
 import { ProductCard } from "./ProductCard";
@@ -12,7 +12,7 @@ type CategoryHotspotShowcaseProps = {
   categoryName: string;
   title: string;
   desktopImage: string;
-  mobileImage: string;
+  mobileImage?: string;
   hotspots: CategoryHotspot[];
   products: Product[];
 };
@@ -21,11 +21,13 @@ export function CategoryHotspotShowcase({
   categoryName,
   title,
   desktopImage,
-  mobileImage,
   hotspots,
   products,
 }: CategoryHotspotShowcaseProps) {
   const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
+  const [hasPannedMobile, setHasPannedMobile] = useState(false);
+  const [panProgress, setPanProgress] = useState(0.5);
+  const mobileScrollRef = useRef<HTMLDivElement | null>(null);
 
   const selectedHotspot = hotspots.find((h) => h.id === selectedHotspotId) ?? null;
   const selectedProduct = selectedHotspot
@@ -34,6 +36,17 @@ export function CategoryHotspotShowcase({
   const otherProducts = selectedProduct
     ? products.filter((p) => p.id !== selectedProduct.id).slice(0, 3)
     : [];
+
+  // Start mobile panoramic view centered so user can swipe left & right naturally
+  useEffect(() => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      el.scrollLeft = maxScroll / 2;
+      setPanProgress(0.5);
+    }
+  }, [desktopImage]);
 
   useEffect(() => {
     if (!selectedProduct) return;
@@ -45,6 +58,19 @@ export function CategoryHotspotShowcase({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedProduct]);
+
+  const handleMobileScroll = () => {
+    const el = mobileScrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      const progress = el.scrollLeft / maxScroll;
+      setPanProgress(progress);
+      if (Math.abs(progress - 0.5) > 0.04) {
+        setHasPannedMobile(true);
+      }
+    }
+  };
 
   const closeModal = () => {
     setSelectedHotspotId(null);
@@ -111,25 +137,38 @@ export function CategoryHotspotShowcase({
         </div>
       </div>
 
-      {/* Mobile Full-Viewport Hotspot Canvas */}
-      <div className="relative block w-full overflow-hidden bg-[#181a17] md:hidden">
-        <div className="relative h-[100svh] min-h-[600px] w-full overflow-hidden">
-          <Image
-            src={mobileImage}
-            alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+      {/* Mobile Panoramic 16:9 Horizontal-Pan Hotspot Canvas with 360° fisheye lens feel */}
+      <div
+        className="relative block w-full overflow-hidden bg-[#181a17] md:hidden"
+        style={{ perspective: "540px" }}
+      >
+        <div
+          ref={mobileScrollRef}
+          onScroll={handleMobileScroll}
+          style={{ touchAction: "pan-x pan-y" }}
+          className="relative h-[100svh] min-h-[580px] w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10"
-          />
+            style={{
+              transformOrigin: `${(panProgress * 100).toFixed(1)}% 50%`,
+              transform: `rotateY(${((panProgress - 0.5) * -24).toFixed(2)}deg) scale(1.08)`,
+            }}
+            className="relative h-full aspect-[16/9] shrink-0 transition-transform duration-150 ease-out will-change-transform"
+          >
+            <Image
+              src={desktopImage}
+              alt={title}
+              fill
+              priority
+              sizes="180vh"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10"
+            />
 
-          {hotspots
-            .filter((spot) => spot.showDotOnMobile !== false)
-            .map((spot) => {
+            {hotspots.map((spot) => {
               const isActive = spot.id === selectedHotspotId;
               return (
                 <button
@@ -137,7 +176,7 @@ export function CategoryHotspotShowcase({
                   type="button"
                   onClick={() => setSelectedHotspotId(spot.id)}
                   aria-label={`Inspect ${spot.label}`}
-                  style={{ left: `${spot.mobile.x}%`, top: `${spot.mobile.y}%` }}
+                  style={{ left: `${spot.desktop.x}%`, top: `${spot.desktop.y}%` }}
                   className="group absolute -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
                 >
                   <span
@@ -153,9 +192,37 @@ export function CategoryHotspotShowcase({
                   >
                     <Plus className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                   </span>
+                  <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-sm bg-ink/85 px-2 py-0.5 text-[10px] font-medium text-pure-white backdrop-blur-sm">
+                    {spot.shortTag}
+                  </span>
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Subtle radial fisheye edge vignette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(0,0,0,0.42)_100%)]"
+        />
+
+        {/* Bottom panoramic indicator & swipe hint */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex flex-col items-center gap-2 px-6">
+          <div
+            className={`inline-flex items-center gap-2 rounded-full bg-ink/75 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-pure-white backdrop-blur-sm transition-opacity duration-500 ${
+              hasPannedMobile ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <MoveHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Swipe left &amp; right to explore</span>
+          </div>
+          <div className="h-1 w-28 overflow-hidden rounded-full bg-pure-white/25 backdrop-blur-xs">
+            <div
+              className="h-full w-1/3 rounded-full bg-pure-white transition-transform duration-75"
+              style={{ transform: `translateX(${panProgress * 200}%)` }}
+            />
+          </div>
         </div>
       </div>
 
