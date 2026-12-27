@@ -122,7 +122,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Natural Oak Fluted WPC Louvers",
         shortTag: "Oak Louvers",
         desktop: { x: 18, y: 42 },
-        mobile: { x: 25, y: 30 },
+        mobile: { x: 28, y: 36 },
       },
       {
         id: "wp-charcoal",
@@ -130,7 +130,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Charcoal Acoustic Slat Panel",
         shortTag: "Acoustic Slat",
         desktop: { x: 42, y: 42 },
-        mobile: { x: 25, y: 70 },
+        mobile: { x: 28, y: 69 },
       },
       {
         id: "wp-travertine",
@@ -138,7 +138,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Travertine UV Wall Cladding",
         shortTag: "UV Travertine",
         desktop: { x: 66, y: 42 },
-        mobile: { x: 75, y: 30 },
+        mobile: { x: 72, y: 36 },
       },
       {
         id: "wp-3d",
@@ -146,7 +146,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Geometric 3D Architectural Panel",
         shortTag: "3D Panel",
         desktop: { x: 86, y: 44 },
-        mobile: { x: 75, y: 70 },
+        mobile: { x: 72, y: 72 },
       },
     ],
   },
@@ -161,7 +161,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Architect Calibrated Gurjan Ply",
         shortTag: "Calibrated Ply",
         desktop: { x: 20, y: 72 },
-        mobile: { x: 25, y: 28 },
+        mobile: { x: 28, y: 49 },
       },
       {
         id: "ply-marine",
@@ -169,7 +169,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Club Marine BWP IS 710 Ply",
         shortTag: "Marine BWP",
         desktop: { x: 40, y: 45 },
-        mobile: { x: 75, y: 28 },
+        mobile: { x: 78, y: 44 },
       },
       {
         id: "ply-flexi",
@@ -177,7 +177,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Signature Flexi-Bend Ply",
         shortTag: "Flexi Ply",
         desktop: { x: 64, y: 56 },
-        mobile: { x: 28, y: 72 },
+        mobile: { x: 22, y: 71 },
       },
       {
         id: "ply-bb",
@@ -185,7 +185,7 @@ export const categoryShowcases: Record<CategorySlug, CategoryShowcaseConfig> = {
         label: "Classic Pinewood Blockboard",
         shortTag: "Blockboard",
         desktop: { x: 87, y: 66 },
-        mobile: { x: 75, y: 72 },
+        mobile: { x: 75, y: 74 },
       },
     ],
   },

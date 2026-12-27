@@ -111,9 +111,9 @@ export function CategoryHotspotShowcase({
         </div>
       </div>
 
-      {/* Mobile Full-Viewport 3:4 Hotspot Canvas */}
+      {/* Mobile Full-Viewport Hotspot Canvas */}
       <div className="relative block w-full overflow-hidden bg-[#181a17] md:hidden">
-        <div className="relative aspect-[3/4] min-h-[72svh] w-full overflow-hidden">
+        <div className="relative h-[100svh] min-h-[600px] w-full overflow-hidden">
           <Image
             src={mobileImage}
             alt={title}
@@ -157,27 +157,6 @@ export function CategoryHotspotShowcase({
               );
             })}
         </div>
-      </div>
-
-      {/* Quick-tap pill strip */}
-      <div className="flex items-center gap-2 overflow-x-auto border-t border-pure-white/10 bg-[#171916] px-5 py-3 sm:px-7 lg:px-8">
-        {hotspots.map((spot) => {
-          const isActive = spot.id === selectedHotspotId;
-          return (
-            <button
-              key={spot.id}
-              type="button"
-              onClick={() => setSelectedHotspotId(spot.id)}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                isActive
-                  ? "border-wakefield-green bg-wakefield-green text-pure-white"
-                  : "border-pure-white/20 bg-pure-white/5 text-pure-white/85 hover:border-pure-white/50 hover:bg-pure-white/10"
-              }`}
-            >
-              {spot.label}
-            </button>
-          );
-        })}
       </div>
 
       {/* Smoothly Animated ProductCard Modal */}
