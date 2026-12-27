@@ -87,6 +87,74 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="complete-interior-solution-heading"
+        className="border-t border-border-stone bg-warm-white px-6 py-16 text-ink sm:px-12 sm:py-24 lg:py-28"
+      >
+        <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <SectionReveal>
+              <p className="text-[13px] font-medium text-wakefield-green">
+                • &nbsp;Complete Interior Solution
+              </p>
+              <h2
+                id="complete-interior-solution-heading"
+                className="mt-4 text-[32px] font-medium leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
+              >
+                Everything Your Interior Needs. All in One Place.
+              </h2>
+              <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-ink/85 sm:text-[18px]">
+                Wakefield Ply specializes in premium-quality plywood and allied interior products. With a focus on quality, innovation, and reliable service, we provide comprehensive solutions for the construction and interior design industries.
+              </p>
+            </SectionReveal>
+
+            <ImageReveal delay={0.08} className="relative mt-10 aspect-[16/10] w-full overflow-hidden bg-soft-stone">
+              <Image
+                src="/images/craftsmanship/scandinavian-dining-nook.webp"
+                alt="Complete warm timber interior crafted with Wakefield plywood and finishes"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+              />
+            </ImageReveal>
+          </div>
+
+          <div className="flex flex-col gap-6 lg:col-span-6">
+            <SectionReveal delay={0.1}>
+              <div className="border-t border-ink/15 bg-pure-white p-6 sm:p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-wakefield-green">
+                  01 · Mission
+                </p>
+                <p className="mt-3 text-[17px] leading-[1.65] text-ink/90 sm:text-[18px]">
+                  To provide superior solutions that enhance living and working spaces while maintaining the highest standards of quality, service, and environmental responsibility.
+                </p>
+              </div>
+            </SectionReveal>
+
+            <SectionReveal delay={0.16}>
+              <div className="border-t border-ink/15 bg-pure-white p-6 sm:p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-wakefield-green">
+                  02 · Vision
+                </p>
+                <p className="mt-3 text-[17px] leading-[1.65] text-ink/90 sm:text-[18px]">
+                  To be India&rsquo;s most trusted brand in premium wood products, setting benchmarks for quality, innovation, and sustainability.
+                </p>
+              </div>
+            </SectionReveal>
+
+            <ImageReveal delay={0.2} className="relative aspect-[16/10] w-full overflow-hidden bg-soft-stone">
+              <Image
+                src="/images/categories/plywood/plywood-showcase-desktop.webp"
+                alt="Wakefield calibrated plywood, marine sheets and architectural veneer showroom"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+              />
+            </ImageReveal>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-deep-forest px-6 py-14 text-pure-white sm:px-12 sm:py-20 lg:py-24" aria-labelledby="bni-membership-heading">
         <div className="mx-auto grid max-w-7xl items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_auto]">
           <SectionReveal>

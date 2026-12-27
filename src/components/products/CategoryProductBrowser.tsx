@@ -65,15 +65,15 @@ export function CategoryProductBrowser({
       {heroShowcase}
       {heroShowcase ? (
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-8 sm:px-7 sm:py-10 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`${title} subcategories`}>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5" role="group" aria-label={`${title} subcategories`}>
             <button
               type="button"
               onClick={() => setRanges([])}
               aria-pressed={ranges.length === 0}
-              className={`min-h-9 rounded-full px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
+              className={`cursor-pointer border-0 bg-transparent py-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                 ranges.length === 0
-                  ? "bg-ink text-pure-white"
-                  : "bg-soft-stone/70 text-ink hover:bg-soft-stone"
+                  ? "text-ink underline underline-offset-4"
+                  : "text-muted hover:text-ink"
               }`}
             >
               All
@@ -90,10 +90,10 @@ export function CategoryProductBrowser({
                     )
                   }
                   aria-pressed={isSelected}
-                  className={`min-h-9 rounded-full px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors ${
+                  className={`cursor-pointer border-0 bg-transparent py-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                     isSelected
-                      ? "bg-ink text-pure-white"
-                      : "bg-soft-stone/70 text-ink hover:bg-soft-stone"
+                      ? "text-ink underline underline-offset-4"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
                   {sub}
