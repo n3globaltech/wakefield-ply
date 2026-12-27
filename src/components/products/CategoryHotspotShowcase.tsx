@@ -50,13 +50,18 @@ export function CategoryHotspotShowcase({
 
   useEffect(() => {
     if (!selectedProduct) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedHotspotId(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [selectedProduct]);
 
   const handleMobileScroll = () => {
@@ -81,9 +86,9 @@ export function CategoryHotspotShowcase({
       aria-label={title}
       className="relative w-full border-b border-border-stone bg-[#181a17] text-pure-white"
     >
-      {/* Top Heading overlaid cleanly above the showcase image, below transparent navbar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-black/65 via-black/25 to-transparent px-5 pb-16 pt-20 sm:px-7 sm:pt-24 lg:px-10 lg:pt-24">
-        <h1 className="text-[clamp(56px,9.5vw,152px)] font-black uppercase leading-[0.8] tracking-[-0.07em] text-pure-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.4)]">
+      {/* Bottom-left Category Heading overlaid cleanly over the showcase image */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 pb-16 pt-24 sm:px-7 md:pb-10 lg:px-10">
+        <h1 className="text-[clamp(48px,8.5vw,136px)] font-black uppercase leading-[0.82] tracking-[-0.06em] text-pure-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
           {categoryName}
         </h1>
       </div>
@@ -239,18 +244,18 @@ export function CategoryHotspotShowcase({
             role="dialog"
             aria-modal="true"
             aria-labelledby="category-hotspot-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-black/60 p-0 backdrop-blur-xs md:items-center md:p-4"
           >
             <motion.div
               key={selectedProduct.id}
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 56, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 56, scale: 0.98 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(event) => event.stopPropagation()}
-              className="flex max-h-[88svh] w-full max-w-4xl flex-col overflow-hidden rounded-sm border border-border-stone bg-warm-white text-ink shadow-2xl"
+              className="flex max-h-[90svh] w-full flex-col overflow-hidden rounded-t-xl border border-border-stone bg-warm-white text-ink shadow-2xl md:max-h-[88svh] md:max-w-4xl md:rounded-sm"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-border-stone px-5 py-3.5 sm:px-6">
+              <div className="flex items-center justify-between gap-3 border-b border-border-stone px-3.5 py-3 md:px-6 md:py-3.5">
                 <p
                   id="category-hotspot-modal-title"
                   className="text-xs font-semibold uppercase tracking-[0.12em] text-wakefield-green"
@@ -267,16 +272,16 @@ export function CategoryHotspotShowcase({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-6 md:grid-cols-12">
+              <div className="grid grid-cols-1 gap-4 overflow-y-auto overscroll-contain p-3 md:grid-cols-12 md:gap-6 md:p-6">
                 <div className="md:col-span-5">
                   <ProductCard product={selectedProduct} />
                 </div>
-                <div className="flex flex-col justify-between gap-4 md:col-span-7">
+                <div className="flex flex-col justify-between gap-3 md:col-span-7 md:gap-4">
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted md:text-xs">
                       Other Products in This Range
                     </h3>
-                    <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:mt-3 md:gap-3">
                       {otherProducts.map((item) => (
                         <div key={item.id} className="min-w-0">
                           <ProductCard product={item} />
