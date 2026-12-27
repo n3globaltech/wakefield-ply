@@ -9,6 +9,7 @@ import { CategoryAboutTransition } from "@/components/sections/CategoryAboutTran
 import { WhyWakefieldShowcase } from "@/components/sections/WhyWakefieldShowcase";
 import { FounderMessage } from "@/components/sections/FounderMessage";
 import { VideoHighlights } from "@/components/sections/VideoHighlights";
+import { OurClientsSection } from "@/components/sections/OurClientsSection";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { ProductCollectionHeading } from "@/components/products/ProductCollectionHeading";
 import { BrandWallSection } from "@/components/sections/AboutFeatureSection";
@@ -54,6 +55,8 @@ export default function HomePage() {
       <FounderMessage />
 
       <VideoHighlights />
+
+      <OurClientsSection />
 
     </div>
   );

@@ -64,6 +64,48 @@ export const brands: Brand[] = [
       "Brand name and logo reference supplied by Wakefield. Confirm current association, approved artwork and available product range before publication.",
     published: true,
   },
+  {
+    id: "brand-sleek",
+    name: "Sleek",
+    slug: "sleek",
+    logo: "/logos/brands/sleek.webp",
+    description:
+      "Asian Paints Beautiful Homes Sleek — modular kitchens, wardrobes, and precision kitchen accessories.",
+    categories: ["kitchen-accessories", "hardware"],
+    categoryLabels: ["Modular Kitchens", "Wardrobes", "Kitchen Accessories"],
+    verificationStatus: "supplied-pending-confirmation",
+    verificationNote:
+      "Brand name and logo reference supplied by Wakefield. Confirm current association, approved artwork and available product range before publication.",
+    published: true,
+  },
+  {
+    id: "brand-ebco",
+    name: "Ebco",
+    slug: "ebco",
+    logo: "/logos/brands/ebco.webp",
+    description:
+      "Furniture fittings, architectural hardware, office furniture systems, and kitchen accessories engineered for everyday reliability.",
+    categories: ["hardware", "kitchen-accessories"],
+    categoryLabels: ["Furniture Hardware", "Kitchen Accessories"],
+    verificationStatus: "supplied-pending-confirmation",
+    verificationNote:
+      "Brand name and logo reference supplied by Wakefield. Confirm current association, approved artwork and available product range before publication.",
+    published: true,
+  },
+  {
+    id: "brand-nicos",
+    name: "Nicos",
+    slug: "nicos",
+    logo: "/logos/brands/nicos.webp",
+    description:
+      "The Ultimate Furniture Solutions — precision furniture fittings, hinges, channels, and architectural hardware.",
+    categories: ["hardware", "kitchen-accessories"],
+    categoryLabels: ["Furniture Hardware", "Kitchen Accessories"],
+    verificationStatus: "supplied-pending-confirmation",
+    verificationNote:
+      "Brand name and logo reference supplied by Wakefield. Confirm current association, approved artwork and available product range before publication.",
+    published: true,
+  },
 ];
 
 export function getBrandBySlug(slug: string): Brand | undefined {

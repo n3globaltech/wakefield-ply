@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { brands } from "@/data/brands";
@@ -27,6 +26,12 @@ const brandWall = [
       image:
         brand.id === "brand-hettich"
           ? "/images/brands/hettich-drawer-organizer.webp"
+          : brand.id === "brand-sleek"
+            ? "/images/categories/kitchen-accessories/kitchen-showcase-desktop.webp"
+          : brand.id === "brand-ebco"
+            ? "/images/brands/ebco-shelf-brackets.webp"
+          : brand.id === "brand-nicos"
+            ? "/images/brands/nicos-tambour-unit.webp"
           : brand.name.toLowerCase().includes("ozone")
             ? "/images/brands/ozone-smart-lock.webp"
           : brand.name.toLowerCase().includes("dorset")
@@ -107,22 +112,6 @@ export function AboutFeatureSection() {
               text="We select quality raw materials and combine skilled craftsmanship with modern machinery to create durable plywood and interior solutions. Every finish is designed to bring precision, elegance and lasting performance to residential and commercial spaces."
               className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[40px] lg:text-[50px] md:indent-[26%]"
             />
-            <div className="mt-7 sm:mt-9">
-              <Link
-                href="/products"
-                className="group relative inline-flex min-h-[44px] items-center gap-2.5 text-[20px] font-medium tracking-[-0.02em] text-wakefield-green sm:text-[22px]"
-              >
-                <span>Explore Products</span>
-                <ArrowUpRight
-                  className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-wakefield-green transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-              </Link>
-            </div>
           </div>
         </div>
 

@@ -158,7 +158,7 @@ export function OrbitalCategories() {
               type="button"
               aria-label="Previous product categories"
               onClick={() => moveCarousel(-1)}
-              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-[#d93632] hover:bg-[#d93632] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
+              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-wakefield-green hover:bg-wakefield-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
             >
               <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </button>
@@ -166,7 +166,7 @@ export function OrbitalCategories() {
               type="button"
               aria-label="Next product categories"
               onClick={() => moveCarousel(1)}
-              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-[#d93632] hover:bg-[#d93632] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
+              className="flex h-10 w-10 items-center justify-center border border-ink/35 text-ink transition-colors duration-300 hover:border-wakefield-green hover:bg-wakefield-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12"
             >
               <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </button>
