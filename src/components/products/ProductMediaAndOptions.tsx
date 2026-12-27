@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { ProductVariant } from "@/types/catalogue";
 import { ProductGallery } from "./ProductGallery";
 import { ProductDetailOptions } from "./ProductDetailOptions";
 
@@ -10,6 +11,7 @@ type ProductMediaAndOptionsProps = {
   productName: string;
   imageAlt?: string;
   finishes: string[];
+  variants?: ProductVariant[];
 };
 
 export function ProductMediaAndOptions({
@@ -17,6 +19,7 @@ export function ProductMediaAndOptions({
   productName,
   imageAlt,
   finishes,
+  variants,
 }: ProductMediaAndOptionsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -38,6 +41,7 @@ export function ProductMediaAndOptions({
         </div>
         <ProductDetailOptions
           finishes={finishes}
+          variants={variants}
           selectedFinishIndex={activeIndex}
           onSelectFinish={setActiveIndex}
         />

@@ -1,8 +1,15 @@
 import type { Product } from "@/types/catalogue";
+import { categoryProducts } from "@/data/category-products";
 import { dorsetProducts } from "@/data/dorset-products";
+import { kitchenAccessoriesProducts } from "@/data/kitchen-accessories-products";
 import { ozoneFingerprintProducts } from "@/data/ozone-fingerprint-products";
 
-export const products: Product[] = [...ozoneFingerprintProducts, ...dorsetProducts];
+export const products: Product[] = [
+  ...ozoneFingerprintProducts,
+  ...dorsetProducts,
+  ...kitchenAccessoriesProducts,
+  ...categoryProducts,
+];
 
 export function getPublishedProducts(): Product[] {
   return products.filter((p) => p.published);

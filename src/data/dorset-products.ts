@@ -15,8 +15,8 @@ export const dorsetProducts: Product[] = [
       "Part of Dorset's F-Lux customizable digital lock series, Gravello separates the solid brass lever handle from the circular biometric ring so interior doors can match architectural handle aesthetics.",
     sku: "FLUX GVE GM",
     images: [
-      "/images/products/dorset/flux-gravello-cutout.png",
-      "/images/products/dorset/flux-gravello-door.jpg",
+      "/images/products/dorset/flux-gravello-cutout.webp",
+      "/images/products/dorset/flux-gravello-door.webp",
     ],
     imageAlt:
       "Dorset F-Lux Gravello customizable digital lock cutout and installed on a walnut door",
@@ -34,6 +34,12 @@ export const dorsetProducts: Product[] = [
       { label: "MRP (GM / SN / PT)", value: "₹13,870" },
       { label: "MRP (FG)", value: "₹14,480" },
       { label: "Material", value: "Brass" },
+    ],
+    variants: [
+      { id: "flux-gve-gm", label: "Gravello (GM / SN / PT)", sku: "FLUX GVE GM", price: 13870, brand: "Dorset F-Lux" },
+      { id: "flux-gve-fg", label: "Gravello Full Gold (FG)", sku: "FLUX GVE FG", price: 14480, brand: "Dorset F-Lux" },
+      { id: "flux-cad-gm", label: "Cadila (GM / SN / PT)", sku: "FLUX CAD GM", price: 13055, brand: "Dorset F-Lux" },
+      { id: "flux-drp-gm", label: "Drop / Polar (GM / SN / PT)", sku: "FLUX DRP GM", price: 11525, brand: "Dorset F-Lux" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
@@ -54,8 +60,8 @@ export const dorsetProducts: Product[] = [
       "Dorset's flagship Vogue+ push-pull smart lock featuring an integrated surveillance camera and interior video display alongside seven access modes.",
     sku: "DG 406 MGM",
     images: [
-      "/images/products/dorset/vogue-dg406-cutout.png",
-      "/images/products/dorset/vogue-dg406-door.jpg",
+      "/images/products/dorset/vogue-dg406-cutout.webp",
+      "/images/products/dorset/vogue-dg406-door.webp",
     ],
     imageAlt: "Dorset Vogue+ DG 406 MGM push-pull smart digital lock",
     features: [
@@ -94,8 +100,8 @@ export const dorsetProducts: Product[] = [
       "Lever-handle smart mortise lock from the Zest+ series combining full biometric and facial recognition with an integrated video display and camera.",
     sku: "DG 206 MGM",
     images: [
-      "/images/products/dorset/zest-dg206-cutout-v2.png",
-      "/images/products/dorset/zest-dg206-door.jpg",
+      "/images/products/dorset/zest-dg206-cutout-v2.webp",
+      "/images/products/dorset/zest-dg206-door.webp",
     ],
     imageAlt: "Dorset Zest+ DG 206 MGM digital mortise lock",
     features: [
@@ -131,8 +137,8 @@ export const dorsetProducts: Product[] = [
       "Part of Dorset's Minimalist Mute collection, Knot pairs diamond-knurled tactile grip with quiet latch engineering.",
     sku: "KNTORGM",
     images: [
-      "/images/products/dorset/knot-knob-cutout.png",
-      "/images/products/dorset/knot-knob-door.jpg",
+      "/images/products/dorset/knot-knob-cutout.webp",
+      "/images/products/dorset/knot-knob-door.webp",
     ],
     imageAlt: "Dorset Minimalist Mute Knot knurled door knob",
     features: [
@@ -166,8 +172,8 @@ export const dorsetProducts: Product[] = [
       "Flush architectural door pull and privacy lock from Dorset's Minimalist Mute range, designed for clean, protrusion-free door surfaces.",
     sku: "TPLUS-GM",
     images: [
-      "/images/products/dorset/touch-plus-cutout-v2.png",
-      "/images/products/dorset/touch-plus-door.jpg",
+      "/images/products/dorset/touch-plus-cutout-v2.webp",
+      "/images/products/dorset/touch-plus-door.webp",
     ],
     imageAlt: "Dorset Minimalist Mute Touch+ flush lock",
     features: [
@@ -202,8 +208,8 @@ export const dorsetProducts: Product[] = [
       "Interpreted by Italian designer Paolo Zani for Dorset's Abitare collection, Deco combines geometric form with a distinctive dimpled top surface.",
     sku: "DEC OR PT",
     images: [
-      "/images/products/dorset/abitare-deco-cutout-v2.png",
-      "/images/products/dorset/abitare-deco-detail.jpg",
+      "/images/products/dorset/abitare-deco-cutout-v2.webp",
+      "/images/products/dorset/abitare-deco-detail.webp",
     ],
     imageAlt: "Dorset Abitare Deco designer lever handle",
     features: [
@@ -237,7 +243,7 @@ export const dorsetProducts: Product[] = [
     description:
       "Crafted in solid brass under Dorset's Farretto Collection, Madonna brings sculptural fluidity to residential and hospitality doors.",
     sku: "MA OR SN",
-    images: ["/images/products/dorset/farretto-madonna-cutout-v2.png"],
+    images: ["/images/products/dorset/farretto-madonna-cutout-v2.webp"],
     imageAlt: "Dorset Farretto Madonna brass lever handle",
     features: [
       "'A' Design Award winner",
@@ -271,8 +277,8 @@ export const dorsetProducts: Product[] = [
       "Available in Both-Side Key (Xena 201) and Key & Knob (Xena 202) variants, BoltX Xena delivers robust main-door security with refined modern styling.",
     sku: "Xena 201",
     images: [
-      "/images/products/dorset/boltx-xena-cutout-v2.png",
-      "/images/products/dorset/boltx-xena-door.jpg",
+      "/images/products/dorset/boltx-xena-cutout-v2.webp",
+      "/images/products/dorset/boltx-xena-door.webp",
     ],
     imageAlt: "Dorset BoltX Xena main-door rim lock",
     features: [
@@ -313,8 +319,8 @@ export const dorsetProducts: Product[] = [
       "All-in-one combo lock set from Dorset's Pro Collection (HL Series), combining an 8-inch plate handle with a mortise lock body and selectable cylinder configuration.",
     sku: "HL KAI",
     images: [
-      "/images/products/dorset/pro-hl-lockset-cutout.png",
-      "/images/products/dorset/pro-hl-lockset-door.jpg",
+      "/images/products/dorset/pro-hl-lockset-cutout.webp",
+      "/images/products/dorset/pro-hl-lockset-door.webp",
     ],
     imageAlt: "Dorset Pro Collection HL Series 8-inch combo lock set",
     features: [
@@ -349,8 +355,8 @@ export const dorsetProducts: Product[] = [
       "Reliable overhead door control system engineered for residential and commercial wooden or metal doors up to 60 Kg.",
     sku: "DC 60",
     images: [
-      "/images/products/dorset/dc60-door-closer-cutout.png",
-      "/images/products/dorset/dc60-door-closer-door.jpg",
+      "/images/products/dorset/dc60-door-closer-cutout.webp",
+      "/images/products/dorset/dc60-door-closer-door.webp",
     ],
     imageAlt: "Dorset DC 60 smart hydraulic door closer",
     features: [

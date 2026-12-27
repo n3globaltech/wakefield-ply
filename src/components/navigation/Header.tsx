@@ -37,6 +37,7 @@ function HeaderContent() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isAbout = pathname === "/about-us";
+  const isCategoryShowcase = pathname.startsWith("/products/") && pathname !== "/products";
   const isContactPage = pathname === "/contact-us";
   const shouldReduceMotion = useReducedMotion();
   const { items: cartItems } = useCart();
@@ -135,7 +136,10 @@ function HeaderContent() {
   };
 
   const isTransparentHeroBar =
-    !dropdownOpen && ((isHome && (!scrolled || whyShowcaseVisible)) || (isAbout && aboutHeroVisible));
+    !dropdownOpen &&
+    ((isHome && (!scrolled || whyShowcaseVisible)) ||
+      (isAbout && aboutHeroVisible) ||
+      (isCategoryShowcase && !scrolled));
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const menuItems = productMenuItems;
   const activeMenuIndex = Math.max(
@@ -172,7 +176,7 @@ function HeaderContent() {
             : { type: "spring", damping: 30, stiffness: 120, mass: 1 }
         }
         className={`${
-          isHome || isAbout ? "fixed top-0 left-0 right-0" : "sticky top-0"
+          isHome || isAbout || isCategoryShowcase ? "fixed top-0 left-0 right-0" : "sticky top-0"
         } z-40 w-full border-0 transition-all duration-300 ease-out ${isHome && !heroReady ? "invisible" : "visible"} ${
           isTransparentHeroBar
             ? whyShowcaseVisible

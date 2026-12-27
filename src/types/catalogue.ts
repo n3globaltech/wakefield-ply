@@ -33,6 +33,15 @@ export type ProductSpecification = {
   verificationNote?: string;
 };
 
+export type ProductVariant = {
+  id: string;
+  label: string;
+  sku?: string;
+  price?: number;
+  brand?: string;
+  dimensions?: string;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -48,6 +57,7 @@ export type Product = {
   imageAlt?: string;
   imageIsPlaceholder?: boolean;
   specifications?: ProductSpecification[];
+  variants?: ProductVariant[];
   features?: string[];
   finishes?: string[];
   downloads?: {

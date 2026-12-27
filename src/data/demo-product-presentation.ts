@@ -9,6 +9,16 @@ const catalogMrpOverrides: Record<string, number> = {
   "dorset-boltx-xena-rim-lock": 3890,
   "dorset-pro-hl-kaira-lockset": 4015,
   "dorset-dc60-door-closer": 1940,
+  "dorset-itu-pantry-duo": 30375,
+  "dorset-ilift-bifold-90n": 10695,
+  "dorset-ibox-bottle-pullout-2t": 8995,
+  "ozone-rolling-shutter-600": 13855,
+  "dorset-iwave-magic-corner": 17350,
+  "dorset-ibin-14l-waste-bin": 3495,
+  "hw-dorset-iflow-sliding": 2883,
+  "hw-dorset-igen-hinge": 398,
+  "hw-dorset-ibox-drawer": 3410,
+  "hw-dorset-itrax-bed-fitting": 2610,
 };
 
 /** Stable sample pricing for UI previews only; not catalogue or sale pricing. */

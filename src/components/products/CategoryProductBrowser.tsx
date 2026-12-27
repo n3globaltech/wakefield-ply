@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { Brand, Product } from "@/types/catalogue";
 import { ProductCard } from "./ProductCard";
 import { CollectionHeader } from "./CollectionHeader";
@@ -11,10 +11,11 @@ type CategoryProductBrowserProps = {
   products: Product[];
   subcategories: string[];
   brandsInCategory: Brand[];
+  heroShowcase?: ReactNode;
 };
 
 export function CategoryProductBrowser({
-  title, products, subcategories, brandsInCategory,
+  title, products, subcategories, brandsInCategory, heroShowcase,
 }: CategoryProductBrowserProps) {
   const [ranges, setRanges] = useState<string[]>([]);
   const [brand, setBrand] = useState("all");
@@ -35,8 +36,10 @@ export function CategoryProductBrowser({
 
   return (
     <div>
+      {heroShowcase}
       <CollectionHeader
-        title={title}
+        title={heroShowcase ? `${title} Range` : title}
+        as={heroShowcase ? "h2" : "h1"}
         controls={
         <CollectionControls
           activeFilters={ranges.length + (brand === "all" ? 0 : 1)}

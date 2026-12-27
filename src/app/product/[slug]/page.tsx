@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductMediaAndOptions } from "@/components/products/ProductMediaAndOptions";
 import { ProductStickyBar } from "@/components/products/ProductStickyBar";
+import { ProductBackButton } from "@/components/products/ProductBackButton";
 import { SaveProductButton } from "@/components/products/SaveProductButton";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { ProductGrid } from "@/components/products/ProductGrid";
@@ -103,6 +104,12 @@ export default async function ProductDetailPage({
         id="product-main-section"
         className="border-b border-border-stone bg-[#faf7f0]"
       >
+        <div className="mx-auto max-w-[1920px] px-4 pt-5 sm:px-6 lg:px-8">
+          <ProductBackButton
+            fallbackHref={category ? `/products/${category.slug}` : "/products"}
+            label={category ? `Back to ${category.name}` : "Back to Products"}
+          />
+        </div>
         <div className="mx-auto flex min-h-[calc(100svh-194px)] max-w-[1920px] flex-col gap-5 px-4 py-6 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,0.78fr)_minmax(380px,1.42fr)_minmax(270px,0.78fr)] lg:items-center lg:gap-8 lg:px-8 lg:py-10">
           <div className="order-2 flex h-full flex-col justify-center py-3 lg:order-none lg:py-10">
             <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
@@ -183,6 +190,7 @@ export default async function ProductDetailPage({
             productName={product.name}
             imageAlt={product.imageAlt}
             finishes={product.finishes || []}
+            variants={product.variants}
           />
         </div>
       </section>
