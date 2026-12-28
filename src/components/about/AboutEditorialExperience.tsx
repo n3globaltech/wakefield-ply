@@ -90,25 +90,25 @@ const valuesList = [
     icon: CheckCircle2,
     title: "Craftsmanship",
     description:
-      "We pursue forward-looking interior solutions that combine skilled workmanship with modern precision machinery.",
+      "Skilled workmanship paired with modern precision machinery.",
   },
   {
     icon: Users,
     title: "Nimble",
     description:
-      "We approach complex architectural and construction requirements with practical thinking, adaptability, and speed.",
+      "Practical thinking and speed for every architectural build.",
   },
   {
     icon: TrendingUp,
     title: "Results-Oriented",
     description:
-      "We earn trust through consistent material quality, disciplined supply, and dependable service for every project.",
+      "Consistent material quality and dependable project supply.",
   },
   {
     icon: Layers,
     title: "Responsible",
     description:
-      "We communicate with clarity and integrity—from timber grade specifications to sustainable sourcing.",
+      "Transparent timber grades and sustainable material sourcing.",
   },
 ];
 
@@ -387,14 +387,14 @@ export function AboutEditorialExperience() {
              Matches the Materials -> About Us sticky-overlap transition
          ===================================================================== */}
       <div className="relative">
-        <div className="lg:sticky lg:top-0 lg:z-0 lg:min-h-[100svh]">
-          <section className="relative overflow-hidden bg-[#F2F2EF] pb-20 pt-20 sm:pb-24 sm:pt-24">
-            <div className="mx-auto max-w-[1600px] px-6 sm:px-12 lg:px-14">
-              <SplitLineReveal className="text-[clamp(48px,8.2vw,132px)] font-black uppercase leading-[0.82] tracking-[-0.07em] text-ink">
+        <div className="sticky top-0 z-0 min-h-[100svh]">
+          <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#F2F2EF] pb-8 pt-16 sm:pb-24 sm:pt-24">
+            <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-12 lg:px-14">
+              <SplitLineReveal className="text-[clamp(44px,8.2vw,132px)] font-black uppercase leading-[0.82] tracking-[-0.07em] text-ink">
                 Our Journey
               </SplitLineReveal>
 
-          <div className="mt-10 flex flex-col gap-3 lg:h-[520px] lg:flex-row lg:gap-4">
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-10 lg:h-[520px] lg:flex-row lg:gap-4">
             {historyMilestones.map((item, idx) => {
               const isActive = idx === activeSlide;
               return (
@@ -405,8 +405,8 @@ export function AboutEditorialExperience() {
                   transition={{ duration: 0.55, ease: EASE }}
                   className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border transition-colors duration-300 ${
                     isActive
-                      ? "border-ink/15 bg-pure-white p-6 sm:p-8 lg:flex-[5.2]"
-                      : "border-ink/10 bg-pure-white p-0 lg:min-w-[140px] lg:flex-1"
+                      ? "border-ink/15 bg-pure-white p-4 sm:p-8 lg:flex-[5.2]"
+                      : "border-ink/10 bg-pure-white px-4 py-2.5 lg:min-w-[140px] lg:flex-1 lg:p-0"
                   }`}
                 >
                   {isActive && (
@@ -542,13 +542,13 @@ export function AboutEditorialExperience() {
       </section>
         </div>
         {/* 100svh scroll marker so Our Values slides up smoothly over Our Journey */}
-        <div aria-hidden="true" className="hidden h-[100svh] lg:block" />
+        <div aria-hidden="true" className="h-[100svh]" />
 
       {/* =====================================================================
           4. OUR VALUES + QUALITY & PRECISION + BNI COMMUNITY COVERFLOW
-             (MotiveOne b-values pattern: -mt-[100svh], z-20, ambient video + green fluted gradient)
+             (MotiveOne b-values pattern: -mt-[100svh], z-20, green fluted gradient)
          ===================================================================== */}
-      <section className="relative z-20 overflow-hidden bg-[#0A2016] px-6 py-20 text-pure-white shadow-[0_-24px_60px_rgba(0,0,0,0.4)] sm:px-12 sm:py-28 lg:-mt-[100svh] lg:px-14">
+      <section className="relative z-20 -mt-[100svh] overflow-hidden bg-[#0A2016] px-6 pb-0 pt-20 text-pure-white shadow-[0_-24px_60px_rgba(0,0,0,0.4)] sm:px-12 sm:pt-28 lg:px-14">
         {/* Moving emerald spotlight gradient */}
         <motion.div
           aria-hidden="true"
@@ -582,24 +582,24 @@ export function AboutEditorialExperience() {
             Our Values
           </SplitLineReveal>
 
-          <div className="mt-14 grid gap-y-10 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10">
+          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:mt-14 sm:gap-x-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10">
             {valuesList.map((val, idx) => {
               const Icon = val.icon;
               return (
                 <BlurReveal
                   key={val.title}
                   delay={idx * 0.08}
-                  className="space-y-4 lg:px-8 lg:pb-8 lg:first:pl-0 lg:last:pr-0"
+                  className="space-y-2.5 sm:space-y-4 lg:px-8 lg:pb-8 lg:first:pl-0 lg:last:pr-0"
                 >
                   <Icon
-                    className="h-5 w-5 text-white/90"
+                    className="h-4 w-4 text-white/90 sm:h-5 sm:w-5"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
-                  <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-pure-white">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-pure-white sm:text-[20px]">
                     {val.title}
                   </h3>
-                  <p className="text-[15px] leading-[1.6] text-white/50">
+                  <p className="text-[13px] leading-[1.5] text-white/55 sm:text-[15px] sm:leading-[1.6]">
                     {val.description}
                   </p>
                 </BlurReveal>
@@ -875,7 +875,7 @@ function BniCommunityCoverflow({
   return (
     <div
       ref={panelRef}
-      className="relative mt-24 overflow-hidden rounded-[10px] border border-white/10 bg-[#0A140F] px-6 py-16 text-center sm:mt-28 sm:px-12 sm:py-20"
+      className="relative -mx-6 mt-20 overflow-hidden border-y border-white/10 bg-[#0A140F] px-0 py-14 text-center sm:mx-0 sm:mt-28 sm:rounded-[10px] sm:border sm:px-12 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -888,7 +888,7 @@ function BniCommunityCoverflow({
       />
 
       <div className="relative z-10">
-        <SplitLineReveal className="mx-auto max-w-2xl text-[clamp(36px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.045em] text-pure-white">
+        <SplitLineReveal className="mx-auto max-w-2xl px-5 text-[clamp(36px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.045em] text-pure-white sm:px-0">
           Proud BNI Member &amp; Community.
         </SplitLineReveal>
 
@@ -1003,7 +1003,7 @@ function BniCommunityCoverflow({
 
         <BlurReveal
           delay={0.12}
-          className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-6"
+          className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-6 px-5 sm:px-0"
         >
           <p className="text-[16px] leading-[1.6] text-white/80 sm:text-[18px]">
             Wakefield connects with business professionals, architects, and

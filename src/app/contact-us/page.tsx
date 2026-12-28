@@ -73,7 +73,7 @@ export default function ContactUsPage() {
             <span>{contactConfig.addressLines.join(", ")}</span>
           </address>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
