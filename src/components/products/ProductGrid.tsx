@@ -6,6 +6,7 @@ type ProductGridProps = {
   columns?: 3 | 4;
   emptyMessage?: string;
   fullWidth?: boolean;
+  hideAfterOnMobile?: number;
 };
 
 export function ProductGrid({
@@ -13,6 +14,7 @@ export function ProductGrid({
   columns = 3,
   emptyMessage = "No matching products were found.",
   fullWidth = false,
+  hideAfterOnMobile,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -31,8 +33,17 @@ export function ProductGrid({
     <div
       className={`${fullWidth ? "relative left-1/2 w-screen -translate-x-1/2 px-3 sm:px-8 lg:px-14" : "w-full"} grid gap-2 ${gridCols}`}
     >
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} compactThreeColumn={columns === 3} />
+      {products.map((product, index) => (
+        <div
+          key={product.id}
+          className={
+            hideAfterOnMobile !== undefined && index >= hideAfterOnMobile
+              ? "hidden sm:block"
+              : undefined
+          }
+        >
+          <ProductCard product={product} compactThreeColumn={columns === 3} />
+        </div>
       ))}
     </div>
   );

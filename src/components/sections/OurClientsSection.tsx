@@ -120,7 +120,7 @@ export function OurClientsSection() {
 
       {/* 4-Column Large Numbered Client Grid */}
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {clients.map((client, index) => (
             <motion.div
               key={client.number}
@@ -132,14 +132,14 @@ export function OurClientsSection() {
                 delay: (index % 4) * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative flex aspect-[1.38/1] min-h-[210px] items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-8 text-pure-white/80 transition-all duration-300 hover:border-pure-white/25 hover:bg-pure-white/[0.09] hover:text-pure-white sm:min-h-[245px]"
+              className="group relative flex aspect-[1.38/1] min-h-[140px] items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-4 text-pure-white/80 transition-all duration-300 hover:border-pure-white/25 hover:bg-pure-white/[0.09] hover:text-pure-white sm:min-h-[245px] sm:p-8"
             >
-              <span className="absolute right-5 top-4 text-[11px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80">
+              <span className="absolute right-3 top-2.5 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
                 {client.number}
               </span>
 
               {client.logoSrc ? (
-                <div className="relative h-28 w-[76%] transition-transform duration-300 group-hover:scale-[1.04] sm:h-36">
+                <div className="relative h-16 w-[84%] transition-transform duration-300 group-hover:scale-[1.04] sm:h-36 sm:w-[76%]">
                   <Image
                     src={client.logoSrc}
                     alt={client.name}
@@ -165,18 +165,18 @@ export function OurClientsSection() {
           >
             <Link
               href="/contact-us"
-              className="group relative flex aspect-[1.38/1] h-full min-h-[210px] flex-col items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-8 text-center transition-all duration-300 hover:border-pure-white/30 hover:bg-pure-white/[0.09] sm:min-h-[245px]"
+              className="group relative flex aspect-[1.38/1] h-full min-h-[140px] flex-col items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-4 text-center transition-all duration-300 hover:border-pure-white/30 hover:bg-pure-white/[0.09] sm:min-h-[245px] sm:p-8"
             >
-              <span className="absolute right-5 top-4 text-[11px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80">
+              <span className="absolute right-3 top-2.5 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
                 08
               </span>
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-pure-white/30 text-pure-white/85 transition-transform duration-300 group-hover:scale-110 group-hover:border-pure-white group-hover:text-pure-white">
-                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-pure-white/30 text-pure-white/85 transition-transform duration-300 group-hover:scale-110 group-hover:border-pure-white group-hover:text-pure-white sm:h-12 sm:w-12">
+                <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
-              <span className="mt-4 text-[17px] font-medium tracking-[-0.02em] text-pure-white/90 group-hover:text-pure-white">
+              <span className="mt-2.5 text-[14px] font-medium tracking-[-0.02em] text-pure-white/90 group-hover:text-pure-white sm:mt-4 sm:text-[17px]">
                 Partner With Us
               </span>
-              <span className="mt-1 text-[11px] uppercase tracking-[0.1em] text-pure-white/55">
+              <span className="mt-0.5 text-[9px] uppercase tracking-[0.1em] text-pure-white/55 sm:mt-1 sm:text-[11px]">
                 Trade &amp; Studio Enquiries
               </span>
             </Link>

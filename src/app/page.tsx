@@ -42,7 +42,7 @@ export default function HomePage() {
           </SectionReveal>
 
           <SectionReveal delay={0.1} className="mt-6">
-            <ProductGrid products={featuredProducts} columns={3} fullWidth />
+            <ProductGrid products={featuredProducts} columns={3} fullWidth hideAfterOnMobile={4} />
           </SectionReveal>
         </Container>
       </section>
