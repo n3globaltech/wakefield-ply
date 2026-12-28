@@ -20,7 +20,7 @@ export function CategoryProductBrowser({
   const [ranges, setRanges] = useState<string[]>([]);
   const [brand, setBrand] = useState("all");
   const [sort, setSort] = useState<ProductSort>("default");
-  const [columns, setColumns] = useState<3 | 5>(3);
+  const [columns, setColumns] = useState<3 | 5>(5);
 
   const availableRanges = useMemo(() => {
     const used = new Set(products.map((product) => product.subcategory));

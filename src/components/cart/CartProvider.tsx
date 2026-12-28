@@ -22,6 +22,7 @@ type CartContextValue = {
   isOpen: boolean;
   addItem: (product: CartProduct, suggestions?: CartProduct[]) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
   setQuantity: (id: string, quantity: number) => void;
   closeCart: () => void;
   suggestions: CartProduct[];
@@ -80,6 +81,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((current) => current.filter((item) => item.id !== id));
   }, []);
 
+  const clearCart = useCallback(() => {
+    setItems([]);
+  }, []);
+
   const setQuantity = useCallback((id: string, quantity: number) => {
     if (quantity < 1) return removeItem(id);
     setItems((current) => current.map((item) => item.id === id ? { ...item, quantity } : item));
@@ -90,10 +95,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     isOpen,
     addItem,
     removeItem,
+    clearCart,
     setQuantity,
     closeCart: () => setIsOpen(false),
     suggestions,
-  }), [items, isOpen, addItem, removeItem, setQuantity, suggestions]);
+  }), [items, isOpen, addItem, removeItem, clearCart, setQuantity, suggestions]);
 
   return (
     <CartContext.Provider value={value}>

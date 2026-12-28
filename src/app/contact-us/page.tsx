@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import { contactConfig } from "@/config/contact";
-import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { BlurText } from "@/components/motion/BlurText";
 
@@ -18,10 +17,10 @@ export const metadata: Metadata = {
 export default function ContactUsPage() {
   return (
     <section className="min-h-[calc(100svh-72px)] border-b border-border-stone bg-[#f4f2ed] text-ink">
-      <Container className="py-10 sm:py-14 lg:py-16">
+      <div className="mx-auto w-full max-w-[1600px] px-5 pb-12 pt-5 sm:px-8 sm:pb-14 sm:pt-6 lg:px-12 lg:pb-16 lg:pt-8">
         <h1
           aria-label="Let’s Connect"
-          className="mb-10 whitespace-nowrap text-[clamp(30px,8vw,136px)] font-extrabold uppercase leading-[0.84] tracking-[-0.085em] text-ink sm:mb-12"
+          className="mb-7 whitespace-nowrap text-[clamp(30px,8vw,136px)] font-extrabold uppercase leading-[0.84] tracking-[-0.085em] text-ink sm:mb-9"
         >
           <BlurText
             text="Let’s Connect"

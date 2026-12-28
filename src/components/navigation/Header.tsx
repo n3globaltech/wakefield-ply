@@ -37,7 +37,7 @@ function HeaderContent() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isAbout = pathname === "/about-us";
-  const isCategoryShowcase = pathname.startsWith("/products/") && pathname !== "/products";
+  const isCategoryShowcase = pathname === "/products" || pathname.startsWith("/products/");
   const isContactPage = pathname === "/contact-us";
   const shouldReduceMotion = useReducedMotion();
   const { items: cartItems } = useCart();
