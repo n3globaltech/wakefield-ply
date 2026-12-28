@@ -62,7 +62,12 @@ function HeaderContent() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
-      if (isAbout) setAboutHeroVisible(window.scrollY < window.innerHeight - 60);
+      if (isAbout) {
+        const aboutHero = document.querySelector<HTMLElement>("[data-about-hero]");
+        setAboutHeroVisible(
+          aboutHero ? aboutHero.getBoundingClientRect().bottom > 60 : window.scrollY < window.innerHeight - 60
+        );
+      }
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
