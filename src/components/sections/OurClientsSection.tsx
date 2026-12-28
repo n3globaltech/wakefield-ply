@@ -119,8 +119,8 @@ export function OurClientsSection() {
       </div>
 
       {/* 4-Column Large Numbered Client Grid */}
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      <div className="mx-auto max-w-[1600px] px-2 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-2 gap-2 sm:gap-5 lg:grid-cols-4">
           {clients.map((client, index) => (
             <motion.div
               key={client.number}
@@ -132,14 +132,14 @@ export function OurClientsSection() {
                 delay: (index % 4) * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative flex aspect-[1.38/1] min-h-[140px] items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-4 text-pure-white/80 transition-all duration-300 hover:border-pure-white/25 hover:bg-pure-white/[0.09] hover:text-pure-white sm:min-h-[245px] sm:p-8"
+              className="group relative flex aspect-[1.38/1] min-h-[135px] items-center justify-center overflow-hidden border border-pure-white/10 bg-pure-white/[0.045] p-1.5 text-pure-white/80 transition-all duration-300 hover:border-pure-white/25 hover:bg-pure-white/[0.09] hover:text-pure-white sm:min-h-[245px] sm:p-7"
             >
-              <span className="absolute right-3 top-2.5 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
+              <span className="absolute right-2.5 top-2 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
                 {client.number}
               </span>
 
               {client.logoSrc ? (
-                <div className="relative h-16 w-[84%] transition-transform duration-300 group-hover:scale-[1.04] sm:h-36 sm:w-[76%]">
+                <div className="relative h-14 w-[78%] transition-transform duration-300 group-hover:scale-[1.04] sm:h-32 sm:w-[74%]">
                   <Image
                     src={client.logoSrc}
                     alt={client.name}
@@ -149,7 +149,7 @@ export function OurClientsSection() {
                   />
                 </div>
               ) : (
-                <div className="flex w-full items-center justify-center transition-transform duration-300 group-hover:scale-[1.04]">
+                <div className="flex w-full scale-[0.82] items-center justify-center transition-transform duration-300 group-hover:scale-[0.86] sm:scale-100 sm:group-hover:scale-[1.04]">
                   {client.renderSvg?.()}
                 </div>
               )}
@@ -165,9 +165,9 @@ export function OurClientsSection() {
           >
             <Link
               href="/contact-us"
-              className="group relative flex aspect-[1.38/1] h-full min-h-[140px] flex-col items-center justify-center border border-pure-white/10 bg-pure-white/[0.045] p-4 text-center transition-all duration-300 hover:border-pure-white/30 hover:bg-pure-white/[0.09] sm:min-h-[245px] sm:p-8"
+              className="group relative flex aspect-[1.38/1] h-full min-h-[135px] flex-col items-center justify-center overflow-hidden border border-pure-white/10 bg-pure-white/[0.045] p-1.5 text-center transition-all duration-300 hover:border-pure-white/30 hover:bg-pure-white/[0.09] sm:min-h-[245px] sm:p-7"
             >
-              <span className="absolute right-3 top-2.5 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
+              <span className="absolute right-2.5 top-2 text-[10px] font-medium tabular-nums text-pure-white/40 transition-colors group-hover:text-pure-white/80 sm:right-5 sm:top-4 sm:text-[11px]">
                 08
               </span>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-pure-white/30 text-pure-white/85 transition-transform duration-300 group-hover:scale-110 group-hover:border-pure-white group-hover:text-pure-white sm:h-12 sm:w-12">
