@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type SyntheticEvent, type WheelEvent } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -175,20 +175,15 @@ function ShowcaseImageLayer({
 
 export function WhyWakefieldShowcase() {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const wheelLockRef = useRef(false);
+  const transitionUntil = useRef(0);
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [readyImages, setReadyImages] = useState<number[]>([]);
   const [displayed, setDisplayed] = useState<{ current: number; previous: number | null } | null>(null);
 
-  useEffect(() => {
-    if (!readyImages.includes(activeIndex)) return;
-    setDisplayed((last) =>
-      last?.current === activeIndex
-        ? last
-        : { current: activeIndex, previous: last?.current ?? null }
-    );
-  }, [activeIndex, readyImages]);
+  if (readyImages.includes(activeIndex) && displayed?.current !== activeIndex) {
+    setDisplayed({ current: activeIndex, previous: displayed?.current ?? null });
+  }
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -205,35 +200,113 @@ export function WhyWakefieldShowcase() {
     setActiveIndex((prev) => (prev === next ? prev : next));
   });
 
-  const scrollToPillar = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const trackTop = window.scrollY + rect.top;
-    const scrollable = el.offsetHeight - window.innerHeight;
-    const targetY =
-      trackTop + (scrollable * (index + 0.15)) / Math.max(1, pillars.length - 0.5);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
+  function scrollToPillar(index: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    const top = window.scrollY + track.getBoundingClientRect().top;
+    const distance = track.offsetHeight - window.innerHeight;
+    transitionUntil.current = performance.now() + 1450;
+    window.scrollTo({ top: top + distance * index / (pillars.length - 1), behavior: "smooth" });
+  }
 
-  const handleShowcaseWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(event.deltaY) < 8) return;
-    if (wheelLockRef.current) {
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || reduceMotion) return;
+
+    let lastWheel = -Infinity;
+    let accumulated = 0;
+
+    function onWheel(event: WheelEvent) {
+      if (!track || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const rect = track.getBoundingClientRect();
+      const distance = rect.height - window.innerHeight;
+      if (distance <= 0) return;
+      const delta = event.deltaY * (event.deltaMode === 0 ? 1 : event.deltaMode === 1 ? 16 : window.innerHeight);
+      const below = window.innerHeight - rect.bottom;
+      if (rect.top > 1 || below > 1) {
+        // Land on the boundary slide before accepting a new gesture inside.
+        if ((rect.top > 1 && delta >= rect.top) || (below > 1 && -delta >= below)) {
+          event.preventDefault();
+          event.stopPropagation();
+          scrollToPillar(rect.top > 1 ? 0 : pillars.length - 1);
+        }
+        return;
+      }
+
+      const now = performance.now();
+      const quiet = now - lastWheel > 180;
+      lastWheel = now;
+      const direction = Math.sign(event.deltaY);
+      const current = Math.min(pillars.length - 1, Math.max(0, Math.floor(-rect.top / distance * pillars.length)));
+      const next = current + direction;
+      const locked = now < transitionUntil.current;
+      if (!locked && (next < 0 || next >= pillars.length)) return;
+
+      // Consume the gesture before it reaches the page's smooth-scroll handler.
       event.preventDefault();
-      return;
+      event.stopPropagation();
+      if (locked) {
+        // A trackpad can keep sending momentum events after the wipe ends.
+        transitionUntil.current = Math.max(transitionUntil.current, now + 180);
+        return;
+      }
+
+      if (quiet || Math.sign(accumulated) !== direction) accumulated = 0;
+      accumulated += delta;
+      if (Math.abs(accumulated) < 8) return;
+      accumulated = 0;
+      scrollToPillar(next);
     }
 
-    const direction = event.deltaY > 0 ? 1 : -1;
-    const nextIndex = activeIndex + direction;
-    if (nextIndex < 0 || nextIndex >= pillars.length) return;
+    // Decide once per swipe, before the browser starts inertial scrolling.
+    let start: Touch | null = null;
+    let target: number | null = null;
 
-    event.preventDefault();
-    wheelLockRef.current = true;
-    scrollToPillar(nextIndex);
-    window.setTimeout(() => {
-      wheelLockRef.current = false;
-    }, 1450);
-  };
+    function startSwipe(event: TouchEvent) {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+      target = null;
+    }
+
+    function moveSwipe(event: TouchEvent) {
+      if (!track || !start || event.touches.length !== 1 || !event.cancelable) return;
+      const dy = start.clientY - event.touches[0].clientY;
+      const dx = start.clientX - event.touches[0].clientX;
+      if (target === null) {
+        const rect = track.getBoundingClientRect();
+        const height = window.innerHeight;
+        const distance = rect.height - height;
+        const below = height - rect.bottom;
+        if (Math.abs(dx) >= Math.abs(dy) || distance <= 0 ||
+            rect.top > height / 2 || below > height / 2) {
+          start = null;
+          return;
+        }
+        const current = Math.min(pillars.length - 1, Math.max(0, Math.floor(-rect.top / distance * pillars.length)));
+        const next = rect.top > 1 ? (dy > 0 ? 0 : -1)
+          : below > 1 ? (dy < 0 ? pillars.length - 1 : pillars.length)
+          : current + Math.sign(dy);
+        if (next < 0 || next >= pillars.length) {
+          start = null;
+          return;
+        }
+        target = next;
+      }
+      event.preventDefault();
+      if (Math.abs(dy) >= 24 && target >= 0) {
+        if (performance.now() >= transitionUntil.current) scrollToPillar(target);
+        target = -1;
+      }
+    }
+
+    track.addEventListener("wheel", onWheel, { passive: false });
+    track.addEventListener("touchstart", startSwipe, { passive: true });
+    track.addEventListener("touchmove", moveSwipe, { passive: false });
+    return () => {
+      track.removeEventListener("wheel", onWheel);
+      track.removeEventListener("touchstart", startSwipe);
+      track.removeEventListener("touchmove", moveSwipe);
+    };
+  }, [reduceMotion]);
 
   const active = pillars[activeIndex];
 
@@ -273,11 +346,11 @@ export function WhyWakefieldShowcase() {
       {/* Full-screen scroll showcase */}
       <div
         ref={trackRef}
+        data-lenis-prevent-wheel
         className="relative"
         style={{ height: `${pillars.length * 100}svh` }}
       >
         <div
-          onWheel={handleShowcaseWheel}
           className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 lg:px-10 lg:py-12 xl:px-14 xl:py-14"
         >
           {/* Keep the last photo visible until the next one is decoded. */}

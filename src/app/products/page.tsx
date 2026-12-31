@@ -1,3 +1,4 @@
+import { CTASection } from "@/components/sections/CTASection";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getPublishedProducts } from "@/data/products";
@@ -15,6 +16,7 @@ export default function ProductsPage() {
       <Suspense fallback={<p className="px-5 py-8">Loading products…</p>}>
         <ProductsCatalogueExplorer products={getPublishedProducts()} />
       </Suspense>
+      <CTASection />
     </section>
   );
 }

@@ -216,6 +216,7 @@ function HeaderContent() {
 
           {/* Right-side utility links */}
           <div className="hidden items-center gap-3 justify-self-end lg:flex">
+            {pathname === "/products" && <div id="catalogue-search-slot" />}
             <Link
               href="/favourites"
               aria-label={favourites.length ? `Favourites, ${favourites.length} items` : "Favourites"}

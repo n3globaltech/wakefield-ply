@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import type { ProductVariant } from "@/types/catalogue";
 
 const finishColors: Record<string, string> = {
@@ -32,11 +31,11 @@ export function ProductDetailOptions({
   const activeVariant = variants[selectedVariantIndex] ?? null;
 
   return (
-    <div className="divide-y divide-ink/10">
+    <div className="divide-y divide-ink/10 bg-[#f1eee8]">
       {finishes.length > 0 && (
-        <fieldset className="px-5 py-5">
+        <fieldset className="px-5 pt-1 pb-5">
           <legend className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
-            Finish · {finishes[selectedFinishIndex] || finishes[0]}
+            Available Finishes / Sizes
           </legend>
           <div className="flex flex-wrap items-center gap-2">
             {finishes.map((finish, index) => {
@@ -49,13 +48,14 @@ export function ProductDetailOptions({
                   aria-pressed={selected}
                   onClick={() => onSelectFinish(index)}
                   title={finish}
-                  className={`grid h-8 w-8 place-items-center border transition-colors ${selected ? "border-ink" : "border-transparent hover:border-ink/25"}`}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-[3px] px-2 text-xs border transition-colors ${selected ? "border-ink" : "border-ink/15 hover:border-ink/40"}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="h-5 w-5 border border-ink/15"
+                    className="h-4 w-4 shrink-0 border border-ink/15"
                     style={{ backgroundColor: finishColors[finish] || "#c7b398" }}
                   />
+                  {finish}
                 </button>
               );
             })}
@@ -64,7 +64,7 @@ export function ProductDetailOptions({
       )}
 
       {variants.length > 0 && (
-        <fieldset className="px-5 py-5">
+        <fieldset className="px-5 pt-1 pb-5">
           <legend className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
             Available Types &amp; Sizes
           </legend>
@@ -115,13 +115,6 @@ export function ProductDetailOptions({
           )}
         </fieldset>
       )}
-
-      <Link
-        href="#product-specifications"
-        className="block px-5 py-4 text-[12px] font-medium transition-colors hover:text-wakefield-green"
-      >
-        View dimensions &amp; specifications
-      </Link>
     </div>
   );
 }

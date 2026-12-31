@@ -1,367 +1,511 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { categories } from "@/data/categories";
+import { ArrowUp, ArrowUpRight, ChevronRight, Pause, Play, Search, X } from "lucide-react";
+import { useInView, useReducedMotion } from "motion/react";
+import { SectionReveal } from "@/components/motion/SectionReveal";
+import { categories, getCategoryBySlug } from "@/data/categories";
 import { brands } from "@/data/brands";
-import type { Product } from "@/types/catalogue";
-import { ProductCard } from "./ProductCard";
-import {
-  CollectionControls,
-  SubcategoryFilter,
-  sortProducts,
-  type ProductSort,
-} from "./CollectionControls";
+import { getDemoProductPriceAmount } from "@/data/demo-product-presentation";
+import type { CategorySlug, Product } from "@/types/catalogue";
+import { SaveProductButton } from "./SaveProductButton";
+import { CollectionControls, sortProducts, type ProductSort } from "./CollectionControls";
+import styles from "./ProductsCatalogueExplorer.module.css";
 
-const heroSlides = [
+const tiles: Record<CategorySlug, string> = {
+  plywood: "/images/navigation/plywood-stack.webp",
+  hardware: "/images/about/materials/hardware.webp",
+  "wall-panels": "/images/categories/wall-panels/wall-panels-cover.jpg",
+  "wpc-pvc": "/images/about/materials/wpc-pvc.webp",
+  floorings: "/images/products/floorings/herringbone-engineered.webp",
+  laminates: "/images/categories/laminates/laminates-cover.jpg",
+  "kitchen-accessories": "/images/categories/kitchen-accessories/kitchen-accessories-cover.jpg",
+  "door-fittings": "/images/products/dorset/flux-gravello-door.webp",
+};
+
+const published = categories.filter((item) => item.published);
+const sectionOrder: CategorySlug[] = [
+  "door-fittings", "plywood", "laminates", "wall-panels", "floorings", "wpc-pvc", "hardware", "kitchen-accessories",
+];
+
+function normalize(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function matches(product: Product, terms: string[]) {
+  if (!terms.length) return true;
+  const fields = [
+    product.name, product.sku, product.subcategory, product.shortDescription,
+    product.categorySlug, product.brandSlug, ...(product.finishes ?? []),
+    ...(product.variants?.map((variant) => variant.sku) ?? []),
+  ].filter((value): value is string => Boolean(value)).map(normalize);
+  return terms.every((term) => fields.some((field) => field.includes(term)));
+}
+
+const features = [
+  { slug: "floorings", title: "Wood flooring", image: "/images/craftsmanship/sunlit-scandinavian-living-room.webp" },
+  { slug: "wall-panels", title: "Wall panels", image: "/images/categories/wall-panels/wall-panels-showcase-mobile.webp" },
+  { slug: "laminates", title: "Laminate finishes", image: "/images/categories/laminates/laminates-showcase-mobile.webp" },
+  { slug: "plywood", title: "Plywood", image: "/images/craftsmanship/curved-veneer.webp" },
+  { slug: "hardware", title: "Hardware", image: "/images/categories/hardware/hardware-showcase-desktop.webp" },
+  { slug: "wpc-pvc", title: "WPC & PVC", image: "/images/categories/wpc-pvc/wpc-pvc-showcase-desktop.webp" },
+  { slug: "door-fittings", title: "Door fittings", image: "/images/brands/dorset-door-hardware.webp" },
+] as const;
+
+function CatalogueHero() {
+  return (
+    <div className={styles.hero}>
+      <div className={styles.heroMedia}>
+        <Image src="/images/hero/products-walnut.webp" alt="" fill preload unoptimized />
+      </div>
+      <div className={styles.heroCopy}>
+        <span className={styles.eyebrow}>Wakefield Ply · Products</span>
+        <h1>Materials that shape<br />better spaces.</h1>
+      </div>
+    </div>
+  );
+}
+
+function NavbarSearch({ query, onChange }: { query: string; onChange: (value: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  function close() {
+    setOpen(false);
+    if (query) onChange("");
+    trigger.current?.focus();
+  }
+
+  return (
+    <div className={styles.navSearch} data-open={open || Boolean(query)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget) && !query) setOpen(false);
+      }}
+      onKeyDown={(event) => { if (event.key === "Escape") close(); }}>
+      <button type="button" ref={trigger} aria-label="Search catalogue" aria-controls="catalogue-query"
+        aria-expanded={open || Boolean(query)} onClick={() => {
+          setOpen(true);
+          input.current?.focus();
+        }}>
+        <Search size={18} />
+      </button>
+      <input id="catalogue-query" ref={input} type="search" value={query}
+        tabIndex={open || query ? 0 : -1} aria-label="Search products, brands or codes"
+        placeholder="Search products" onChange={(event) => onChange(event.target.value)} />
+      {(open || query) && <button type="button" aria-label="Close search" onClick={close}><X size={17} /></button>}
+    </div>
+  );
+}
+
+function FeaturedCollections() {
+  return (
+    <nav className={styles.features} aria-label="Featured collections">
+      <Link className={styles.banner} href="/products/kitchen-accessories">
+        <Image src="/images/hero/kitchen-desktop.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 50vw" />
+        <span className={styles.eyebrow}>Kitchen accessories</span>
+        <h2>Every inch<br />within reach.</h2>
+        <span className={styles.pill}>Shop kitchen storage <ArrowUpRight size={17} /></span>
+      </Link>
+      {features.map(({ slug, title, image }) => (
+        <Link key={slug} className={styles.feature} href={`/products/${slug}`}>
+          <Image src={image} alt="" fill sizes="(max-width:1023px) 1px, 32vw" />
+          <span>{title}</span><ArrowUpRight aria-hidden="true" />
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+function BrandSpotlight() {
+  const video = useRef<HTMLVideoElement>(null);
+  const visible = useInView(video, { amount: 0.25 });
+  const reduced = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player) return;
+    if (!visible || paused) player.pause();
+    else if (!reduced) void player.play().catch(() => { /* Keep the poster and manual play control. */ });
+  }, [visible, paused, reduced]);
+
+  return (
+    <div className={styles.spotlight}>
+      <video ref={video} muted loop playsInline preload="none" aria-hidden="true"
+        poster="/images/brands/ozone-smart-lock.webp"
+        src="https://files.ozone.in/Video/glass-30s-website.mp4"
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)} />
+      <Link href="/brands/ozone">
+        <span className={styles.eyebrow}>Partner spotlight · Ozone</span>
+        <strong>Architectural glass<br />&amp; smart access</strong>
+        <span className={styles.textLink}>Explore brand <ArrowUpRight size={17} /></span>
+      </Link>
+      {!failed && (
+        <button type="button" aria-label={playing ? "Pause Ozone film" : "Play Ozone film"}
+          onClick={() => {
+            if (playing) {
+              video.current?.pause();
+              setPaused(true);
+            } else {
+              setPaused(false);
+              void video.current?.play().catch(() => setFailed(true));
+            }
+          }}>
+          {playing ? <Pause size={17} /> : <Play size={17} />}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ProductTiles({ items, columns, spotlight = false }: { items: Product[]; columns?: 3 | 5; spotlight?: boolean }) {
+  return (
+    <div className={styles.products} data-columns={columns} data-spotlight={spotlight || undefined}>
+      {items.map((item) => {
+        const category = getCategoryBySlug(item.categorySlug)?.name ?? item.categorySlug;
+        const brand = brands.find((entry) => entry.slug === item.brandSlug)?.name;
+        const image = item.images[0] || tiles[item.categorySlug];
+        return (
+          <article key={item.id} className={styles.product}>
+            <Link href={`/product/${item.slug}`} prefetch={false}>
+              <div className={styles.photo}>
+                <Image src={image} alt="" fill sizes="(max-width: 920px) 46vw, 24vw"
+                  className={image.includes("cutout") ? styles.cutout : undefined} />
+              </div>
+              <small>{item.subcategory || category}</small>
+              <h3>{item.name}</h3>
+            </Link>
+            <SaveProductButton dark product={{
+              id: item.id, name: item.name, slug: item.slug, image, category, brand,
+              price: getDemoProductPriceAmount(item.id),
+            }} />
+            <Link className={styles.quote} prefetch={false}
+              href={{ pathname: "/request-a-quote", query: { category, product: item.name, slug: item.slug, brand: brand ?? "" } }}
+              aria-label={`Get a quote for ${item.name}`}>
+              Get a quote <ArrowUpRight size={15} />
+            </Link>
+          </article>
+        );
+      })}
+      {spotlight && <BrandSpotlight />}
+    </div>
+  );
+}
+
+function Inspiration() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  return (
+    <div className={styles.pair}>
+      <Link className={styles.story} href="/products/wall-panels">
+        <Image src="/images/categories/wall-panels/wall-panels-showcase-desktop.webp" alt="" fill sizes="(max-width:650px) 100vw, 58vw" />
+        <span className={styles.eyebrow}>Wall panels</span>
+        <strong>Bring texture to a room <ArrowUpRight /></strong>
+      </Link>
+      <button type="button" className={styles.story} onClick={() => {
+        dialog.current?.showModal();
+        void film.current?.play().catch(() => { /* Native controls remain available. */ });
+      }}>
+        <Image src="/videos/landing/interior-materials.webp" alt="" fill sizes="(max-width:650px) 100vw, 36vw" />
+        <span className={styles.eyebrow}><Play size={14} fill="currentColor" /> Watch film · 0:44</span>
+        <strong>Inside Wakefield</strong>
+      </button>
+      <dialog ref={dialog} className={styles.dialog} aria-label="Inside Wakefield" data-lenis-prevent
+        onClose={() => film.current?.pause()}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+        <button type="button" aria-label="Close video" onClick={() => dialog.current?.close()}><X /></button>
+        <video ref={film} controls playsInline preload="none" poster="/videos/landing/interior-materials.webp">
+          <source src="/videos/landing/interior-materials.mp4" type="video/mp4" />
+          <source src="/videos/landing/interior-materials.webm" type="video/webm" />
+        </video>
+      </dialog>
+    </div>
+  );
+}
+
+const floorFinishes = [
   {
-    src: "/images/categories/plywood/plywood-showcase-desktop.webp",
-    alt: "Wakefield calibrated plywood and architectural veneer showcase",
-    label: "Plywood",
+    id: "flr-herringbone-engineered", label: "Natural oak", title: "Natural wooden flooring.",
+    preview: "/images/products/floorings/room-herringbone.webp",
+    detail: "A real European oak surface gives each plank its own grain. The herringbone pattern brings out those variations, while a layered engineered base adds stability.",
   },
   {
-    src: "/images/categories/hardware/hardware-showcase-desktop.webp",
-    alt: "Architectural furniture hardware and fittings",
-    label: "Hardware",
+    id: "flr-oak-ac4-laminate", label: "Oak laminate", title: "Oak laminate flooring.",
+    preview: "/images/products/floorings/room-laminate.webp",
+    detail: "Long, straight planks give bedrooms a calm, open feel. The textured laminate recreates the grain of European oak with an AC4 surface for everyday wear.",
   },
   {
-    src: "/images/categories/wall-panels/wall-panels-showcase-desktop.webp",
-    alt: "Fluted and architectural decorative wall panels",
-    label: "Wall Panels",
-  },
-  {
-    src: "/images/categories/wpc-pvc/wpc-pvc-showcase-desktop.webp",
-    alt: "Moisture-resistant WPC and PVC architectural boards",
-    label: "WPC & PVC",
-  },
-  {
-    src: "/images/categories/floorings/floorings-showcase-desktop.webp",
-    alt: "Engineered timber and herringbone floorings",
-    label: "Floorings",
-  },
-  {
-    src: "/images/categories/laminates/laminates-showcase-desktop.webp",
-    alt: "High-pressure architectural laminates and finishes",
-    label: "Laminates",
-  },
-  {
-    src: "/images/categories/kitchen-accessories/kitchen-showcase-desktop.webp",
-    alt: "Modular kitchen systems and precision accessories",
-    label: "Kitchen Accessories",
-  },
-  {
-    src: "/images/categories/door-fittings/door-fittings-showcase-desktop.webp",
-    alt: "Architectural door handles, locks, and fittings",
-    label: "Door Fittings",
+    id: "flr-spc-stone-core", label: "Limestone SPC", title: "Stone-look SPC flooring.",
+    preview: "/images/products/floorings/room-limestone.webp",
+    detail: "A cool limestone finish pairs well with warm wood cabinetry. The waterproof SPC core makes these grey planks a practical choice for kitchens and dining areas.",
   },
 ];
 
-export function ProductsCatalogueExplorer({ products }: { products: Product[] }) {
-  const reduceMotion = useReducedMotion();
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category");
-  const [category, setCategory] = useState(
-    categories.some((item) => item.slug === initialCategory) ? initialCategory! : "all"
-  );
-  const [ranges, setRanges] = useState<string[]>([]);
-  const [brand, setBrand] = useState("all");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<ProductSort>("default");
-  const [columns, setColumns] = useState<3 | 5>(5);
-  const [slideIndex, setSlideIndex] = useState(0);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [reduceMotion]);
-
-  const categoryProducts = useMemo(
-    () =>
-      products.filter(
-        (product) => category === "all" || product.categorySlug === category
-      ),
-    [products, category]
-  );
-
-  const subcategories = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          categoryProducts
-            .map((product) => product.subcategory)
-            .filter((item): item is string => Boolean(item))
-        )
-      ),
-    [categoryProducts]
-  );
-
-  const availableBrands = useMemo(() => {
-    const used = new Set(categoryProducts.map((product) => product.brandSlug));
-    return brands.filter((item) => used.has(item.slug));
-  }, [categoryProducts]);
-
-  const filtered = sortProducts(
-    categoryProducts.filter((product) => {
-      const search = query.trim().toLowerCase();
-      return (
-        (!ranges.length || ranges.includes(product.subcategory ?? "")) &&
-        (brand === "all" || product.brandSlug === brand) &&
-        (!search ||
-          [product.name, product.sku, product.subcategory, product.shortDescription].some(
-            (value) => value?.toLowerCase().includes(search)
-          ))
-      );
-    }),
-    sort
-  );
-
-  const changeCategory = (value: string) => {
-    setCategory(value);
-    setRanges([]);
-    setBrand("all");
-  };
-
-  const clearFilters = () => {
-    changeCategory("all");
-    setQuery("");
-  };
-
-  const activeSlide = heroSlides[slideIndex] ?? heroSlides[0];
+function FlooringSpotlight({ items }: { items: Product[] }) {
+  const [selected, setSelected] = useState("flr-herringbone-engineered");
+  const choices = floorFinishes.flatMap((finish) => {
+    const product = items.find((item) => item.id === finish.id);
+    return product?.images[0] ? [{ ...finish, product }] : [];
+  });
+  if (choices.length < 2) return null;
+  const active = choices.find((choice) => choice.id === selected) ?? choices[0];
 
   return (
-    <div>
-      {/* Full-Screen Moving Multi-Image Landing Hero */}
-      <section
-        aria-label="Products Showcase"
-        className="relative flex h-[100svh] min-h-[580px] items-end overflow-hidden bg-[#111512] text-pure-white"
-      >
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={activeSlide.src}
-            initial={
-              reduceMotion
-                ? false
-                : { clipPath: "inset(0% 0% 0% 100%)" }
-            }
-            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={reduceMotion ? undefined : { opacity: 0.99 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 will-change-[clip-path]"
-          >
-            <Image
-              src={activeSlide.src}
-              alt={activeSlide.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"
-        />
-
-        <div className="relative z-10 flex w-full flex-col justify-between gap-6 px-5 pb-10 sm:flex-row sm:items-end sm:px-8 sm:pb-12 lg:px-10">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
-              {activeSlide.label}
-            </p>
-            <h1 className="mt-2 text-[clamp(38px,5.6vw,84px)] font-semibold leading-[0.94] tracking-[-0.045em] text-pure-white">
-              Interior Materials
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {heroSlides.map((slide, idx) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={`Show ${slide.label}`}
-                onClick={() => setSlideIndex(idx)}
-                className={`h-1 cursor-pointer rounded-full transition-all duration-500 ${
-                  idx === slideIndex
-                    ? "w-10 bg-pure-white"
-                    : "w-4 bg-white/35 hover:bg-white/65"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Filter / Sort / View Controls */}
-      <header className="flex items-center justify-end px-5 pb-6 pt-10 sm:px-7 sm:pt-12 lg:px-8">
-        <CollectionControls
-          activeFilters={
-            (category === "all" ? 0 : 1) +
-            ranges.length +
-            (brand === "all" ? 0 : 1) +
-            (query ? 1 : 0)
-          }
-          resultCount={filtered.length}
-          clearFilters={clearFilters}
-          sort={sort}
-          setSort={setSort}
-          columns={columns}
-          setColumns={setColumns}
-          filters={
-            <div className="space-y-8">
-              <label className="block space-y-3 text-[13px] font-semibold uppercase">
-                <span>Search</span>
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Product name or keyword"
-                  className="block min-h-11 w-full border border-ink/25 bg-transparent px-3 text-sm font-normal normal-case"
-                />
-              </label>
-              <label className="block space-y-3 text-[13px] font-semibold uppercase">
-                <span>Category</span>
-                <select
-                  value={category}
-                  onChange={(event) => changeCategory(event.target.value)}
-                  className="block min-h-11 w-full border border-ink/25 bg-transparent px-3 text-sm font-normal normal-case"
-                >
-                  <option value="all">All categories</option>
-                  {categories.map((item) => (
-                    <option key={item.slug} value={item.slug}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <SubcategoryFilter
-                options={subcategories}
-                selected={ranges}
-                onChange={setRanges}
-              />
-              {availableBrands.length > 0 && (
-                <label className="block space-y-3 text-[13px] font-semibold uppercase">
-                  <span>Brand</span>
-                  <select
-                    value={brand}
-                    onChange={(event) => setBrand(event.target.value)}
-                    className="block min-h-11 w-full border border-ink/25 bg-transparent px-3 text-sm font-normal normal-case"
-                  >
-                    <option value="all">All brands</option>
-                    {availableBrands.map((item) => (
-                      <option key={item.slug} value={item.slug}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-            </div>
-          }
-        />
-      </header>
-
-      {/* Single Visual Category Selector Strip */}
-      <div
-        aria-label="Browse by category"
-        className="px-5 pb-8 sm:px-7 lg:px-8"
-      >
-        <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-8 lg:overflow-visible">
-          {categories.map((item) => {
-            const catImg =
-              item.slug === "floorings"
-                ? "/images/about/materials/flooring.webp"
-                : item.slug === "hardware"
-                  ? "/images/about/materials/hardware.webp"
-                  : item.slug === "door-fittings"
-                    ? "/images/about/materials/door-fittings.webp"
-                    : item.slug === "wpc-pvc"
-                      ? "/images/about/materials/wpc-pvc.webp"
-                      : item.image;
-            return (
-              <Link
-                key={item.slug}
-                href={`/products/${item.slug}`}
-                className="group flex w-[120px] shrink-0 flex-col text-left lg:w-auto"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-soft-stone ring-1 ring-ink/10 transition-all group-hover:ring-wakefield-green">
-                  <Image
-                    src={catImg}
-                    alt={item.imageAlt}
-                    fill
-                    unoptimized={catImg.endsWith(".svg")}
-                    sizes="(min-width: 1024px) 12vw, 120px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <span className="mt-2 block truncate text-[12px] font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-wakefield-green">
-                  {item.name}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+    <section className={styles.floorGuide} aria-labelledby="floor-guide">
+      <div className={styles.room}>
+        {choices.map(({ id, preview, label }) => (
+          <Image key={id} src={preview} fill sizes="(max-width: 1024px) 100vw, 56vw"
+            alt={active.id === id ? `Room preview with ${label} flooring` : ""}
+            style={{ opacity: active.id === id ? 1 : 0 }} />
+        ))}
       </div>
-
-      {filtered.length ? (
-        <div
-          className={`grid gap-2 ${
-            columns === 3
-              ? "grid-cols-2 lg:grid-cols-3"
-              : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-          }`}
-        >
-          {filtered.map((product, idx) => (
-            <Fragment key={product.id}>
-              <ProductCard product={product} />
-              {idx === 2 && (
-                <Link
-                  href="/brands/ozone"
-                  aria-label="Explore Ozone architectural glass and hardware"
-                  className="group relative col-span-2 flex min-h-[260px] h-full flex-col justify-between overflow-hidden bg-[#111512] p-5 text-pure-white sm:p-6"
-                >
-                  <video
-                    src="https://files.ozone.in/Video/glass-30s-website.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30"
-                  />
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
-                      Partner Spotlight · Ozone
-                    </span>
-                    <span className="border border-white/30 bg-black/30 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors group-hover:border-white group-hover:bg-white group-hover:text-ink">
-                      Explore Brand
-                    </span>
-                  </div>
-                  <div className="relative z-10 max-w-sm">
-                    <h2 className="text-[clamp(20px,2vw,28px)] font-medium leading-[1.12] tracking-[-0.03em]">
-                      Architectural Glass &amp; Smart Access Hardware
-                    </h2>
-                  </div>
-                </Link>
-              )}
-            </Fragment>
+      <div className={styles.guideCopy}>
+        <span className={styles.eyebrow}>Compare finishes</span>
+        <h2 id="floor-guide">{active.title}</h2>
+        <div className={styles.finishes} role="group" aria-label="Floor finish">
+          {choices.map(({ product, id, label }) => (
+            <button type="button" key={id} aria-pressed={active.id === id} onClick={() => setSelected(id)}>
+              <Image src={product.images[0]} width={120} height={60} alt="" />
+              {label}
+            </button>
           ))}
         </div>
-      ) : (
-        <p className="px-5 py-12 text-sm text-muted sm:px-7">
-          No products match your selection.
-        </p>
-      )}
+        <p aria-live="polite">{active.detail}</p>
+        <div className={styles.actions}>
+          <Link className={styles.pill} href={`/product/${active.product.slug}`}>View product <ArrowUpRight size={15} /></Link>
+          <Link className={styles.textLink} href="/products/floorings">Explore flooring <ArrowUpRight size={15} /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Browse({ products }: { products: Product[] }) {
+  return (
+    <>
+      <nav className={styles.categories} aria-label="Browse by category">
+        {published.map(({ slug, name }) => (
+          <Link href={`/products/${slug}`} key={slug}>
+            <div className={styles.photo}>
+              <Image src={tiles[slug]} alt="" fill sizes="(max-width:1023px) 24vw, 1px" />
+            </div>
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <FeaturedCollections />
+      {sectionOrder.map((slug) => {
+        const category = published.find((item) => item.slug === slug);
+        const items = products.filter((item) => item.categorySlug === slug);
+        if (!category || !items.length) return null;
+        if (slug === "floorings") {
+          return <SectionReveal key={slug}><FlooringSpotlight items={items} /></SectionReveal>;
+        }
+        return (
+          <Fragment key={slug}>
+            <SectionReveal yOffset={22}>
+              <section aria-labelledby={slug}>
+                <div className={styles.heading}>
+                  <h2 id={slug}><Link href={`/products/${slug}`}>{category.name}</Link></h2>
+                  <Link className={styles.textLink} href={`/products/${slug}`} aria-label={`View all ${category.name}`}>
+                    View all <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+                <ProductTiles items={items.slice(0, 4)} spotlight={slug === "door-fittings"} />
+              </section>
+            </SectionReveal>
+            {slug === "laminates" && <SectionReveal><Inspiration /></SectionReveal>}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+type Filters = { category: string; ranges: string[]; brand: string };
+const noFilters: Filters = { category: "all", ranges: [], brand: "all" };
+
+function filterProducts(items: Product[], { category, ranges, brand }: Filters) {
+  return items.filter((item) =>
+    (category === "all" || item.categorySlug === category) &&
+    (!ranges.length || ranges.includes(item.subcategory ?? "")) &&
+    (brand === "all" || item.brandSlug === brand)
+  );
+}
+
+export function ProductsCatalogueExplorer({ products }: { products: Product[] }) {
+  const params = useSearchParams();
+  const [searchSlot, setSearchSlot] = useState<HTMLElement | null>(null);
+  const connectSearch = useCallback((node: HTMLDivElement | null) => {
+    setSearchSlot(node ? document.getElementById("catalogue-search-slot") : null);
+  }, []);
+  const initial = published.find((item) => item.slug === params.get("category"));
+  const [filters, setFilters] = useState<Filters>({ ...noFilters, category: initial?.slug ?? "all" });
+  const [draft, setDraft] = useState(filters);
+  const { category, ranges, brand } = filters;
+  const [showAll, setShowAll] = useState(Boolean(initial));
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [sort, setSort] = useState<ProductSort>("default");
+  const [columns, setColumns] = useState<3 | 5>(5);
+  const terms = query.split(/\s+/).map(normalize).filter(Boolean);
+  const activeFilters = Number(category !== "all") + ranges.length + Number(brand !== "all");
+  const searching = showAll || terms.length > 0 || activeFilters > 0;
+  const matchesQuery = products.filter((item) => matches(item, terms));
+  const filtered = sortProducts(filterProducts(matchesQuery, filters), sort);
+  const draftCategory = published.find((item) => item.slug === draft.category);
+  const inCategory = filterProducts(matchesQuery, { ...noFilters, category: draft.category });
+  const byBrand = filterProducts(matchesQuery, { ...noFilters, brand: draft.brand });
+  const typeProducts = filterProducts(byBrand, { ...noFilters, category: draft.category });
+  const types = [...new Set(typeProducts.flatMap((item) => item.subcategory ? [item.subcategory] : []))];
+  const inRange = filterProducts(inCategory, { ...draft, brand: "all" });
+  const availableBrands = brands.filter((entry) => inRange.some((item) => item.brandSlug === entry.slug));
+  const count = filterProducts(inRange, draft).length;
+  const suggestions = terms.length ? published.filter((item) =>
+    terms.every((term) => normalize(item.name).includes(term))
+  ) : [];
+
+  function browse() {
+    setFilters(noFilters);
+    setQuery("");
+    setShowAll(false);
+    setSort("default");
+    window.scrollTo(0, 0);
+  }
+
+  function showResults() {
+    setShowAll(true);
+    window.scrollTo(0, 0);
+  }
+
+  function search(value: string) {
+    setQuery(value);
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+  }
+
+  const controls = {
+    activeFilters, resultCount: count, sort, setSort, columns, setColumns,
+    onOpenFilter: () => setDraft(filters),
+    onApply: () => { setFilters(draft); showResults(); },
+    clearFilters: () => setDraft(noFilters),
+    filters: (
+      <div className={styles.filterOptions}>
+        {terms.length > 0 && <p>Within results for “{query}”</p>}
+        {!matchesQuery.length ? <p>No matches. Close the filter and try another search.</p> : draftCategory ? (
+          <>
+            <button type="button" className={styles.changeCategory} onClick={() => setDraft({ ...noFilters, brand: draft.brand })}>
+              <Image src={tiles[draftCategory.slug]} width={48} height={48} alt="" />
+              <strong>{draftCategory.name}</strong><span>Change</span>
+            </button>
+            {types.length > 0 && (
+              <fieldset>
+                <legend>Product type</legend>
+                {types.map((type) => (
+                  <label key={type}>
+                    <input type="checkbox" checked={draft.ranges.includes(type)}
+                      onChange={(event) => {
+                        const ranges = event.target.checked ? [...draft.ranges, type] : draft.ranges.filter((value) => value !== type);
+                        setDraft({ ...draft, ranges });
+                      }} />
+                    {type}<span>{typeProducts.filter((item) => item.subcategory === type).length}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+          </>
+        ) : (
+          <fieldset>
+            <legend>Choose a category</legend>
+            {published.map((item) => {
+              const total = byBrand.filter((product) => product.categorySlug === item.slug).length;
+              return total > 0 && (
+                <button type="button" key={item.slug} onClick={() => {
+                  setDraft({ ...draft, category: item.slug, ranges: [] });
+                }}>
+                  <Image src={tiles[item.slug]} width={40} height={40} alt="" />
+                  {item.name}<span>{total}</span><ChevronRight size={16} />
+                </button>
+              );
+            })}
+          </fieldset>
+        )}
+        {availableBrands.length > 0 && (
+          <label className={styles.brandSelect}>Brand
+            <select value={draft.brand} onChange={(event) => {
+              const brand = event.target.value;
+              const matching = filterProducts(inCategory, { ...noFilters, brand });
+              setDraft({ ...draft, brand, ranges: draft.ranges.filter((type) => matching.some((item) => item.subcategory === type)) });
+            }}>
+              <option value="all">All brands</option>
+              {availableBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+            </select>
+          </label>
+        )}
+        <p role="status">{count} matching product{count === 1 ? "" : "s"}</p>
+      </div>
+    ),
+  };
+
+  return (
+    <div ref={connectSearch} className={styles.catalogue} data-results={searching}>
+      {searchSlot && createPortal(<NavbarSearch query={query} onChange={search} />, searchSlot)}
+      <CatalogueHero />
+      <div className={styles.searchBar}>
+        <div className={styles.search} role="search">
+          <Search size={19} aria-hidden="true" />
+          <input type="search" aria-label="Search products, brands or codes" placeholder="Search products or brands"
+            value={query} onChange={(event) => search(event.target.value)} />
+        </div>
+        <CollectionControls {...controls} filterOnly />
+      </div>
+      <div className={styles.title}>
+        {searching
+          ? <h1 aria-live="polite">{filtered.length} product{filtered.length === 1 ? "" : "s"}</h1>
+          : <h2>Shop by category</h2>}
+        <button type="button" className={styles.textLink} onClick={searching ? browse : showResults}>
+          {searching ? "Categories" : "All products"}
+        </button>
+      </div>
+      {searching ? (
+        <>
+          <div className={styles.controls}>
+            <CollectionControls {...controls} />
+          </div>
+          {activeFilters > 0 && (
+            <div className={styles.applied}>
+              {category !== "all" && <button type="button" onClick={() => setFilters({ ...filters, category: "all", ranges: [] })}>
+                {published.find((item) => item.slug === category)?.name} <X size={15} />
+              </button>}
+              {ranges.map((type) => <button type="button" key={type} onClick={() => setFilters({ ...filters, ranges: ranges.filter((value) => value !== type) })}>
+                {type} <X size={15} />
+              </button>)}
+              {brand !== "all" && <button type="button" onClick={() => setFilters({ ...filters, brand: "all" })}>
+                {brands.find((item) => item.slug === brand)?.name} <X size={15} />
+              </button>}
+              <button type="button" className={styles.textLink} onClick={() => setFilters(noFilters)}>Clear all</button>
+            </div>
+          )}
+          {suggestions.map((item) => (
+            <Link className={styles.suggestion} key={item.slug} href={`/products/${item.slug}`}>
+              Explore {item.name} <ArrowUpRight size={16} />
+            </Link>
+          ))}
+          {filtered.length ? <ProductTiles items={filtered} columns={columns} /> : (
+            <div className={styles.empty}>
+              <p>Try a different material, brand or product code.</p>
+              <button type="button" className={styles.textLink} onClick={browse}>Clear search and filters</button>
+            </div>
+          )}
+        </>
+      ) : <Browse products={products} />}
+      <button className={styles.back} type="button" onClick={() => window.scrollTo(0, 0)}>Back to top <ArrowUp size={16} /></button>
     </div>
   );
 }
