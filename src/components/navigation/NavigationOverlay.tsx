@@ -21,7 +21,7 @@ const collectionArt = {
 } as const;
 
 const featuredCards = [
-  { href: "/products/plywood", label: "Built on quality", image: "/images/craftsmanship/plywood-edges.webp", className: "materialCard" },
+  { href: "/products/plywood", label: "Explore plywood", image: "/images/navigation/plywood-stack.webp", className: "materialCard" },
   { href: "/products", ...collectionArt.kitchen, className: "collectionCard" },
   { href: "/products/kitchen-accessories", label: "Considered kitchens", image: "/images/hero/kitchen-desktop.webp", className: "kitchenCard" },
 ] as const;
