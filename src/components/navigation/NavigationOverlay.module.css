@@ -16,10 +16,10 @@
   overscroll-behavior: contain;
 
 }
-.dialog::backdrop { background: rgb(7 25 18 / 42%); }
+.dialog::backdrop { background: rgb(7 25 18 / calc(42% * var(--shade, 1))); }
 @media (min-width: 1024px) {
   .dialog[data-variant="products"] { inset: 24px; width: calc(100% - 48px); height: calc(100dvh - 48px); box-shadow: 0 24px 90px rgb(0 25 15 / 22%); }
-  .dialog[data-variant="products"]::backdrop { backdrop-filter: blur(6px); }
+  .dialog[data-variant="products"]::backdrop { backdrop-filter: blur(calc(6px * var(--shade, 1))); }
 }
 .panel { height: 100%; display: grid; grid-template-rows: 72px minmax(0, 1fr); padding: 0 14px 14px; }
 .topBar { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 100%; padding: 0 12px; }
@@ -38,11 +38,33 @@
 .kitchenCard { grid-column: 2; grid-row: 1 / 3; }
 .kitchenCard .cardImage { object-position: 60% center; }
 .cardLabel { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: calc(100% - 32px); padding-bottom: 8px; border-bottom: 1px solid rgb(255 255 255 / 65%); color: white; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; text-align: center; }
-.collectionCard { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 24px; }
-.collectionCard .cardImage { position: relative !important; inset: auto !important; order: 2; flex: 1; width: 100% !important; height: 0 !important; min-height: 0; object-fit: cover; mix-blend-mode: multiply; }
-.collectionCard .cardLabel { order: 1; display: block; width: 100%; max-width: 100%; padding: 0; border: 0; color: var(--deep-forest); font-size: clamp(22px, 2.2vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-align: left; text-wrap: balance; }
-.collectionCard .cardLabel svg { display: none; }
-.cardFootnote { order: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
+.collectionCard {
+  grid-column: 1;
+  grid-row: 2;
+  container-type: size;
+  flex-direction: column;
+  background: #f6f5ed;
+}
+.collectionCard .cardImage {
+  position: relative !important;
+  inset: auto !important;
+  order: 2;
+  width: 100% !important;
+  height: 50% !important;
+  margin-top: 5cqh;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.collectionTitle {
+  margin-top: 6cqh;
+  font: 400 min(13cqw, 12cqh)/1 Georgia, serif;
+  letter-spacing: -.055em;
+  text-align: center;
+  color: var(--deep-forest);
+}
+.collectionTitle .labelMask { padding: .14em .1em; margin: -.28em 0; }
+.collectionTitle .labelMask:nth-child(2) { transform: translateX(-.85em); }
+.collectionTitle .labelMask:last-child { transform: translateX(1em); }
 .linkColumn { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 0; padding: 10px 22px 8px 0; overflow: hidden; }
 .navigation, .footer { position: relative; z-index: 1; }
 .navigation { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 3px; margin: -3px; }
@@ -55,7 +77,7 @@
 .categoryLink:hover svg, .categoryLink:focus-visible svg, .categoryLink[aria-current] svg { opacity: 1; transform: translate(0, 0); }
 .categoryLink:hover, .mainLinks a:hover, .mainLinks button:hover { color: var(--wakefield-green); }
 .allProducts { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(10px, 2dvh, 24px); min-height: 40px; border-bottom: 1px solid rgb(7 59 43 / 45%); font-size: 12px; }
-.rings { position: absolute; z-index: 0; right: -160px; bottom: 60px; width: 390px; height: 390px; border-radius: 50%; background: repeating-radial-gradient(ellipse at 25% 30%, transparent 0 7px, rgb(10 79 56 / 6%) 8px 9px); transform: rotate(-24deg); pointer-events: none; }
+.rings { position: absolute; z-index: 0; right: -160px; bottom: 60px; width: 390px; height: 390px; border-radius: 50%; background: repeating-radial-gradient(ellipse at 25% 30%, transparent 0 7px, rgb(10 79 56 / 6%) 8px 9px); pointer-events: none; }
 .footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .footer .eyebrow { margin-bottom: 8px; }
 .footer a { display: flex; align-items: center; gap: 10px; min-height: 36px; width: fit-content; font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
@@ -65,37 +87,33 @@
 .mobileCategories { padding: 8px 0 14px 12px; margin: 4px 0 8px; border-left: 1px solid rgb(10 79 56 / 22%); }
 .mobileCategories .categoryLink { min-height: 44px; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
 .mobileCategories .categoryLink svg { opacity: .55; transform: none; }
-/* A broad curved edge sweeps down, then relaxes beyond the panel bounds. */
-@keyframes menu-enter {
-  from { clip-path: ellipse(90% 75% at 50% -75%); }
-  to { clip-path: ellipse(120% 140% at 50% 0%); }
+.dialog[data-closing] { pointer-events: none; }
+.cardImage { scale: var(--zoom, 1); }
+.labelMask { display: block; overflow: hidden; }
+.labelMask > span { display: block; transform: translateY(var(--lift, 0%)); }
+.rings {
+  opacity: var(--detail, 1);
+  transform: rotate(calc(-24deg * var(--detail, 1))) scale(calc(.72 + .28 * var(--detail, 1)));
 }
-@keyframes menu-exit {
-  from { clip-path: ellipse(120% 140% at 50% 0%); }
-  to { clip-path: ellipse(90% 75% at 50% -75%); }
+.collectionTitle, .cardLabel svg, .topNote, .logo, .eyebrow, .mainLinks svg, .footer svg { opacity: var(--detail, 1); }
+.word { white-space: nowrap; }
+@keyframes letter-enter {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
 }
-@keyframes content-enter { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-@keyframes content-exit { from { opacity: 1; transform: translate3d(0, 0, 0); } to { opacity: 0; transform: translate3d(0, -8px, 0); } }
-@keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mobile-menu-enter {
-  from { clip-path: circle(0 at var(--menu-origin-x, 90%) var(--menu-origin-y, 28px)); }
-  to { clip-path: circle(var(--menu-reveal-radius, 150vmax) at var(--menu-origin-x, 90%) var(--menu-origin-y, 28px)); }
+@keyframes text-exit { to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .word > span {
+    display: inline-block;
+    animation: letter-enter 1s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .dialog[data-closing] .menuText { animation: text-exit 500ms ease-out forwards; }
 }
-@keyframes mobile-menu-exit {
-  from { clip-path: circle(var(--menu-reveal-radius, 150vmax) at var(--menu-origin-x, 90%) var(--menu-origin-y, 28px)); }
-  to { clip-path: circle(0 at var(--menu-origin-x, 90%) var(--menu-origin-y, 28px)); }
-}
-.dialog[open] { animation: menu-enter 850ms cubic-bezier(.32, 0, .16, 1) both; }
-.dialog[open]::backdrop { animation: backdrop-enter 550ms ease both; }
-.dialog[open] .cards, .dialog[open] .navigation, .dialog[open] .footer { animation: content-enter 600ms cubic-bezier(.22, 1, .36, 1) both; }
-.dialog[open] .cards { animation-delay: 180ms; }
-.dialog[open] .navigation { animation-delay: 240ms; }
-.dialog[open] .footer { animation-delay: 300ms; }
-.dialog[data-closing="true"] { animation: menu-exit 600ms cubic-bezier(.55, 0, .3, 1) both; pointer-events: none; }
-.dialog[data-closing="true"]::backdrop { animation: backdrop-enter 600ms ease reverse both; }
-.dialog[data-closing="true"] .cards, .dialog[data-closing="true"] .navigation, .dialog[data-closing="true"] .footer { animation: content-exit 250ms ease both; }
-.dialog[open][data-variant="mobile"] { animation: mobile-menu-enter 750ms cubic-bezier(.22, 1, .36, 1) both; }
-.dialog[data-variant="mobile"][data-closing="true"] { animation: mobile-menu-exit 550ms cubic-bezier(.55, 0, .3, 1) both; }
+.mainLinks > li:nth-child(2), .categoryList > li:nth-child(2) { --row-delay: 260ms; }
+.mainLinks > li:nth-child(3), .categoryList > li:nth-child(3) { --row-delay: 320ms; }
+.mainLinks > li:nth-child(4), .categoryList > li:nth-child(4) { --row-delay: 380ms; }
+.mainLinks > li:nth-child(5), .categoryList > li:nth-child(n+5) { --row-delay: 440ms; }
+.allProducts, .footer { --row-delay: 500ms; }
 @media (max-width: 1023px) {
   .dialog { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); border-radius: 16px; }
   .panel { grid-template-rows: 56px minmax(0, 1fr); padding: 0 10px max(12px, env(safe-area-inset-bottom)); }
@@ -104,12 +122,9 @@
   .topNote { display: none; }
   .content { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(310px, 1.25fr); gap: 18px; }
   .cards { min-height: 0; height: 100%; gap: 10px; }
-  .card { border-radius: 10px; }
+  .card { --card-radius: 10px; border-radius: 10px; }
   .cardLabel { gap: 6px; max-width: calc(100% - 20px); font-size: 11px; }
   .cardLabel svg { width: 12px; }
-  .collectionCard { gap: 6px; padding: 10px 12px; }
-  .collectionCard .cardLabel { max-width: 100%; font-size: clamp(18px, 4.7vw, 24px); }
-  .cardFootnote { font-size: 9px; gap: 6px; }
   .dialog[data-expanded="true"] .content { grid-template-rows: minmax(0, 1fr); }
   .dialog[data-expanded="true"] .cards { display: none; }
   .dialog[data-expanded="true"] .mainLinks > li:not(:has(button)) { display: none; }
@@ -124,7 +139,5 @@
   .cards { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dialog[open][data-variant="mobile"] { animation: none; }
-  .dialog[open], .dialog[open]::backdrop, .dialog[open] .cards, .dialog[open] .navigation, .dialog[open] .footer { animation: none; }
   .cardImage, .closeButton, .categoryLink svg { transition: none; }
 }

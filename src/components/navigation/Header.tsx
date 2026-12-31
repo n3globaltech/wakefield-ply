@@ -90,7 +90,6 @@ function HeaderContent() {
   }, [isHome]);
 
   const isTransparentHeroBar =
-    !dropdownOpen &&
     ((isHome && (!scrolled || whyShowcaseVisible)) ||
       (isAbout && aboutHeroVisible) ||
       (isCategoryShowcase && !scrolled));
@@ -126,11 +125,7 @@ function HeaderContent() {
             ? whyShowcaseVisible
               ? "h-[60px] border-transparent bg-transparent text-pure-white"
               : "h-[60px] border-transparent bg-transparent text-pure-white"
-            : dropdownOpen
-              ? scrolled
-                ? "h-[64px] border-transparent bg-warm-white text-ink"
-                : "h-[72px] border-transparent bg-warm-white text-ink"
-              : scrolled
+            : scrolled
               ? "h-[64px] border-border-stone bg-pure-white/95 text-ink backdrop-blur-md"
               : "h-[72px] border-border-stone/70 bg-warm-white text-ink"
         }`}
@@ -183,6 +178,7 @@ function HeaderContent() {
               <div className="inline-flex items-center">
                 <button
                   type="button"
+                  id="products-navigation-trigger"
                   aria-expanded={dropdownOpen}
                   aria-haspopup="dialog"
                   aria-controls={dropdownOpen ? "products-navigation" : undefined}
