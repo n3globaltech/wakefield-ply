@@ -659,7 +659,7 @@ export function AboutEditorialExperience() {
           <SplitLineReveal className="mb-8 text-[30px] font-medium tracking-[-0.045em] text-deep-forest sm:text-[44px]">
             Our Team
           </SplitLineReveal>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
             {team.map(({ portrait, name, role }) => (
               <figure key={portrait.src} className="min-w-0">
                 <div className="overflow-hidden bg-white">

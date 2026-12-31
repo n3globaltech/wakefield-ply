@@ -24,6 +24,8 @@
 .panel { height: 100%; display: grid; grid-template-rows: 72px minmax(0, 1fr); padding: 0 14px 14px; }
 .topBar { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 100%; padding: 0 12px; }
 .logo { width: 146px; height: auto; }
+.logoLink:focus { outline: none; }
+.logoLink:focus-visible { outline: none; border-radius: 2px; box-shadow: 0 2px 0 var(--wakefield-green); }
 .topNote { margin-left: auto; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
 .closeButton { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 45%); cursor: pointer; transition: background 180ms, transform 180ms; }
 .closeButton:hover { background: var(--warm-white); transform: rotate(90deg); }
@@ -116,7 +118,7 @@
 .allProducts, .footer { --row-delay: 500ms; }
 @media (max-width: 1023px) {
   .dialog { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); border-radius: 16px; }
-  .panel { grid-template-rows: 56px minmax(0, 1fr); padding: 0 10px max(12px, env(safe-area-inset-bottom)); }
+  .panel { grid-template-rows: 56px minmax(0, 1fr); row-gap: 12px; padding: 0 10px max(12px, env(safe-area-inset-bottom)); }
   .topBar { height: 100%; padding: 0 4px; }
   .logo { width: 120px; }
   .topNote { display: none; }

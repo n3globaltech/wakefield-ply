@@ -27,7 +27,7 @@ export function ProductMediaAndOptions({
   finishes,
   variants,
 }: ProductMediaAndOptionsProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
   const { addItem } = useCart();
   const [finishIndex, setFinishIndex] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);

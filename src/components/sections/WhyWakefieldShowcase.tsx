@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -30,8 +31,9 @@ const pillars: WhyWakefieldPillar[] = [
     title: "Established Heritage",
     description:
       "A business heritage dating back to 1991, trusted by builders, architects and homeowners across Kannur and Kerala.",
-    image: "/images/hero/interior-hero.jpg",
-    imageAlt: "Warm architectural wood interior reflecting Wakefield heritage",
+    image: "/images/why-choose-us/heritage-timber-warehouse.webp",
+    mobileImage: "/images/why-choose-us/heritage-timber-warehouse-mobile.webp",
+    imageAlt: "Sunlight falling across stacks of plywood and timber in a warehouse",
   },
   {
     number: "02",
@@ -428,7 +430,10 @@ export function WhyWakefieldShowcase() {
                   <span className="absolute inset-0 bg-ink/25 transition-colors group-hover:bg-ink/10" />
                   <span className="absolute inset-x-3 bottom-3 flex items-center justify-between text-[13px] font-medium text-white">
                     <span>{pillars[(activeIndex + 1) % pillars.length].label}</span>
-                    <span aria-hidden="true">↗</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </button>
                 <div className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-pure-white/70">

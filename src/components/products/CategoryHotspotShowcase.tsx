@@ -69,7 +69,7 @@ export function CategoryHotspotShowcase({
     if (!el) return;
     const maxScroll = el.scrollWidth - el.clientWidth;
     if (maxScroll > 0) {
-      const progress = el.scrollLeft / maxScroll;
+      const progress = Math.max(0, Math.min(1, el.scrollLeft / maxScroll));
       setPanProgress(progress);
       if (Math.abs(progress - 0.5) > 0.04) {
         setHasPannedMobile(true);
@@ -142,23 +142,18 @@ export function CategoryHotspotShowcase({
         </div>
       </div>
 
-      {/* Mobile Panoramic 16:9 Horizontal-Pan Hotspot Canvas with 360° fisheye lens feel */}
+      {/* Mobile panorama stays within its image bounds at either end. */}
       <div
         className="relative block w-full overflow-hidden bg-[#181a17] md:hidden"
-        style={{ perspective: "540px" }}
       >
         <div
           ref={mobileScrollRef}
           onScroll={handleMobileScroll}
           style={{ touchAction: "pan-x pan-y" }}
-          className="relative h-[100svh] min-h-[580px] w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative h-[100svh] min-h-[580px] w-full overflow-x-auto overflow-y-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div
-            style={{
-              transformOrigin: `${(panProgress * 100).toFixed(1)}% 50%`,
-              transform: `rotateY(${((panProgress - 0.5) * -24).toFixed(2)}deg) scale(1.08)`,
-            }}
-            className="relative h-full aspect-[16/9] shrink-0 transition-transform duration-150 ease-out will-change-transform"
+            className="relative h-full aspect-[16/9] shrink-0 overflow-hidden"
           >
             <Image
               src={desktopImage}

@@ -81,7 +81,7 @@ export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) 
     >
       <div className={styles.panel}>
         <div className={styles.topBar}>
-          <Link href="/" onClick={onClose} aria-label="Wakefield — Home">
+          <Link href="/" onClick={onClose} aria-label="Wakefield — Home" className={styles.logoLink}>
             <Image src="/logos/wakefield-logo.png" alt="Wakefield" width={1660} height={510} className={styles.logo} />
           </Link>
           <span className={styles.topNote}>Materials that shape better spaces.</span>

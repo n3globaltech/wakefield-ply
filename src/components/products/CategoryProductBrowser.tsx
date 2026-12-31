@@ -65,7 +65,7 @@ export function CategoryProductBrowser({
       {heroShowcase}
       {heroShowcase ? (
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-8 sm:px-7 sm:py-10 lg:px-8">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-5" role="group" aria-label={`${title} subcategories`}>
+          <div className="hidden flex-wrap items-center gap-4 sm:gap-5 md:flex" role="group" aria-label={`${title} subcategories`}>
             <button
               type="button"
               onClick={() => setRanges([])}

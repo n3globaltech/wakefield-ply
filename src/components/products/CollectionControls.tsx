@@ -60,7 +60,7 @@ export function CollectionControls({
           <button type="button" aria-haspopup="dialog" onClick={() => setPanel("sort")} className="inline-flex cursor-pointer items-center gap-2 py-2 text-[11px] font-semibold uppercase">
             Sort <ArrowDownUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <div className="flex items-center gap-1" aria-label="Grid view">
+          <div className="hidden items-center gap-1 md:flex" aria-label="Grid view">
             <span className="mr-1 text-[11px] font-semibold uppercase">View</span>
             <button type="button" aria-label="Three column view" aria-pressed={columns === 3} onClick={() => setColumns(3)} className={`cursor-pointer p-1 ${columns === 3 ? "opacity-100" : "opacity-40"}`}>
               <ColumnViewIcon count={3} />

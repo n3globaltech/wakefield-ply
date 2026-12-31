@@ -149,7 +149,7 @@ async function ProductContent({
             )}
 
             {product.features && product.features.length > 0 && (
-              <details className="group max-w-[380px] border-y border-ink/10">
+              <details open className="group max-w-[380px] border-y border-ink/10">
                 <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-[13px] font-medium [&::-webkit-details-marker]:hidden">
                   Key Highlights
                   <ChevronDown aria-hidden="true" size={16} className="transition-transform group-open:rotate-180" />
