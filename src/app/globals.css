@@ -43,6 +43,18 @@ body {
   filter: grayscale(1);
 }
 
+@media (width < 1024px) {
+  .founder-portrait {
+    filter: grayscale(var(--portrait-grayscale, 1));
+  }
+}
+
+@media (width < 1024px) and (prefers-reduced-motion: reduce) {
+  .founder-portrait {
+    filter: none;
+  }
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .founder-portrait-group:hover .founder-portrait {
     filter: grayscale(0);

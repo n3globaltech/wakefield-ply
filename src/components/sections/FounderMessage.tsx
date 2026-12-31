@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, type MotionStyle, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
 type FounderMessageProps = {
@@ -16,6 +16,12 @@ export function FounderMessage({
   quote,
 }: FounderMessageProps) {
   const textRef = useRef<HTMLElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: portraitRef,
+    offset: ["start 85%", "start 32%"],
+  });
+  const grayscale = useTransform(scrollYProgress, [0, 1], [1, 0]);
   const isInView = useInView(textRef, { amount: 0.2 });
   const reduceMotion = useReducedMotion();
   const textAnimation = {
@@ -86,7 +92,11 @@ export function FounderMessage({
           </div>
         </div>
       </div>
-      <div className="founder-portrait-group group relative order-2 min-h-[520px] overflow-hidden bg-[#e8ebe8] sm:min-h-[580px] lg:order-none lg:min-h-[620px]">
+      <motion.div
+        ref={portraitRef}
+        style={{ "--portrait-grayscale": grayscale } as MotionStyle}
+        className="founder-portrait-group group relative order-2 min-h-[520px] overflow-hidden bg-[#e8ebe8] sm:min-h-[580px] lg:order-none lg:min-h-[620px]"
+      >
         <motion.div
           className="absolute inset-x-0 top-0 bottom-0 lg:top-[14%]"
           initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
@@ -99,7 +109,7 @@ export function FounderMessage({
             alt={name ? `Portrait of ${name}` : "Supplied portrait"}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="founder-portrait origin-top object-contain object-bottom grayscale transition-[filter] duration-500 motion-reduce:transition-none lg:scale-[1.24]"
+            className="founder-portrait origin-top object-contain object-bottom lg:transition-[filter] lg:duration-500 motion-reduce:transition-none lg:scale-[1.24]"
           />
         </motion.div>
         <motion.div
@@ -123,7 +133,7 @@ export function FounderMessage({
             ”
           </span>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
