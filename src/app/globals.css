@@ -195,7 +195,6 @@ body {
   .video-reel {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
     scroll-padding-inline: 1rem;
     padding-inline: 1rem;
     scrollbar-width: none;
@@ -203,6 +202,12 @@ body {
 
   .video-reel-track {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-reel {
+    scroll-snap-type: x mandatory;
   }
 
   .video-reel-group[aria-hidden="true"] {
