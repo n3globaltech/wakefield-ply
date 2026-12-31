@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart } from "lucide-react";
+import { ProductBackButton } from "@/components/products/ProductBackButton";
 import { ShoppingBagIcon } from "./ShoppingBagIcon";
 import { motion, useReducedMotion } from "motion/react";
 import { useCart } from "@/components/cart/CartProvider";
@@ -19,6 +20,7 @@ export function Header() {
 
 function HeaderContent() {
   const pathname = usePathname();
+  const isProduct = pathname.startsWith("/product/");
   const isHome = pathname === "/";
   const isAbout = pathname === "/about-us";
   const isCategoryShowcase = pathname === "/products" || pathname.startsWith("/products/");
@@ -131,11 +133,13 @@ function HeaderContent() {
         }`}
       >
         <div className="flex h-full w-full items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
-          {/* Left: Wakefield Logo */}
+          {isProduct && (
+            <ProductBackButton fallbackHref="/products" mobileHeader />
+          )}
           <Link
             href="/"
             aria-label="Wakefield Ply — Home"
-            className="inline-flex shrink-0 items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wakefield-green"
+            className={`${isProduct ? "hidden lg:inline-flex" : "inline-flex"} shrink-0 items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wakefield-green`}
           >
             {(!isHome || heroReady) && (
             <Image

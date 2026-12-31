@@ -31,9 +31,9 @@ export function ProductDetailOptions({
   const activeVariant = variants[selectedVariantIndex] ?? null;
 
   return (
-    <div className="divide-y divide-ink/10 bg-[#f1eee8]">
+    <div className="divide-y divide-ink/10 bg-[#f1eee8] max-lg:[&:not(:empty)]:pt-4">
       {finishes.length > 0 && (
-        <fieldset className="px-5 pt-1 pb-5">
+        <fieldset className="min-w-0 px-4 pt-1 pb-4 lg:px-5 lg:pb-5">
           <legend className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
             Available Finishes / Sizes
           </legend>
@@ -48,7 +48,7 @@ export function ProductDetailOptions({
                   aria-pressed={selected}
                   onClick={() => onSelectFinish(index)}
                   title={finish}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-[3px] px-2 text-xs border transition-colors ${selected ? "border-ink" : "border-ink/15 hover:border-ink/40"}`}
+                  className={`inline-flex min-h-11 lg:min-h-10 items-center gap-2 rounded-[3px] px-2 text-xs border transition-colors ${selected ? "border-ink" : "border-ink/15 hover:border-ink/40"}`}
                 >
                   <span
                     aria-hidden="true"
@@ -64,7 +64,7 @@ export function ProductDetailOptions({
       )}
 
       {variants.length > 0 && (
-        <fieldset className="px-5 pt-1 pb-5">
+        <fieldset className="min-w-0 px-4 pt-1 pb-4 lg:px-5 lg:pb-5">
           <legend className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
             Available Types &amp; Sizes
           </legend>
@@ -77,13 +77,13 @@ export function ProductDetailOptions({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setSelectedVariantIndex(index)}
-                  className={`flex items-center justify-between gap-2 border px-3 py-2 text-left text-[12px] transition-colors ${
+                  className={`flex min-h-11 lg:min-h-0 items-center justify-between gap-2 border px-3 py-2 text-left text-[12px] transition-colors ${
                     selected
                       ? "border-ink bg-pure-white font-medium text-ink"
                       : "border-ink/15 bg-transparent text-ink/80 hover:border-ink/40"
                   }`}
                 >
-                  <span className="min-w-0 truncate">{variant.label}</span>
+                  <span className="min-w-0 break-words lg:truncate">{variant.label}</span>
                   {typeof variant.price === "number" && (
                     <span className="shrink-0 text-[11px] font-semibold">
                       ₹{variant.price.toLocaleString("en-IN")}

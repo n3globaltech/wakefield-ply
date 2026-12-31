@@ -111,7 +111,7 @@ async function ProductContent({
         id="product-main-section"
         className="border-b border-border-stone bg-[#faf7f0]"
       >
-        <div className="mx-auto max-w-[1920px] px-4 pt-4 sm:px-6 lg:px-8 lg:pt-3">
+        <div className="mx-auto hidden max-w-[1920px] lg:block lg:px-8 lg:pt-3">
           <ProductBackButton
             fallbackHref={category ? `/products/${category.slug}` : "/products"}
             label={category ? `Back to ${category.name}` : "Back to Products"}
@@ -121,6 +121,9 @@ async function ProductContent({
           <div className={styles.info}>
             <header className={styles.title}>
               <h1>{product.name}</h1>
+              <div className="lg:hidden">
+                <SaveProductButton dark product={cartProduct} />
+              </div>
               <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
                 {category?.name || product.categorySlug} {product.subcategory ? `· ${product.subcategory}` : ""}
               </p>
@@ -128,13 +131,13 @@ async function ProductContent({
             <p className="mt-4 max-w-[380px] text-[14px] leading-[1.55] text-ink sm:text-[15px]">
               {product.shortDescription}
             </p>
-            <p className="mt-4 text-[20px] font-medium tracking-[-0.03em] text-ink">
+            <p className="mt-4 hidden lg:block text-[20px] font-medium tracking-[-0.03em] text-ink">
               {getDemoProductPrice(product.id)}
             </p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.08em] text-muted">
               Indicative sample price · confirm with showroom
             </p>
-            <div className="mt-3">
+            <div className="mt-3 hidden lg:block">
               <SaveProductButton inline product={cartProduct} />
             </div>
             {product.sourceUrl && (
@@ -235,7 +238,7 @@ async function ProductContent({
 
       {relatedProducts.length > 0 && (
         <section className="bg-warm-white">
-          <Container className="space-y-10 py-14 sm:py-20 lg:py-24">
+          <Container className="space-y-6 py-9 sm:space-y-10 sm:py-20 lg:py-24">
             <SectionHeading
               eyebrow="EXPLORE SIMILAR OPTIONS"
               title="Related Products"
@@ -257,7 +260,7 @@ async function ProductContent({
         id="product-enquiry"
         className="border-b border-border-stone bg-pure-white scroll-mt-24"
       >
-        <Container size="narrow" className="py-14 sm:py-20">
+        <Container size="narrow" className="py-9 sm:py-20">
           <EnquiryForm
             productId={product.id}
             productName={product.name}

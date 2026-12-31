@@ -45,3 +45,16 @@
   .info li { margin: 0; }
   .info li + li { margin-top: 0; }
 }
+
+@media (max-width: 1023.98px) {
+  .layout { gap: 16px; padding-top: 12px; }
+  .title { position: relative; padding-right: 44px; }
+  .title h1 { margin-bottom: 6px; }
+  .title button { top: -6px; right: -6px; width: 44px; height: 44px; }
+  .title button svg { width: 21px; height: 21px; }
+  .info > * { max-width: none; }
+
+  /* Leave the last footer links and focused fields clear of the cart bar. */
+  :global(body):has(.layout) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  :global(html):has(.layout) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

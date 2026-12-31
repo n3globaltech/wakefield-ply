@@ -33,7 +33,9 @@ const brandWall = [
           : brand.id === "brand-nicos"
             ? "/images/brands/nicos-tambour-unit.webp"
           : brand.name.toLowerCase().includes("ozone")
-            ? "/images/brands/ozone-smart-lock.webp"
+            ? "/images/brands/ozone-entrance-hover.webp"
+          : brand.id === "brand-black-and-white"
+            ? "/images/brands/black-white-cabinet-hover.webp"
           : brand.name.toLowerCase().includes("dorset")
             ? "/images/brands/dorset-door-hardware.webp"
           : "/images/categories/hardware/hardware-cover.jpg",

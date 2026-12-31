@@ -6,11 +6,13 @@ import { ArrowLeft } from "lucide-react";
 type ProductBackButtonProps = {
   fallbackHref: string;
   label?: string;
+  mobileHeader?: boolean;
 };
 
 export function ProductBackButton({
   fallbackHref,
   label = "Back",
+  mobileHeader = false,
 }: ProductBackButtonProps) {
   const router = useRouter();
 
@@ -26,9 +28,11 @@ export function ProductBackButton({
     <button
       type="button"
       onClick={handleBack}
-      className="inline-flex w-fit items-center gap-2 text-[12px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+      className={mobileHeader
+        ? "inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink lg:hidden"
+        : "inline-flex w-fit items-center gap-2 text-[12px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"}
     >
-      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+      <ArrowLeft size={mobileHeader ? 20 : 14} aria-hidden="true" />
       <span>{label}</span>
     </button>
   );

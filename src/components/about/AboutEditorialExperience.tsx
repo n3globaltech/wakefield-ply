@@ -659,16 +659,20 @@ export function AboutEditorialExperience() {
           <SplitLineReveal className="mb-8 text-[30px] font-medium tracking-[-0.045em] text-deep-forest sm:text-[44px]">
             Our Team
           </SplitLineReveal>
-          <div className="grid grid-cols-1 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
-            {team.map(({ portrait, name, role }) => (
-              <figure key={portrait.src} className="min-w-0">
+          <div className="isolate grid grid-cols-1 items-start gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-y-7 sm:gap-x-5 lg:grid-cols-5">
+            {team.map(({ portrait, name, role }, index) => (
+              <figure
+                key={portrait.src}
+                className="min-w-0 bg-warm-white max-sm:motion-safe:sticky"
+                style={{ top: 72 + index * 12 }}
+              >
                 <div className="overflow-hidden bg-white">
-                  <ImageClipReveal>
+                  <ImageClipReveal className="max-sm:transform-none! max-sm:opacity-100! max-sm:[clip-path:none]!">
                     <Image
                       src={portrait}
                       alt=""
-                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                      className="aspect-[4/5] w-full object-cover"
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
+                      className="aspect-[4/5] w-full object-cover object-top max-sm:max-h-[65svh]"
                     />
                   </ImageClipReveal>
                 </div>
