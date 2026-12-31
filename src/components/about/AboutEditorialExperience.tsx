@@ -20,6 +20,7 @@ import {
   useTransform,
 } from "motion/react";
 import { categories } from "@/data/categories";
+import { team } from "@/data/team";
 import { brands } from "@/data/brands";
 import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 
@@ -653,8 +654,38 @@ export function AboutEditorialExperience() {
       </section>
       </div>
 
+      <section aria-label="Our team" className="bg-warm-white px-6 py-16 sm:px-12 sm:py-20 lg:px-14">
+        <div className="mx-auto max-w-[1600px]">
+          <SplitLineReveal className="mb-8 text-[30px] font-medium tracking-[-0.045em] text-deep-forest sm:text-[44px]">
+            Our Team
+          </SplitLineReveal>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
+            {team.map(({ portrait, name, role }) => (
+              <figure key={portrait.src} className="min-w-0">
+                <div className="overflow-hidden bg-white">
+                  <ImageClipReveal>
+                    <Image
+                      src={portrait}
+                      alt=""
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </ImageClipReveal>
+                </div>
+                {(name || role) && (
+                  <figcaption className="mt-3">
+                    <span className="block text-base font-medium tracking-[-0.03em] text-ink sm:text-xl">{name}</span>
+                    <span className="mt-1 block text-sm text-wakefield-green">{role}</span>
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* =====================================================================
-          7. MATERIALS WE SUPPLY
+          8. MATERIALS WE SUPPLY
          ===================================================================== */}
       <section className="bg-[#F3EFEA] px-6 py-20 sm:px-12 sm:py-24 lg:px-14">
         <div className="mx-auto max-w-[1600px]">
