@@ -23,6 +23,19 @@ const dmSerifDisplay = DM_Serif_Display({
   display: "swap",
 });
 
+// Keep share links on the production deployment until a custom domain is configured.
+const shareBase = process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : siteConfig.url);
+const shareImage = {
+  url: new URL("/images/wakefield-ply-og.jpg", shareBase).href,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Wakefield Ply — Materials That Shape Better Spaces.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -33,18 +46,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteConfig.url,
+    url: shareBase,
     siteName: siteConfig.legalName,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/images/hero/interior-hero.jpg",
-        width: 1408,
-        height: 768,
-        alt: "Wakefield architectural interior materials showcase",
-      },
-    ],
+    title: `${siteConfig.name} Ply — ${siteConfig.tagline}`,
+    description: "Explore plywood, laminates, hardware and kitchen accessories from our showroom in Kannur, Kerala.",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [shareImage],
   },
   robots: {
     index: true,
