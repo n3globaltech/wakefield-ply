@@ -1,5 +1,6 @@
 "use client";
 
+import { CartQuoteModal } from "./CartQuoteModal";
 import Image from "next/image";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -25,6 +26,7 @@ type CartContextValue = {
   clearCart: () => void;
   setQuantity: (id: string, quantity: number) => void;
   closeCart: () => void;
+  openQuote: () => void;
   suggestions: CartProduct[];
 };
 
@@ -48,6 +50,7 @@ export function useCart() {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartLine[]>([]);
   const [suggestions, setSuggestions] = useState<CartProduct[]>([]);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -98,6 +101,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     clearCart,
     setQuantity,
     closeCart: () => setIsOpen(false),
+    openQuote: () => {
+      setIsOpen(false);
+      setQuoteOpen(true);
+    },
     suggestions,
   }), [items, isOpen, addItem, removeItem, clearCart, setQuantity, suggestions]);
 
@@ -105,15 +112,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartContext.Provider value={value}>
       {children}
       <CartDrawer />
+      {quoteOpen && (
+        <CartQuoteModal items={items} onSent={clearCart} onClose={() => setQuoteOpen(false)} />
+      )}
     </CartContext.Provider>
   );
 }
 
 function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, setQuantity, addItem, suggestions } = useCart();
+  const { items, isOpen, closeCart, openQuote, removeItem, setQuantity, addItem, suggestions } = useCart();
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const quoteProducts = items.map((item) => `${item.name} × ${item.quantity}`).join(", ");
-  const quoteHref = `/request-a-quote?product=${encodeURIComponent(quoteProducts)}`;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -227,9 +235,9 @@ function CartDrawer() {
                 <span>Estimated total</span>
                 <span className="font-medium">{formatCartPrice(total)}</span>
               </div>
-              <Link href={quoteHref} onClick={closeCart} className="flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:bg-wakefield-green">
+              <button type="button" onClick={openQuote} className="flex w-full cursor-pointer min-h-12 items-center justify-center rounded-full bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:bg-wakefield-green">
                 Request a quote · {formatCartPrice(total)}
-              </Link>
+              </button>
             </footer>
           </>
         )}

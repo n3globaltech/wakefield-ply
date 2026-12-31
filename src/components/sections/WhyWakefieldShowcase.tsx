@@ -304,7 +304,8 @@ export function WhyWakefieldShowcase() {
       }
       event.preventDefault();
       if (Math.abs(dy) >= 24 && target >= 0) {
-        if (performance.now() >= transitionUntil.current) scrollToPillar(target);
+        // Each touchstart is a distinct gesture, so only wheel input needs a cooldown.
+        scrollToPillar(target);
         target = -1;
       }
     }

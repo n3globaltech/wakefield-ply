@@ -14,7 +14,8 @@ import type {
  * while returning structured preview validation so teams can test the workflow.
  */
 export async function submitEnquiry(
-  payload: EnquirySubmissionPayload
+  payload: EnquirySubmissionPayload,
+  signal?: AbortSignal,
 ): Promise<EnquirySubmissionResponse> {
   const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
 
@@ -34,6 +35,7 @@ export async function submitEnquiry(
 
   const response = await fetch(endpoint, {
     method: "POST",
+    signal,
     headers: {
       "Content-Type": "application/json",
     },
@@ -48,9 +50,12 @@ export async function submitEnquiry(
   }
 
   const data = (await response.json().catch(() => ({}))) as {
+    ok?: boolean;
     referenceId?: string;
     message?: string;
   };
+
+  if (data?.ok === false) throw new Error(data.message || "Enquiry was declined.");
 
   return {
     ok: true,
