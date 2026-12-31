@@ -116,7 +116,7 @@ const wipeVariants: Variants = {
   hidden: { clipPath: "inset(0 0 100% 0)" },
   visible: {
     clipPath: "inset(0 0 0% 0)",
-    transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] },
+    transition: { duration: 0.62, ease: [0.76, 0, 0.24, 1] },
   },
 };
 
@@ -125,7 +125,7 @@ const photoVariants: Variants = {
   visible: {
     clipPath: "inset(0 0 0% 0)",
     scale: 1,
-    transition: { duration: 1.05, delay: 0.16, ease: [0.76, 0, 0.24, 1] },
+    transition: { duration: 0.72, delay: 0.09, ease: [0.76, 0, 0.24, 1] },
   },
 };
 
@@ -206,10 +206,17 @@ export function WhyWakefieldShowcase() {
   function scrollToPillar(index: number) {
     const track = trackRef.current;
     if (!track) return;
-    const top = window.scrollY + track.getBoundingClientRect().top;
+    const rect = track.getBoundingClientRect();
+    const top = window.scrollY + rect.top;
     const distance = track.offsetHeight - window.innerHeight;
-    transitionUntil.current = performance.now() + 1450;
-    window.scrollTo({ top: top + distance * index / (pillars.length - 1), behavior: "smooth" });
+    // Inside the pinned track the wipe supplies the motion. Smooth scrolling
+    // here would delay the index change and visit intermediate slides on wrap.
+    const entering = rect.top > 1 || rect.bottom < window.innerHeight - 1;
+    transitionUntil.current = performance.now() + (entering ? 350 : 650);
+    window.scrollTo({
+      top: top + distance * index / (pillars.length - 1),
+      behavior: entering ? "smooth" : "instant",
+    });
   }
 
   useEffect(() => {
@@ -218,6 +225,7 @@ export function WhyWakefieldShowcase() {
 
     let lastWheel = -Infinity;
     let accumulated = 0;
+    let lastDelta = 0;
 
     function onWheel(event: WheelEvent) {
       if (!track || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -237,7 +245,11 @@ export function WhyWakefieldShowcase() {
       }
 
       const now = performance.now();
-      const quiet = now - lastWheel > 180;
+      // Ignore the fading tail of a trackpad swipe without extending the lock.
+      const quiet = now - lastWheel > 120;
+      const momentum = !quiet && Math.sign(delta) === Math.sign(lastDelta)
+        && Math.abs(delta) < 8 && Math.abs(delta) <= Math.abs(lastDelta);
+      lastDelta = delta;
       lastWheel = now;
       const direction = Math.sign(event.deltaY);
       const current = Math.min(pillars.length - 1, Math.max(0, Math.floor(-rect.top / distance * pillars.length)));
@@ -248,11 +260,7 @@ export function WhyWakefieldShowcase() {
       // Consume the gesture before it reaches the page's smooth-scroll handler.
       event.preventDefault();
       event.stopPropagation();
-      if (locked) {
-        // A trackpad can keep sending momentum events after the wipe ends.
-        transitionUntil.current = Math.max(transitionUntil.current, now + 180);
-        return;
-      }
+      if (locked || momentum) return;
 
       if (quiet || Math.sign(accumulated) !== direction) accumulated = 0;
       accumulated += delta;
@@ -379,8 +387,8 @@ export function WhyWakefieldShowcase() {
               key={`headline-${active.number}`}
               initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -16, filter: "blur(6px)", transition: { duration: 0.18 } }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="pointer-events-none absolute left-1/2 top-[11svh] z-10 w-full -translate-x-1/2 text-center"
             >
               <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.15em] text-pure-white/80 sm:text-[12px]">
@@ -399,8 +407,8 @@ export function WhyWakefieldShowcase() {
                   key={active.number}
                   initial={{ opacity: 0, y: 32, filter: "blur(7px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -20, filter: "blur(5px)" }}
-                  transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -20, filter: "blur(5px)", transition: { duration: 0.18 } }}
+                  transition={{ duration: 0.5, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-3"
                 >
                   <h3 className="text-[21px] font-medium leading-[1.08] tracking-[-0.025em] text-pure-white sm:text-[25px] xl:text-[30px]">
