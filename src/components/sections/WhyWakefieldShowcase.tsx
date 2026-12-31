@@ -49,8 +49,9 @@ const pillars: WhyWakefieldPillar[] = [
     title: "Brand Choice",
     description:
       "Access to selected brands and curated product ranges engineered for durability, precision and modern interiors.",
-    image: "/images/categories/hardware/hardware-cover.jpg",
-    imageAlt: "Precision architectural furniture hardware and fittings",
+    image: "/images/why-choose-us/brand-materials-table.webp",
+    mobileImage: "/images/why-choose-us/brand-finishes-mobile.webp",
+    imageAlt: "Comparing wood samples with brass and matte black fittings on a walnut table",
   },
   {
     number: "04",
