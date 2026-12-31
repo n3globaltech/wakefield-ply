@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { Play, X } from "lucide-react";
 
 type LocalVideoCardProps = {
   title: string;
@@ -20,15 +20,33 @@ export function LocalVideoCard({ title, slug, decorative = false }: LocalVideoCa
     const preview = previewRef.current;
     if (!card || !preview) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        void preview.play().catch(() => {});
-      } else {
+    const mobile = window.matchMedia("(width < 1024px), (pointer: coarse)");
+    let visible = false;
+    const syncPlayback = () => {
+      if (!visible || document.hidden || dialogRef.current?.open) {
         preview.pause();
+        return;
       }
-    }, { threshold: 0.15 });
+      preview.muted = true;
+      void preview.play().catch(() => {
+        // Autoplay may be denied on phones. Leave the poster and play button visible.
+        if (preview.paused) preview.removeAttribute("data-playing");
+      });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= (mobile.matches ? 0.55 : 0.15);
+      syncPlayback();
+    }, { threshold: [0.15, 0.55] });
     observer.observe(card);
-    return () => observer.disconnect();
+    const dialog = dialogRef.current;
+    dialog?.addEventListener("close", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      dialog?.removeEventListener("close", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      preview.pause();
+    };
   }, []);
 
   function closePlayer() {
@@ -38,6 +56,7 @@ export function LocalVideoCard({ title, slug, decorative = false }: LocalVideoCa
 
   function openPlayer() {
     if (!dialogRef.current || !videoRef.current) return;
+    previewRef.current?.pause();
     dialogRef.current.showModal();
     videoRef.current.load();
     void videoRef.current.play().catch(() => {});
@@ -53,22 +72,29 @@ export function LocalVideoCard({ title, slug, decorative = false }: LocalVideoCa
         aria-label={`Play ${title}`}
         className="video-reel-card group relative block w-[64vw] max-w-[320px] text-left transition-[transform,opacity] duration-500 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.035] focus-visible:z-10 focus-visible:-translate-y-1.5 focus-visible:scale-[1.035] disabled:cursor-default sm:w-[34vw] lg:w-[25vw]"
       >
-        <span className="relative flex aspect-[9/13] items-center justify-center overflow-hidden rounded-[10px] bg-soft-stone">
+        <span
+          className="relative flex aspect-[9/13] items-center justify-center overflow-hidden rounded-[10px] bg-soft-stone bg-cover bg-center"
+          style={{ backgroundImage: `url(/videos/landing/${slug}.webp)` }}
+        >
           <video
             ref={previewRef}
             muted
-            autoPlay
             loop
             playsInline
-            preload="metadata"
-            poster={`/videos/landing/${slug}.webp`}
+            preload="none"
+            onPlaying={(event) => event.currentTarget.setAttribute("data-playing", "")}
+            onPause={(event) => event.currentTarget.removeAttribute("data-playing")}
+            onError={(event) => event.currentTarget.removeAttribute("data-playing")}
             aria-hidden="true"
             tabIndex={-1}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="peer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 data-[playing]:opacity-100"
           >
-            <source src={`/videos/landing/${slug}.webm`} type="video/webm" />
             <source src={`/videos/landing/${slug}.mp4`} type="video/mp4" />
+            <source src={`/videos/landing/${slug}.webm`} type="video/webm" />
           </video>
+          <span aria-hidden="true" className="pointer-events-none relative grid size-11 place-items-center rounded-full bg-black/50 text-white peer-data-[playing]:hidden">
+            <Play size={20} fill="currentColor" />
+          </span>
         </span>
       </button>
       <dialog
@@ -92,12 +118,13 @@ export function LocalVideoCard({ title, slug, decorative = false }: LocalVideoCa
         <video
           ref={videoRef}
           controls
+          poster={`/videos/landing/${slug}.webp`}
           playsInline
           preload="none"
           className="mt-2 block aspect-[9/16] max-h-[calc(90dvh-64px)] w-full rounded-[7px] bg-ink object-contain"
         >
-          <source src={`/videos/landing/${slug}.webm`} type="video/webm" />
           <source src={`/videos/landing/${slug}.mp4`} type="video/mp4" />
+          <source src={`/videos/landing/${slug}.webm`} type="video/webm" />
         </video>
       </dialog>
     </>
