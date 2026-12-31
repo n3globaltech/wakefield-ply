@@ -1,0 +1,32 @@
+.aboutLabel {
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.aboutUnderline {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.aboutLink:hover .aboutLabel,
+.aboutLink:focus-visible .aboutLabel {
+  transform: translateY(-2px);
+}
+
+.aboutLink:hover .aboutUnderline,
+.aboutLink:focus-visible .aboutUnderline {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutLabel, .aboutUnderline { transition: none; }
+  .aboutLink:hover .aboutLabel,
+  .aboutLink:focus-visible .aboutLabel { transform: none; }
+}

@@ -10,6 +10,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useCart } from "@/components/cart/CartProvider";
 import { useFavourites } from "@/components/favourites/FavouritesProvider";
 import { NavigationOverlay } from "./NavigationOverlay";
+import styles from "./Header.module.css";
 
 export function Header() {
   const pathname = usePathname();
@@ -164,7 +165,7 @@ function HeaderContent() {
           >
             <Link
               href="/about-us"
-              className={`${navLinkBase} ${
+              className={`${navLinkBase} ${styles.aboutLink} ${
                 isTransparentHeroBar
                   ? "text-pure-white/90 hover:text-pure-white"
                   : pathname === "/about-us"
@@ -172,8 +173,8 @@ function HeaderContent() {
                     : "text-ink hover:text-wakefield-green"
               }`}
             >
-              <span>About</span>
-              <span aria-hidden="true" className={underlineClass} />
+              <span className={styles.aboutLabel}>About</span>
+              <span aria-hidden="true" className={styles.aboutUnderline} />
             </Link>
             <span aria-hidden="true" className="select-none">,</span>
             <div
@@ -287,6 +288,7 @@ function HeaderContent() {
             </Link>
             <button
               type="button"
+              id="mobile-navigation-trigger"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-haspopup="dialog"
