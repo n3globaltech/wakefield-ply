@@ -1,32 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { ShoppingBagIcon } from "./ShoppingBagIcon";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { categories } from "@/data/categories";
+import { motion, useReducedMotion } from "motion/react";
 import { useCart } from "@/components/cart/CartProvider";
 import { useFavourites } from "@/components/favourites/FavouritesProvider";
-import { MobileNavigation } from "./MobileNavigation";
-
-type MegaMenuItem = {
-  slug: string;
-  name: string;
-  href: string;
-  image: string;
-  imageAlt: string;
-};
-
-const productMenuItems: MegaMenuItem[] = categories.map((category) => ({
-  slug: category.slug,
-  name: category.name,
-  href: `/products/${category.slug}`,
-  image: category.image,
-  imageAlt: category.imageAlt,
-}));
+import { NavigationOverlay } from "./NavigationOverlay";
 
 export function Header() {
   const pathname = usePathname();
@@ -47,11 +30,9 @@ function HeaderContent() {
   const [heroReady, setHeroReady] = useState(false);
   const [whyShowcaseVisible, setWhyShowcaseVisible] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [activeMenuSlug, setActiveMenuSlug] = useState(productMenuItems[0]?.slug ?? "");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const dropdownPanelRef = useRef<HTMLDivElement | null>(null);
-  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeProducts = useCallback(() => setDropdownOpen(false), []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
     const handleHeroReady = () => setHeroReady(true);
@@ -107,55 +88,12 @@ function HeaderContent() {
     };
   }, [isHome]);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Node;
-      const insideTrigger = dropdownRef.current?.contains(target);
-      const insidePanel = dropdownPanelRef.current?.contains(target);
-      if (!insideTrigger && !insidePanel) {
-        setDropdownOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  const openDropdown = () => {
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    setDropdownOpen(true);
-  };
-
-  const scheduleCloseDropdown = () => {
-    closeTimeoutRef.current = setTimeout(() => {
-      setDropdownOpen(false);
-    }, 450);
-  };
-
   const isTransparentHeroBar =
     !dropdownOpen &&
     ((isHome && (!scrolled || whyShowcaseVisible)) ||
       (isAbout && aboutHeroVisible) ||
       (isCategoryShowcase && !scrolled));
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-  const menuItems = productMenuItems;
-  const activeMenuIndex = Math.max(
-    0,
-    menuItems.findIndex((item) => item.slug === activeMenuSlug),
-  );
-  const previewItems = [
-    menuItems[activeMenuIndex],
-    menuItems[(activeMenuIndex + 1) % menuItems.length],
-  ].filter(Boolean);
-
   const navLinkBase =
     "group relative inline-flex min-h-[40px] items-center text-[13px] font-medium tracking-[-0.01em] transition-colors";
   const underlineClass = `absolute bottom-1.5 left-0 right-0 h-[1px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
@@ -239,16 +177,14 @@ function HeaderContent() {
             </Link>
             <span aria-hidden="true" className="select-none">,</span>
             <div
-              ref={dropdownRef}
               className="relative"
-              onMouseEnter={openDropdown}
-              onMouseLeave={scheduleCloseDropdown}
             >
               <div className="inline-flex items-center">
                 <button
                   type="button"
                   aria-expanded={dropdownOpen}
                   aria-haspopup="dialog"
+                  aria-controls={dropdownOpen ? "products-navigation" : undefined}
                   onClick={() => setDropdownOpen(true)}
                   className={`${navLinkBase} ${
                     isTransparentHeroBar
@@ -353,6 +289,8 @@ function HeaderContent() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
+              aria-haspopup="dialog"
+              aria-controls={mobileOpen ? "mobile-navigation" : undefined}
               aria-expanded={mobileOpen}
               className={`inline-flex h-11 w-11 items-center justify-center bg-transparent transition-colors ${
                 isTransparentHeroBar
@@ -369,104 +307,8 @@ function HeaderContent() {
         </div>
       </motion.header>
 
-      <AnimatePresence>
-        {dropdownOpen && (
-          <motion.div
-            ref={dropdownPanelRef}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={openDropdown}
-            onMouseLeave={scheduleCloseDropdown}
-            role="dialog"
-            aria-label="Product categories"
-            className={`fixed inset-x-0 z-50 bottom-0 overflow-y-auto border-t border-border-stone bg-warm-white text-ink shadow-none ${
-              isHome ? (scrolled ? "top-[64px]" : "top-[72px]") : scrolled ? "top-[64px]" : "top-[72px]"
-            }`}
-          >
-            <div className="grid min-h-full w-full grid-cols-1 gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-14">
-              <div className="flex flex-col items-start lg:col-span-4">
-                <ul className="w-full space-y-1">
-                {menuItems.map((item) => {
-                  const isItemActive = pathname === item.href;
-                  return (
-                    <li key={item.slug}>
-                      <Link
-                        href={item.href}
-                        onClick={() => {
-                          if (closeTimeoutRef.current) {
-                            clearTimeout(closeTimeoutRef.current);
-                            closeTimeoutRef.current = null;
-                          }
-                          setDropdownOpen(false);
-                        }}
-                        onMouseEnter={() => setActiveMenuSlug(item.slug)}
-                        onFocus={() => setActiveMenuSlug(item.slug)}
-                        aria-current={isItemActive ? "page" : undefined}
-                        className={`group flex min-h-9 w-full items-center justify-between border-l-2 py-1 pl-3 text-[15px] tracking-[-0.02em] transition-colors sm:text-[16px] ${
-                          activeMenuSlug === item.slug || isItemActive
-                            ? "border-wakefield-green text-wakefield-green"
-                            : "border-transparent text-ink hover:text-wakefield-green"
-                        }`}
-                      >
-                        <span>{item.name}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  );
-                })}
-                </ul>
-                <Link
-                  href="/products"
-                  onClick={() => setDropdownOpen(false)}
-                  className="group mt-7 inline-flex min-h-10 items-center gap-2 border-b border-ink/40 text-[14px] font-medium text-ink transition-colors hover:border-wakefield-green hover:text-wakefield-green"
-                >
-                  Explore all products
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-8">
-                {previewItems.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={item.href}
-                    onClick={() => setDropdownOpen(false)}
-                    onMouseEnter={() => setActiveMenuSlug(item.slug)}
-                    className="group block min-w-0"
-                  >
-                    <motion.div
-                      key={`image-${item.slug}`}
-                      initial={shouldReduceMotion ? false : { opacity: 0.6, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative aspect-[0.82/1] overflow-hidden bg-soft-stone"
-                    >
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(min-width: 1024px) 31vw, 45vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                      />
-                    </motion.div>
-                    <span className="mt-3 flex items-center justify-between gap-2 text-[13px] sm:text-[14px]">
-                      <span>{item.name}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <MobileNavigation
-        isOpen={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-      />
+      {dropdownOpen && <NavigationOverlay variant="products" onClose={closeProducts} />}
+      {mobileOpen && <NavigationOverlay variant="mobile" onClose={closeMobile} />}
     </>
   );
 }
