@@ -1,11 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { animate, cubicBezier } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Minus, Plus, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { categories } from "@/data/categories";
 import { contactConfig, getWhatsAppUrl } from "@/config/contact";
 import styles from "./NavigationOverlay.module.css";
@@ -29,7 +29,6 @@ const featuredCards = [
 export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
-  const [productsExpanded, setProductsExpanded] = useState(false);
   const isProducts = variant === "products";
   const closeRef = useRef<() => void>(onClose);
   const requestClose = () => closeRef.current();
@@ -62,7 +61,7 @@ export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) 
         aria-current={pathname === `/products/${category.slug}` ? "page" : undefined}
         className={styles.categoryLink}
       >
-        {isProducts ? <MenuText text={category.name} /> : category.name}<ArrowUpRight aria-hidden="true" size={20} />
+        <MenuText text={category.name} /><ArrowUpRight aria-hidden="true" size={20} />
       </Link>
     </li>
   ));
@@ -73,7 +72,6 @@ export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) 
       id={isProducts ? "products-navigation" : "mobile-navigation"}
       className={styles.dialog}
       data-variant={variant}
-      data-expanded={!isProducts && productsExpanded}
       data-lenis-prevent
       aria-label={isProducts ? "Explore our products" : "Main navigation"}
       onCancel={(event) => { event.preventDefault(); requestClose(); }}
@@ -120,15 +118,7 @@ export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) 
               ) : (
                 <ul className={styles.mainLinks}>
                   <li><Link href="/about-us" onClick={onClose} aria-current={pathname === "/about-us" ? "page" : undefined}><MenuText text="Our story" /></Link></li>
-                  <li>
-                    <button type="button" onClick={() => setProductsExpanded(!productsExpanded)} aria-expanded={productsExpanded} aria-controls="mobile-product-categories">
-                      {productsExpanded ? "Back to menu" : <MenuText text="Our products" />} {productsExpanded ? <Minus size={20} aria-hidden="true" /> : <Plus size={20} aria-hidden="true" />}
-                    </button>
-                    <ul id="mobile-product-categories" hidden={!productsExpanded} className={styles.mobileCategories}>
-                      <li><Link href="/products" onClick={onClose} className={styles.categoryLink}>All products <ArrowUpRight size={18} aria-hidden="true" /></Link></li>
-                      {categoryLinks}
-                    </ul>
-                  </li>
+                  <li><Link href="/products" onClick={onClose} aria-current={pathname === "/products" ? "page" : undefined}><MenuText text="Our products" /></Link></li>
                   <li><Link href="/brands" onClick={onClose} aria-current={pathname === "/brands" ? "page" : undefined}><MenuText text="Our brands" /></Link></li>
                   <li><Link href="/contact-us" onClick={onClose} aria-current={pathname === "/contact-us" ? "page" : undefined}><MenuText text="Visit our showroom" /></Link></li>
                   <li><Link href="/request-a-quote" onClick={onClose} aria-current={pathname === "/request-a-quote" ? "page" : undefined}><MenuText text="Request a quote" /> <ArrowUpRight size={22} aria-hidden="true" /></Link></li>

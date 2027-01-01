@@ -15,7 +15,7 @@
   letter-spacing: -.06em;
   line-height: 1.08;
 }
-.title, .heading, .actions, .search, .controls, .textLink, .quote,
+.title, .heading, .search, .controls, .textLink, .quote,
 .pill, .eyebrow, .story strong, .back, .suggestion { display: flex; align-items: center; }
 .heading { justify-content: space-between; }
 .title { justify-content: space-between; gap: 24px; margin: 36px 0 24px; }
@@ -208,12 +208,10 @@
   background: linear-gradient(transparent 28%, rgb(12 16 10 / 68%));
 }
 .feature svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
-.products[data-spotlight] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.products:not([data-columns]) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
 .products[data-spotlight] .product:nth-child(4) { display: none; }
-.products[data-spotlight] .photo { aspect-ratio: .87; }
-.products:not([data-columns]):not([data-spotlight]):has(> :last-child:nth-child(3)) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
+.products:not([data-columns]) .photo { aspect-ratio: .87; }
+.products:not([data-columns]) h3 { min-height: 2lh; }
 .product small, .product h3, .quote { margin-inline: clamp(10px, 1vw, 20px); }
 .product small { margin-top: 14px; }
 .quote { margin-bottom: 8px; }
@@ -258,14 +256,9 @@
   .feature:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
 }
 @media (max-width: 920px) {
-  .products[data-spotlight] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products:not([data-columns]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .products[data-spotlight] .product:nth-child(4) { display: flex; }
   .spotlight { grid-row: 2; min-height: clamp(216px, 58vw, 420px); }
-  .products:not([data-columns]):not([data-spotlight]):has(> :last-child:nth-child(3)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .products:not([data-columns]) > .product:last-child:nth-child(3) { grid-column: span 2; }
-  .products:not([data-columns]) > .product:last-child:nth-child(3) .photo { aspect-ratio: 2.15; }
 }
 @media (max-width: 720px) {
   .spotlight, .product { border-radius: 7px; }
@@ -289,20 +282,19 @@ button.story img { object-position: 50% 30%; }
   margin: 48px 0 20px;
   overflow: hidden;
   border-radius: 12px;
-  background: #efece3;
+  background: var(--wakefield-green);
+  color: white;
 }
 .room { position: relative; }
 .room > img { object-fit: cover; }
 .floorGuide h2 { text-wrap: balance; }
 .guideCopy { padding: clamp(28px, 3.3vw, 64px); align-self: center; }
 .guideCopy p { margin-top: 16px; max-width: 52ch; line-height: 1.5; }
-.guideCopy .eyebrow { margin-bottom: 14px; color: var(--deep-forest); }
+.guideCopy .eyebrow { margin-bottom: 14px; color: inherit; }
 .finishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 420px; margin-top: 26px; }
 .finishes button { font-size: 13px; font-weight: 600; }
 .finishes img { width: 100%; height: 56px; object-fit: cover; border-radius: 5px; margin-bottom: 9px; }
-.finishes button[aria-pressed="true"] img { outline: 2px solid var(--deep-forest); outline-offset: 3px; }
-.floorGuide .pill { color: white; background: var(--deep-forest); }
-.actions { gap: 12px 24px; flex-wrap: wrap; margin-top: 24px; }
+.finishes button[aria-pressed="true"] img { outline: 2px solid white; outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
   .room > img { transition: opacity .45s ease; }
 }
@@ -314,7 +306,6 @@ button.story img { object-position: 50% 30%; }
   .finishes { gap: 10px; }
   .finishes button { font-size: clamp(10px, 3vw, 13px); }
   .finishes img { height: 45px; }
-  .guideCopy .actions { gap: 8px 16px; margin-top: 18px; }
 }
 .back { margin-left: auto; }
 .controls { justify-content: flex-end; margin: 0 0 24px; }

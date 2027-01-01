@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowUp, ArrowUpRight, ChevronRight, Pause, Play, Search, X } from "lucide-react";
 import { useInView, useReducedMotion } from "motion/react";
 import { SectionReveal } from "@/components/motion/SectionReveal";
+import { Button } from "@/components/ui/Button";
 import { categories, getCategoryBySlug } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { getDemoProductPriceAmount } from "@/data/demo-product-presentation";
@@ -279,9 +280,14 @@ function FlooringSpotlight({ items }: { items: Product[] }) {
           ))}
         </div>
         <p aria-live="polite">{active.detail}</p>
-        <div className={styles.actions}>
-          <Link className={styles.pill} href={`/product/${active.product.slug}`}>View product <ArrowUpRight size={15} /></Link>
-          <Link className={styles.textLink} href="/products/floorings">Explore flooring <ArrowUpRight size={15} /></Link>
+        <div className="mt-6 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+          <Button href={`/product/${active.product.slug}`} variant="secondary" size="lg" withArrow
+            className="bg-pure-white text-ink border-pure-white hover:bg-pale-sage">
+            View product
+          </Button>
+          <Button href="/products/floorings" variant="outline-light" size="lg">
+            Explore flooring
+          </Button>
         </div>
       </div>
     </section>
