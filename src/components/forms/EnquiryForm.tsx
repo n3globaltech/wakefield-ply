@@ -8,6 +8,8 @@ import {
   productEnquirySchema,
   type ProductEnquiryValues,
 } from "@/lib/validations/enquiry";
+import { enquiryEnabled } from "@/config/contact";
+import { EnquiryOptions } from "./EnquiryOptions";
 import { submitEnquiry } from "@/lib/api/enquiries";
 import type { EnquirySubmissionResponse } from "@/types/catalogue";
 import { Button } from "@/components/ui/Button";
@@ -109,7 +111,9 @@ export function EnquiryForm({
         </p>
       </div>
 
-      {submitState.status === "success" && submitState.response ? (
+      {!enquiryEnabled ? (
+        <EnquiryOptions message={`Hello Wakefield, I would like to enquire about ${productName} (${[brandName, categoryName].filter(Boolean).join(" · ")}).`} />
+      ) : submitState.status === "success" && submitState.response ? (
         <div
           role="status"
           className="space-y-4 rounded-[4px] border border-wakefield-green/30 bg-pale-sage/40 p-6"

@@ -17,6 +17,8 @@ import {
   quoteFormSchema,
   type QuoteFormValues,
 } from "@/lib/validations/enquiry";
+import { enquiryEnabled } from "@/config/contact";
+import { EnquiryOptions } from "./EnquiryOptions";
 import { submitEnquiry } from "@/lib/api/enquiries";
 import type { EnquirySubmissionResponse } from "@/types/catalogue";
 import { Button } from "@/components/ui/Button";
@@ -103,6 +105,20 @@ export function QuoteForm() {
       });
     }
   };
+
+  if (!enquiryEnabled) {
+    const selection = [paramProduct, paramBrand, paramCategory].filter(Boolean).join(" · ");
+    return (
+      <div className="rounded border border-border-stone p-6 sm:p-8">
+        <h1 className="text-3xl font-semibold tracking-tight">Request a quote</h1>
+        {selection && <p className="mt-3 break-words font-medium">{selection}</p>}
+        <p className="mt-3 text-muted">Share your requirements, quantity and location on WhatsApp.</p>
+        <EnquiryOptions message={selection
+          ? `Hello Wakefield, please send me a quote for ${selection}.`
+          : "Hello Wakefield, I would like to request a quote."} />
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-[4px] border border-border-stone bg-pure-white p-6 sm:p-8 lg:p-10">

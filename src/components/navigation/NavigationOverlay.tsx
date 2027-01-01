@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { categories } from "@/data/categories";
-import { contactConfig, getWhatsAppUrl } from "@/config/contact";
+import { getWhatsAppUrl } from "@/config/contact";
 import styles from "./NavigationOverlay.module.css";
 
 type NavigationOverlayProps = {
@@ -133,7 +133,6 @@ export function NavigationOverlay({ variant, onClose }: NavigationOverlayProps) 
               </div>
               <div>
                 <p className={styles.eyebrow}>Let’s talk</p>
-                <a href={contactConfig.phoneHref}><MenuText text="Call us" /> <ArrowUpRight size={13} aria-hidden="true" /></a>
                 <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer"><MenuText text="WhatsApp" /> <ArrowUpRight size={13} aria-hidden="true" /></a>
               </div>
             </div>

@@ -1,7 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Phone, MessageCircle, Mail } from "lucide-react";
-import { contactConfig, getWhatsAppUrl } from "@/config/contact";
 import { Container } from "@/components/ui/Container";
 import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
 import { QuoteForm } from "@/components/forms/QuoteForm";
@@ -26,7 +24,7 @@ export default function RequestAQuotePage() {
               <Suspense
                 fallback={
                   <div className="rounded-[4px] border border-border-stone bg-warm-white p-8 text-[15px] text-muted">
-                    Loading quote request form...
+                    Loading quote options…
                   </div>
                 }
               >
@@ -65,48 +63,10 @@ export default function RequestAQuotePage() {
                       03
                     </span>
                     <span>
-                      We reach out via phone, WhatsApp or email with product
-                      information and quotation details.
+                      We reply on WhatsApp with product information and your quote.
                     </span>
                   </li>
                 </ol>
-              </div>
-
-              <div className="rounded-[4px] border border-border-stone bg-deep-forest p-6 sm:p-8 text-pure-white space-y-4">
-                <EyebrowLabel tone="light">DIRECT ASSISTANCE</EyebrowLabel>
-                <h3 className="text-[20px] font-semibold">
-                  Prefer Speaking Directly?
-                </h3>
-                <p className="text-[14px] leading-[1.6] text-pale-sage/85">
-                  Connect with our showroom team directly by phone or WhatsApp
-                  for quick availability checks.
-                </p>
-
-                <div className="space-y-3 pt-2 text-[14px]">
-                  <a
-                    href={contactConfig.phoneHref}
-                    className="flex items-center gap-2.5 text-pure-white hover:text-pale-sage"
-                  >
-                    <Phone className="h-4 w-4 text-pale-sage" aria-hidden="true" />
-                    <span>{contactConfig.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={getWhatsAppUrl("Hello Wakefield, I would like to request a quote.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-pure-white hover:text-pale-sage"
-                  >
-                    <MessageCircle className="h-4 w-4 text-pale-sage" aria-hidden="true" />
-                    <span>WhatsApp Sales Desk</span>
-                  </a>
-                  <a
-                    href={contactConfig.emailHref}
-                    className="flex items-center gap-2.5 text-pure-white hover:text-pale-sage break-all"
-                  >
-                    <Mail className="h-4 w-4 text-pale-sage" aria-hidden="true" />
-                    <span>{contactConfig.email}</span>
-                  </a>
-                </div>
               </div>
             </aside>
           </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 import { contactConfig } from "@/config/contact";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -8,7 +8,7 @@ import { BlurText } from "@/components/motion/BlurText";
 export const metadata: Metadata = {
   title: "Contact Us | Wakefield Plywoods Impex Pvt. Ltd.",
   description:
-    "Contact Wakefield Plywoods Impex Pvt. Ltd. in Kannur, Kerala by phone, email, WhatsApp or our enquiry form.",
+    "Contact Wakefield Plywoods Impex Pvt. Ltd. in Kannur, Kerala on WhatsApp.",
   alternates: {
     canonical: "/contact-us",
   },
@@ -36,7 +36,7 @@ export default function ContactUsPage() {
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <aside className="lg:col-span-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e8e4dc] lg:aspect-[4/5]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e8e4dc] lg:aspect-[3/2]">
               <Image
                 src="/images/hero/interior-hero.jpg"
                 alt="Warm wood finishes in a contemporary Wakefield interior"
@@ -53,21 +53,7 @@ export default function ContactUsPage() {
           </main>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-ink/20 pt-6 text-[13px] sm:grid-cols-3 sm:gap-8">
-          <a
-            href={contactConfig.emailHref}
-            className="flex items-start gap-3 text-ink transition-colors hover:text-wakefield-green"
-          >
-            <Mail className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="break-all">{contactConfig.email}</span>
-          </a>
-          <a
-            href={contactConfig.phoneHref}
-            className="flex items-start gap-3 text-ink transition-colors hover:text-wakefield-green"
-          >
-            <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{contactConfig.phoneDisplay}</span>
-          </a>
+        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-ink/20 pt-6 text-[13px]">
           <address className="flex items-start gap-3 not-italic leading-[1.6] text-ink">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{contactConfig.addressLines.join(", ")}</span>

@@ -1,3 +1,6 @@
+export const enquiryEnabled = process.env.NEXT_PUBLIC_ENQUIRY_FORMS_ENABLED === "true" &&
+  Boolean(process.env.NEXT_PUBLIC_API_BASE_URL?.trim());
+
 const phoneDisplay = "+91 99950 95054";
 const phoneDigits = phoneDisplay.replace(/\D/g, "");
 

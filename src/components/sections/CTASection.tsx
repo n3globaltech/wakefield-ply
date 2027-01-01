@@ -4,7 +4,7 @@ import { EyebrowLabel } from "@/components/ui/EyebrowLabel";
 import { SectionReveal } from "@/components/motion/SectionReveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { HairlineDivider } from "@/components/motion/HairlineDivider";
-import { contactConfig } from "@/config/contact";
+import { contactConfig, getWhatsAppUrl } from "@/config/contact";
 
 type CTASectionProps = {
   eyebrow?: string;
@@ -47,11 +47,8 @@ export function CTASection({
                 </p>
               </SectionReveal>
               <SectionReveal delay={0.2} className="flex flex-col gap-2 text-[14px] sm:flex-row sm:gap-6">
-                <a className="w-fit transition-colors hover:text-pale-sage" href={contactConfig.phoneHref}>
-                  {contactConfig.phoneDisplay}
-                </a>
-                <a className="w-fit transition-colors hover:text-pale-sage" href={contactConfig.emailHref}>
-                  {contactConfig.email}
+                <a className="w-fit transition-colors hover:text-pale-sage" href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+                  WhatsApp: {contactConfig.phoneDisplay}
                 </a>
               </SectionReveal>
             </div>

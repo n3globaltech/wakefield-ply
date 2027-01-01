@@ -8,6 +8,8 @@ import {
   contactFormSchema,
   type ContactFormValues,
 } from "@/lib/validations/enquiry";
+import { enquiryEnabled } from "@/config/contact";
+import { EnquiryOptions } from "./EnquiryOptions";
 import { submitEnquiry } from "@/lib/api/enquiries";
 import type { EnquirySubmissionResponse } from "@/types/catalogue";
 import { Button } from "@/components/ui/Button";
@@ -79,6 +81,16 @@ export function ContactForm() {
     })();
     if (invalid) throw new Error("Please complete the required fields.");
   };
+
+  if (!enquiryEnabled) {
+    return (
+      <div className="max-w-lg">
+        <h2 className="text-2xl font-semibold tracking-tight">Talk to our showroom team</h2>
+        <p className="mt-3 text-muted">Ask about products, availability or a showroom visit on WhatsApp.</p>
+        <EnquiryOptions />
+      </div>
+    );
+  }
 
   return (
     <div>

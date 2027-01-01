@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, CheckCircle2, FileText, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { z } from "zod";
 import { FoldSend } from "@/components/motion/FoldSend";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { EnquiryOptions } from "@/components/forms/EnquiryOptions";
+import { enquiryEnabled } from "@/config/contact";
 import { submitEnquiry } from "@/lib/api/enquiries";
 import { quoteFormSchema } from "@/lib/validations/enquiry";
 import type { CartLine } from "./CartProvider";
@@ -15,9 +16,6 @@ type Props = {
   onSent: () => void;
   onClose: () => void;
 };
-
-const enquiryEnabled = process.env.NEXT_PUBLIC_CART_ENQUIRY_ENABLED === "true" &&
-  Boolean(process.env.NEXT_PUBLIC_API_BASE_URL?.trim());
 
 const cartQuoteSchema = quoteFormSchema.omit({ consent: true }).extend({
   location: z.string().trim().min(2, "Please enter your city or town.").max(100, "Location is too long."),
@@ -36,7 +34,6 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
   const reduceMotion = useReducedMotion();
   const [sent, setSent] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const [showNotice, setShowNotice] = useState(false);
   const [error, setError] = useState("");
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const message = "Please quote for the following items:\n" +
@@ -54,10 +51,6 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
   }, []);
 
   function selectForm(selected: boolean) {
-    if (!enquiryEnabled) {
-      setShowNotice(true);
-      return;
-    }
     if (form.current?.querySelector('[aria-busy="true"]')) return;
     setError("");
     setShowForm(selected);
@@ -136,21 +129,7 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
                 <ArrowLeft size={16} aria-hidden="true" /> Back to options
               </button>
             ) : (
-              <div className="mt-5 grid gap-3">
-                <WhatsAppButton message={message} label="WhatsApp" />
-                <button type="button" onClick={() => selectForm(true)}
-                  className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-ink/30 text-sm font-semibold hover:bg-ink/5">
-                  <FileText size={17} aria-hidden="true" /> Enquiry form
-                  {!enquiryEnabled && (
-                    <span className="rounded-full bg-ink/5 px-2 py-1 text-xs font-medium text-muted">Coming soon</span>
-                  )}
-                </button>
-                {showNotice && (
-                  <p role="status" className="text-center text-sm text-muted">
-                    For now, we only accept orders and quote requests through WhatsApp.
-                  </p>
-                )}
-              </div>
+              <EnquiryOptions message={message} onSelectForm={enquiryEnabled ? () => selectForm(true) : undefined} />
             )}
             {enquiryEnabled && <form hidden={!showForm} ref={form} onSubmit={event => event.preventDefault()} className="space-y-4">
               {fields.map(field => (

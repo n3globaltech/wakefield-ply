@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { legalLinks, mainNavLinks } from "@/data/navigation";
-import { contactConfig } from "@/config/contact";
 import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
@@ -10,27 +9,9 @@ export function Footer() {
       <div className="px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10 lg:pt-24">
         <div className="mx-auto w-full md:w-[76%]">
           <h2 className="max-w-[24rem] text-[20px] font-semibold leading-[1.2] tracking-[-0.035em] sm:text-[22px]">
-            Get updates and product news in your inbox
+            Ask us about our products
           </h2>
-          <form
-            action={`mailto:${contactConfig.email}`}
-            method="post"
-            encType="text/plain"
-            className="mt-5 flex h-14 max-w-[360px] items-center border border-ink/20 px-4 focus-within:border-ink"
-          >
-            <label className="sr-only" htmlFor="footer-email">Email address</label>
-            <input
-              id="footer-email"
-              name="Email address"
-              type="email"
-              required
-              placeholder="Email Address"
-              className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink/45"
-            />
-            <button type="submit" aria-label="Send email address" className="text-wakefield-green transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">
-              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </form>
+          <WhatsAppButton className="mt-5" label="Chat on WhatsApp" />
 
           <div className="mt-6">
             <SocialLinks />
