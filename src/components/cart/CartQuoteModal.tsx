@@ -16,6 +16,9 @@ type Props = {
   onClose: () => void;
 };
 
+const enquiryEnabled = process.env.NEXT_PUBLIC_CART_ENQUIRY_ENABLED === "true" &&
+  Boolean(process.env.NEXT_PUBLIC_API_BASE_URL?.trim());
+
 const cartQuoteSchema = quoteFormSchema.omit({ consent: true }).extend({
   location: z.string().trim().min(2, "Please enter your city or town.").max(100, "Location is too long."),
 });
@@ -33,6 +36,7 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
   const reduceMotion = useReducedMotion();
   const [sent, setSent] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [showNotice, setShowNotice] = useState(false);
   const [error, setError] = useState("");
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const message = "Please quote for the following items:\n" +
@@ -50,6 +54,10 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
   }, []);
 
   function selectForm(selected: boolean) {
+    if (!enquiryEnabled) {
+      setShowNotice(true);
+      return;
+    }
     if (form.current?.querySelector('[aria-busy="true"]')) return;
     setError("");
     setShowForm(selected);
@@ -133,10 +141,18 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
                 <button type="button" onClick={() => selectForm(true)}
                   className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-ink/30 text-sm font-semibold hover:bg-ink/5">
                   <FileText size={17} aria-hidden="true" /> Enquiry form
+                  {!enquiryEnabled && (
+                    <span className="rounded-full bg-ink/5 px-2 py-1 text-xs font-medium text-muted">Coming soon</span>
+                  )}
                 </button>
+                {showNotice && (
+                  <p role="status" className="text-center text-sm text-muted">
+                    For now, we only accept orders and quote requests through WhatsApp.
+                  </p>
+                )}
               </div>
             )}
-            <form hidden={!showForm} ref={form} onSubmit={event => event.preventDefault()} className="space-y-4">
+            {enquiryEnabled && <form hidden={!showForm} ref={form} onSubmit={event => event.preventDefault()} className="space-y-4">
               {fields.map(field => (
                 <label key={field.name} className="block space-y-1.5">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/80">{field.label}</span>
@@ -154,7 +170,7 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
               <div className="[&>button]:w-full">
                 <FoldSend onSend={send} onSuccess={() => { setSent(true); onSent(); }} label="Send request" />
               </div>
-            </form>
+            </form>}
           </>
         )}
       </motion.div>

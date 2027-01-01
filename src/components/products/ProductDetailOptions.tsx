@@ -84,11 +84,6 @@ export function ProductDetailOptions({
                   }`}
                 >
                   <span className="min-w-0 break-words lg:truncate">{variant.label}</span>
-                  {typeof variant.price === "number" && (
-                    <span className="shrink-0 text-[11px] font-semibold">
-                      ₹{variant.price.toLocaleString("en-IN")}
-                    </span>
-                  )}
                 </button>
               );
             })}

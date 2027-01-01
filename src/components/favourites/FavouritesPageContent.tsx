@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag, Trash2 } from "lucide-react";
-import { formatCartPrice, useCart } from "@/components/cart/CartProvider";
+import { useCart } from "@/components/cart/CartProvider";
 import { useFavourites } from "./FavouritesProvider";
 
 export function FavouritesPageContent() {
@@ -38,7 +38,6 @@ export function FavouritesPageContent() {
                   <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">{item.category}</p>
                   <Link href={`/product/${item.slug}`} className="mt-1 block text-[16px] font-medium hover:text-wakefield-green sm:text-[18px]">{item.name}</Link>
                   {item.brand && <p className="mt-1 text-[12px] text-muted">{item.brand}</p>}
-                  <p className="mt-2 text-[13px]">{formatCartPrice(item.price)}</p>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   <button type="button" onClick={() => addItem(item)} className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.05em] text-wakefield-green hover:text-ink">

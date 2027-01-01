@@ -37,7 +37,6 @@ export type ProductVariant = {
   id: string;
   label: string;
   sku?: string;
-  price?: number;
   brand?: string;
   dimensions?: string;
 };

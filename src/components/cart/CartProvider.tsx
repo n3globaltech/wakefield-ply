@@ -13,7 +13,6 @@ export type CartProduct = {
   category: string;
   brand?: string;
   image: string;
-  price: number;
 };
 
 export type CartLine = CartProduct & { quantity: number };
@@ -32,14 +31,6 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "wakefield-cart-v1";
-
-export function formatCartPrice(amount: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 export function useCart() {
   const cart = useContext(CartContext);
@@ -121,7 +112,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
 function CartDrawer() {
   const { items, isOpen, closeCart, openQuote, removeItem, setQuantity, addItem, suggestions } = useCart();
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -182,10 +172,7 @@ function CartDrawer() {
                       <Image src={item.image} alt={item.name} fill unoptimized={item.image.endsWith(".svg")} sizes="78px" className="object-contain p-2" />
                     </Link>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-3">
-                        <Link href={`/product/${item.slug}`} onClick={closeCart} className="line-clamp-2 text-[14px] font-medium hover:text-wakefield-green">{item.name}</Link>
-                        <span className="shrink-0 text-[13px]">{formatCartPrice(item.price * item.quantity)}</span>
-                      </div>
+                      <Link href={`/product/${item.slug}`} onClick={closeCart} className="line-clamp-2 text-[14px] font-medium hover:text-wakefield-green">{item.name}</Link>
                       <p className="mt-1 text-[11px] text-muted">{item.brand || item.category}</p>
                       <div className="mt-4 flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -212,7 +199,6 @@ function CartDrawer() {
                           </span>
                           <div className="min-w-0">
                             <p className="line-clamp-2 text-[11px]">{suggestion.name}</p>
-                            <p className="mt-1 text-[11px] text-muted">{formatCartPrice(suggestion.price)}</p>
                           </div>
                         </div>
                         <button type="button" onClick={() => addItem(suggestion)} className="mt-3 w-full text-left text-[10px] font-medium uppercase tracking-[0.04em] hover:text-wakefield-green">Add to cart</button>
@@ -224,19 +210,9 @@ function CartDrawer() {
             </div>
 
             <footer className="shrink-0 border-t border-ink/10 bg-[#f0ede8] px-6 pb-5">
-              <details className="group border-b border-ink/10 py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-[12px]">
-                  Indicative pricing. Final details confirmed by Wakefield.
-                  <Plus className="h-4 w-4 transition-transform group-open:rotate-45" />
-                </summary>
-                <p className="mt-2 text-[11px] leading-relaxed text-muted">Prices shown are sample UI values only. Our team will confirm current pricing and availability when you request a quote.</p>
-              </details>
-              <div className="flex items-center justify-between py-4 text-[13px]">
-                <span>Estimated total</span>
-                <span className="font-medium">{formatCartPrice(total)}</span>
-              </div>
+              <p className="py-4 text-[13px] text-muted">Our team will contact you to confirm pricing and availability.</p>
               <button type="button" onClick={openQuote} className="flex w-full cursor-pointer min-h-12 items-center justify-center rounded-full bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:bg-wakefield-green">
-                Request a quote · {formatCartPrice(total)}
+                Request a quote
               </button>
             </footer>
           </>

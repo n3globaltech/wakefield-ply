@@ -21,7 +21,6 @@ import { SaveProductButton } from "@/components/products/SaveProductButton";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { getDemoProductPrice, getDemoProductPriceAmount } from "@/data/demo-product-presentation";
 
 export function generateStaticParams() {
   return getPublishedProducts().map((product) => ({
@@ -89,7 +88,6 @@ async function ProductContent({
     category: category?.name || product.categorySlug,
     brand: brand?.name,
     image: product.images[0] || category?.image || "/images/categories/plywood/plywood-cover.jpg",
-    price: getDemoProductPriceAmount(product.id),
   };
   const suggestions = relatedProducts.slice(0, 2).map((suggestion) => {
     const suggestionBrand = suggestion.brandSlug ? getBrandBySlug(suggestion.brandSlug) : undefined;
@@ -101,7 +99,6 @@ async function ProductContent({
       category: suggestionCategory?.name || suggestion.categorySlug,
       brand: suggestionBrand?.name,
       image: suggestion.images[0] || suggestionCategory?.image || "/images/categories/plywood/plywood-cover.jpg",
-      price: getDemoProductPriceAmount(suggestion.id),
     };
   });
 
@@ -130,12 +127,6 @@ async function ProductContent({
             </header>
             <p className="mt-4 max-w-[380px] text-[14px] leading-[1.55] text-ink sm:text-[15px]">
               {product.shortDescription}
-            </p>
-            <p className="mt-4 hidden lg:block text-[20px] font-medium tracking-[-0.03em] text-ink">
-              {getDemoProductPrice(product.id)}
-            </p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.08em] text-muted">
-              Indicative sample price · confirm with showroom
             </p>
             <div className="mt-3 hidden lg:block">
               <SaveProductButton inline product={cartProduct} />

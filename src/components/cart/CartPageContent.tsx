@@ -3,11 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { formatCartPrice, useCart } from "./CartProvider";
+import { useCart } from "./CartProvider";
 
 export function CartPageContent() {
   const { items, removeItem, setQuantity, openQuote } = useCart();
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   if (!items.length) {
@@ -38,7 +37,7 @@ export function CartPageContent() {
           {items.map((item) => (
             <article
               key={item.id}
-              className="grid grid-cols-[100px_minmax(0,1fr)_auto] gap-4 py-5 sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:gap-6"
+              className="grid grid-cols-[100px_minmax(0,1fr)] gap-4 py-5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-6"
             >
               <Link href={`/product/${item.slug}`} className="relative aspect-[4/5] bg-[#f1eee8]">
                 <Image
@@ -92,7 +91,6 @@ export function CartPageContent() {
                   </button>
                 </div>
               </div>
-              <p className="pt-1 text-[13px] font-medium">{formatCartPrice(item.price * item.quantity)}</p>
             </article>
           ))}
         </div>
@@ -101,11 +99,11 @@ export function CartPageContent() {
       <aside className="h-fit bg-[#f1eee8] p-6 sm:p-8 lg:sticky lg:top-28">
         <h2 className="text-[18px] font-medium">Quote summary</h2>
         <div className="mt-5 flex justify-between border-t border-ink/10 pt-4 text-[13px]">
-          <span>Estimated total</span>
-          <span className="font-medium">{formatCartPrice(total)}</span>
+          <span>Items in cart</span>
+          <span className="font-medium">{itemCount}</span>
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-muted">
-          These are indicative sample prices only. Final pricing and availability will be confirmed by the Wakefield team.
+          Our team will contact you to confirm pricing and availability.
         </p>
         <button
           type="button"

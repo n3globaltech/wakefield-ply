@@ -11,7 +11,6 @@ import { SectionReveal } from "@/components/motion/SectionReveal";
 import { Button } from "@/components/ui/Button";
 import { categories, getCategoryBySlug } from "@/data/categories";
 import { brands } from "@/data/brands";
-import { getDemoProductPriceAmount } from "@/data/demo-product-presentation";
 import type { CategorySlug, Product } from "@/types/catalogue";
 import { SaveProductButton } from "./SaveProductButton";
 import { CollectionControls, sortProducts, type ProductSort } from "./CollectionControls";
@@ -186,7 +185,6 @@ function ProductTiles({ items, columns, spotlight = false }: { items: Product[];
             </Link>
             <SaveProductButton dark product={{
               id: item.id, name: item.name, slug: item.slug, image, category, brand,
-              price: getDemoProductPriceAmount(item.id),
             }} />
             <Link className={styles.quote} prefetch={false}
               href={{ pathname: "/request-a-quote", query: { category, product: item.name, slug: item.slug, brand: brand ?? "" } }}

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useCart, type CartProduct } from "@/components/cart/CartProvider";
-import { getDemoProductPrice } from "@/data/demo-product-presentation";
 import { ChevronDown, ShoppingBag } from "lucide-react";
 import type { ProductVariant } from "@/types/catalogue";
 import { ProductGallery, ProductThumbnails } from "./ProductGallery";
@@ -92,17 +91,13 @@ export function ProductMediaAndOptions({
           </details>
         </div>
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 border-t border-ink/10 bg-warm-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:contents">
-          <div className="shrink-0 lg:hidden">
-            <p className="text-[11px] text-muted">Sample price</p>
-            <p className="text-xl font-semibold tracking-tight">{getDemoProductPrice(product.id)}</p>
-          </div>
           <button
             type="button"
             onClick={() => addItem(product, suggestions)}
             className="flex min-h-12 w-full shrink cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-white transition-colors hover:bg-wakefield-green lg:mt-4 lg:shrink-0 lg:px-5 lg:text-[11px] lg:font-medium lg:uppercase lg:tracking-[0.04em]"
           >
             <ShoppingBag size={18} aria-hidden="true" className="lg:hidden" />
-            <span>Add to cart<span className="hidden lg:inline"> · {getDemoProductPrice(product.id)}</span></span>
+            <span>Add to cart</span>
           </button>
         </div>
       </aside>

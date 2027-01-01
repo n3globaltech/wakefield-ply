@@ -41,18 +41,17 @@ export const kitchenAccessoriesProducts: Product[] = [
     specifications: [
       { label: "Brand", value: "Dorset (iWay — iTu)" },
       { label: "Product code", value: "ITUPDG600 (450 mm: ITUPDG450)" },
-      { label: "MRP", value: "₹30,375 (450 mm: ₹27,925)" },
       { label: "Dimensions", value: "480 × 1820 mm (for 600 mm cabinet)" },
       { label: "Mechanism", value: "Soft-close full extension" },
     ],
     variants: [
-      { id: "pantry-450", label: "Pantry Duo 450 mm", sku: "ITUPDG450", price: 27925, brand: "Dorset iTu", dimensions: "380 × 1820 mm" },
-      { id: "pantry-600", label: "Pantry Duo 600 mm", sku: "ITUPDG600", price: 30375, brand: "Dorset iTu", dimensions: "480 × 1820 mm" },
-      { id: "pantry-frame", label: "Pull-Out Larder Frame + Basket", sku: "ITUPOLPF13", price: 16315, brand: "Dorset iTu" },
+      { id: "pantry-450", label: "Pantry Duo 450 mm", sku: "ITUPDG450", brand: "Dorset iTu", dimensions: "380 × 1820 mm" },
+      { id: "pantry-600", label: "Pantry Duo 600 mm", sku: "ITUPDG600", brand: "Dorset iTu", dimensions: "480 × 1820 mm" },
+      { id: "pantry-frame", label: "Pull-Out Larder Frame + Basket", sku: "ITUPOLPF13", brand: "Dorset iTu" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
-      "Specifications and MRP sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
+      "Specifications sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
     featured: false,
     published: true,
   },
@@ -79,12 +78,11 @@ export const kitchenAccessoriesProducts: Product[] = [
     specifications: [
       { label: "Brand", value: "Dorset (iWay — iLift)" },
       { label: "Product code", value: "ILBIFD90N / ILBIFD150N" },
-      { label: "MRP", value: "₹10,695 (90N) / ₹11,795 (150N)" },
       { label: "Load rating", value: "Medium Weight 90N / Heavy Weight 150N" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
-      "Specifications and MRP sourced from Dorset Price List v6.2 (p. 20). Confirm showroom stock.",
+      "Specifications sourced from Dorset Price List v6.2 (p. 20). Confirm showroom stock.",
     featured: false,
     published: true,
   },
@@ -111,18 +109,17 @@ export const kitchenAccessoriesProducts: Product[] = [
     specifications: [
       { label: "Brand", value: "Dorset (iWay — iBox)" },
       { label: "Product code", value: "BPO2T250N (2-Tier) / BPO3T250N (3-Tier)" },
-      { label: "MRP", value: "₹8,995 (2-Tier 250 mm) / ₹9,895 (3-Tier)" },
       { label: "Cabinet width", value: "250 mm (also 200 mm & 300 mm)" },
     ],
     variants: [
-      { id: "bpo-200-2t", label: "200 mm · 2-Tier Glass", sku: "BPO2T200N", price: 8655, brand: "Dorset iBox" },
-      { id: "bpo-250-2t", label: "250 mm · 2-Tier Glass", sku: "BPO2T250N", price: 8995, brand: "Dorset iBox" },
-      { id: "bpo-250-3t", label: "250 mm · 3-Tier Glass", sku: "BPO3T250N", price: 9895, brand: "Dorset iBox" },
-      { id: "bpo-300-3t", label: "300 mm · 3-Tier Glass", sku: "BPO3T300N", price: 10790, brand: "Dorset iBox" },
+      { id: "bpo-200-2t", label: "200 mm · 2-Tier Glass", sku: "BPO2T200N", brand: "Dorset iBox" },
+      { id: "bpo-250-2t", label: "250 mm · 2-Tier Glass", sku: "BPO2T250N", brand: "Dorset iBox" },
+      { id: "bpo-250-3t", label: "250 mm · 3-Tier Glass", sku: "BPO3T250N", brand: "Dorset iBox" },
+      { id: "bpo-300-3t", label: "300 mm · 3-Tier Glass", sku: "BPO3T300N", brand: "Dorset iBox" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
-      "Specifications and MRP sourced from Dorset Price List v6.2 (p. 31). Confirm showroom stock.",
+      "Specifications sourced from Dorset Price List v6.2 (p. 31). Confirm showroom stock.",
     featured: false,
     published: true,
   },
@@ -151,7 +148,7 @@ export const kitchenAccessoriesProducts: Product[] = [
     finishes: ["Anthracite", "Silver", "White"],
     specifications: [
       { label: "Brand", value: "Hettich (InnoTech Atira)" },
-      { label: "Compatible Dorset Tray", value: "ICT600 (600 mm) — ₹816" },
+      { label: "Compatible Dorset Tray", value: "ICT600 (600 mm)" },
       { label: "Runner system", value: "Quadro Full Extension Soft-Close" },
       { label: "Cabinet width", value: "450 – 900 mm" },
     ],
@@ -183,14 +180,13 @@ export const kitchenAccessoriesProducts: Product[] = [
     finishes: ["Matte Black", "Silver", "Anthracite Grey"],
     specifications: [
       { label: "Brand", value: "Ozone (OE-RS-M) / Dorset (RSBL600)" },
-      { label: "Dorset Reference MRP", value: "₹13,855 (600 mm)" },
       { label: "Widths", value: "450 mm / 600 mm / 900 mm" },
       { label: "Material", value: "Anodized Aluminium / High-Grade PVC" },
     ],
     variants: [
-      { id: "rs-450", label: "450 mm · Black / Silver / Grey", sku: "RSBL450", price: 12790, brand: "Dorset / Ozone" },
-      { id: "rs-600", label: "600 mm · Black / Silver / Grey", sku: "RSBL600", price: 13855, brand: "Dorset / Ozone" },
-      { id: "rs-900", label: "900 mm · Black / Silver / Grey", sku: "RSBL900", price: 15330, brand: "Dorset / Ozone" },
+      { id: "rs-450", label: "450 mm · Black / Silver / Grey", sku: "RSBL450", brand: "Dorset / Ozone" },
+      { id: "rs-600", label: "600 mm · Black / Silver / Grey", sku: "RSBL600", brand: "Dorset / Ozone" },
+      { id: "rs-900", label: "900 mm · Black / Silver / Grey", sku: "RSBL900", brand: "Dorset / Ozone" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
@@ -221,12 +217,11 @@ export const kitchenAccessoriesProducts: Product[] = [
     specifications: [
       { label: "Brand", value: "Dorset (iWay — iWave)" },
       { label: "Product code", value: "IWAVEUMCG-F (Frame) + IWAVEUMCG-B (Basket)" },
-      { label: "MRP", value: "₹17,350 (Frame) + ₹5,785 (Basket)" },
       { label: "Cabinet size", value: "900 mm blind corner" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
-      "Specifications and MRP sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
+      "Specifications sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
     featured: false,
     published: true,
   },
@@ -253,12 +248,11 @@ export const kitchenAccessoriesProducts: Product[] = [
     specifications: [
       { label: "Brand", value: "Dorset (iWay — iBin)" },
       { label: "Product code", value: "IBIN14L" },
-      { label: "MRP", value: "₹3,495" },
       { label: "Capacity", value: "14 Litres" },
     ],
     verificationStatus: "supplied-pending-confirmation",
     verificationNote:
-      "Specifications and MRP sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
+      "Specifications sourced from Dorset Price List v6.2 (p. 29). Confirm showroom stock.",
     featured: false,
     published: true,
   },

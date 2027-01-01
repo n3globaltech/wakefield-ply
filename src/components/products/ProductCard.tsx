@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Product } from "@/types/catalogue";
 import { getCategoryBySlug } from "@/data/categories";
 import { getBrandBySlug } from "@/data/brands";
-import { getDemoProductPrice, getDemoProductPriceAmount } from "@/data/demo-product-presentation";
 import { SaveProductButton } from "./SaveProductButton";
 
 const demoHoverImages: Record<Product["categorySlug"], string> = {
@@ -88,7 +87,6 @@ export function ProductCard({ product, collection = false, compactThreeColumn = 
             category: category?.name || product.categorySlug,
             brand: brand?.name,
             image: primaryImage,
-            price: getDemoProductPriceAmount(product.id),
           }}
           dark={collection}
         />
@@ -107,12 +105,11 @@ export function ProductCard({ product, collection = false, compactThreeColumn = 
         <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
           <span>{(product.subcategory || category?.name || "Product range").toUpperCase()}</span>
         </div>
-        {!collection && <><div className="mt-1 flex items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
-          <span>{brand?.name || "Wakefield"}</span>
-          <span className="normal-case tracking-normal" aria-label="Sample price">
-            {getDemoProductPrice(product.id)}
-          </span>
-        </div></>}
+        {!collection && (
+          <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted sm:text-[11px]">
+            {brand?.name || "Wakefield"}
+          </p>
+        )}
         {!collection && <div
           className="mt-2 flex translate-y-1 items-center gap-1.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
           aria-label="Sample finish swatches"
