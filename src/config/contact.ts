@@ -1,3 +1,6 @@
+const phoneDisplay = "+91 99950 95054";
+const phoneDigits = phoneDisplay.replace(/\D/g, "");
+
 export const contactConfig = {
   companyName: "Wakefield Plywoods Impex Pvt. Ltd.",
   addressLines: [
@@ -7,17 +10,13 @@ export const contactConfig = {
   addressFull: "Mill Road, Valapattanam, Kannur, Kerala, India",
   addressConfirmed: false,
   addressConfirmationNote: "Confirm complete postal address and PIN code before publication.",
-  phoneDisplay: "+91 99958 02155",
-  phoneHref: "tel:+919995802155",
-  phoneConfirmed: false,
+  phoneDisplay,
+  phoneHref: `tel:+${phoneDigits}`,
+  phoneConfirmed: true,
   email: "info@wakefieldplywoods.in",
   emailHref: "mailto:info@wakefieldplywoods.in",
   emailConfirmed: false,
-  // Dedicated WhatsApp number is marked [CONFIRM] in content spec; defaults to primary sales number if not configured via env
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919995802155",
-  whatsappConfirmed: Boolean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
-  whatsappNote:
-    "Confirm dedicated WhatsApp sales number before publication.",
+  whatsappNumber: phoneDigits,
   businessHours: "To be confirmed with Wakefield showroom",
   businessHoursConfirmed: false,
   mapQuery: "Mill Road, Valapattanam, Kannur, Kerala, India",
@@ -27,7 +26,7 @@ export const contactConfig = {
 } as const;
 
 export function getWhatsAppUrl(prefilledText?: string): string {
-  const base = `https://wa.me/${contactConfig.whatsappNumber.replace(/[^0-9]/g, "")}`;
+  const base = `https://wa.me/${contactConfig.whatsappNumber}`;
   if (!prefilledText) return base;
   return `${base}?text=${encodeURIComponent(prefilledText)}`;
 }

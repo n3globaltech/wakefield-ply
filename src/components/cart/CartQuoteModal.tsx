@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FileText, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { z } from "zod";
 import { FoldSend } from "@/components/motion/FoldSend";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { submitEnquiry } from "@/lib/api/enquiries";
@@ -15,9 +16,14 @@ type Props = {
   onClose: () => void;
 };
 
+const cartQuoteSchema = quoteFormSchema.omit({ consent: true }).extend({
+  location: z.string().trim().min(2, "Please enter your city or town.").max(100, "Location is too long."),
+});
+
 const fields = [
   { name: "fullName", label: "Name", type: "text", autoComplete: "name" },
   { name: "mobileNumber", label: "Phone", type: "tel", autoComplete: "tel" },
+  { name: "location", label: "Location (city or town)", type: "text", autoComplete: "address-level2" },
   { name: "email", label: "Email (optional)", type: "email", autoComplete: "email" },
 ];
 
@@ -26,8 +32,8 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const reduceMotion = useReducedMotion();
   const [sent, setSent] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
-  const [deliveryFailed, setDeliveryFailed] = useState(false);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const message = "Please quote for the following items:\n" +
     items.map(item => `${item.name} × ${item.quantity} (${item.id})`).join("\n");
@@ -43,30 +49,37 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
     };
   }, []);
 
+  function selectForm(selected: boolean) {
+    if (form.current?.querySelector('[aria-busy="true"]')) return;
+    setError("");
+    setShowForm(selected);
+  }
+
   function close() {
     if (!form.current?.querySelector('[aria-busy="true"]')) onClose();
   }
 
   async function send() {
     const data = new FormData(form.current!);
-    const result = quoteFormSchema.safeParse({
+    const result = cartQuoteSchema.safeParse({
       fullName: data.get("fullName"),
       mobileNumber: data.get("mobileNumber"),
+      location: data.get("location"),
       email: data.get("email"),
-      consent: data.has("consent"),
       category: [...new Set(items.map(item => item.category))].join(", "),
       quantity: String(count),
       message,
     });
-    setDeliveryFailed(false);
     if (!result.success) {
       setError(result.error.issues[0].message);
       throw result.error;
     }
     setError("");
     try {
+      const { location, ...quote } = result.data;
       const response = await submitEnquiry({
-        ...result.data,
+        ...quote,
+        message: `Location: ${location}\n${quote.message}`,
         email: result.data.email || undefined,
         enquiryType: "quote-request",
         sourcePage: window.location.pathname,
@@ -74,7 +87,6 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
       }, AbortSignal.timeout(15000));
       if (!response.ok || response.mode !== "live") throw new Error("Quote not delivered");
     } catch (cause) {
-      setDeliveryFailed(true);
       setError("Your request wasn’t sent. Your cart is saved. You can also request a quote on WhatsApp.");
       throw cause;
     }
@@ -103,14 +115,28 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
           <div className="py-4 text-center" role="status">
             <CheckCircle2 className="mx-auto size-11 text-wakefield-green" aria-hidden="true" />
             <h2 id="cart-quote-title" className="mt-4 text-2xl font-medium">Quote request sent</h2>
-            <p className="mt-2 text-sm text-muted">Our team will contact you shortly.</p>
+            <p className="mt-2 text-sm text-muted">Our team will contact you shortly about your quote.</p>
             <button type="button" onClick={close} className="mt-6 min-h-11 w-full rounded-full bg-ink text-sm text-white">Done</button>
           </div>
         ) : (
           <>
             <h2 id="cart-quote-title" className="pr-7 text-2xl font-medium tracking-tight">Request a quote</h2>
             <p className="mt-1.5 text-[13px] text-muted">Get pricing for {count} selected {count === 1 ? "item" : "items"}.</p>
-            <form ref={form} onSubmit={event => event.preventDefault()} className="mt-5 space-y-4">
+            {showForm ? (
+              <button type="button" onClick={() => selectForm(false)}
+                className="my-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-wakefield-green">
+                <ArrowLeft size={16} aria-hidden="true" /> Back to options
+              </button>
+            ) : (
+              <div className="mt-5 grid gap-3">
+                <WhatsAppButton message={message} label="WhatsApp" />
+                <button type="button" onClick={() => selectForm(true)}
+                  className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-ink/30 text-sm font-semibold hover:bg-ink/5">
+                  <FileText size={17} aria-hidden="true" /> Enquiry form
+                </button>
+              </div>
+            )}
+            <form hidden={!showForm} ref={form} onSubmit={event => event.preventDefault()} className="space-y-4">
               {fields.map(field => (
                 <label key={field.name} className="block space-y-1.5">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/80">{field.label}</span>
@@ -118,17 +144,13 @@ export function CartQuoteModal({ items, onSent, onClose }: Props) {
                     name={field.name}
                     type={field.type}
                     autoComplete={field.autoComplete}
+                    maxLength={field.name === "location" ? 100 : undefined}
                     required={field.type !== "email"}
                     className="block min-h-11 w-full border border-ink/25 bg-pure-white px-3 text-base outline-none focus:border-wakefield-green"
                   />
                 </label>
               ))}
-              <label className="flex items-start gap-2 text-[13px]">
-                <input type="checkbox" name="consent" required className="mt-0.5 size-4 shrink-0 accent-wakefield-green" />
-                Wakefield may contact me about this quote.
-              </label>
               {error && <p role="alert" className="text-[13px] text-red-700">{error}</p>}
-              {deliveryFailed && <WhatsAppButton message={message} className="w-full" />}
               <div className="[&>button]:w-full">
                 <FoldSend onSend={send} onSuccess={() => { setSent(true); onSent(); }} label="Send request" />
               </div>
